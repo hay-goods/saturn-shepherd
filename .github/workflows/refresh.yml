@@ -1,0 +1,88 @@
+name: refresh-and-publish
+
+# Times are UTC (GitHub cron has no time zone). 10:47 UTC = 2:47 AM Pacific (PST), 3:47 AM in summer.
+on:
+  schedule:
+    - cron: "47 10 * * *"
+  push:
+    branches: [main]
+    paths: ["terminal/**", "pipeline/**", "team/tools/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Pull fresh data (FRED, NOAA)
+        if: github.event_name != 'push'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python pipeline/fetch.py
+
+      - name: Pull published forecasts (Fed SEP, IMF, EIA, Kalshi)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python pipeline/forecasts.py
+
+      - name: Hindsight verdicts (registry)
+        run: python team/tools/verdict.py terminal/series.json team/data/registry.csv
+
+      - name: Hindsight track record (16th of each month)
+        run: |
+          if [ "$(date -u +%d)" = "16" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python team/tools/hindsight_review.py terminal/series.json team/data/verdict_track_record.csv
+          fi
+
+      - name: Review board packet (Sundays)
+        run: |
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python team/tools/board_packet.py terminal/series.json team/data/signals.csv "team/runs/board-$(date -u +%F).md"
+          fi
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name "saturn-shepherd-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add terminal/series.json terminal/forecasts.json pipeline/stale.json team/data team/runs || true
+          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%F)"
+          git push || { git pull --rebase origin main && git push; }
+
+      - name: Build page
+        run: python pipeline/build.py
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      # GitHub's artifact API is occasionally slow to show a just-uploaded artifact
+      # ("No artifacts named github-pages were found"). Retry once after a pause.
+      - id: deploy1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying deploy
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v5

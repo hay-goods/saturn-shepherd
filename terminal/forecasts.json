@@ -1,0 +1,182 @@
+{
+ "Brent crude oil": {
+  "asof": "latest STEO, pulled 17 Dec 2026",
+  "line": "EIA Short-Term Energy Outlook (Brent), pulled automatically. No range is published.",
+  "pts": [
+   [
+    "2026 avg",
+    96.44,
+    96.44,
+    96.44
+   ],
+   [
+    "2027 avg",
+    85.0,
+    85.0,
+    85.0
+   ]
+  ]
+ },
+ "Fed funds rate": {
+  "asof": "9 Dec 2026",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED. Kalshi traders put a hike at the next meeting at 85% (17 Dec 2026).",
+  "pts": [
+   [
+    "2026",
+    4.1,
+    4.1,
+    4.1
+   ],
+   [
+    "2027",
+    4.6,
+    3.6,
+    4.9
+   ],
+   [
+    "2028",
+    4.1,
+    3.6,
+    4.9
+   ],
+   [
+    "Long run",
+    3.4,
+    3.4,
+    3.4
+   ]
+  ]
+ },
+ "Henry Hub natural gas": {
+  "asof": "latest STEO, pulled 17 Dec 2026",
+  "line": "EIA Short-Term Energy Outlook (Henry Hub), pulled automatically. No range is published.",
+  "pts": [
+   [
+    "2026 avg",
+    3.42,
+    3.42,
+    3.42
+   ],
+   [
+    "2027 avg",
+    2.91,
+    2.91,
+    2.91
+   ]
+  ]
+ },
+ "US growth": {
+  "asof": "9 Dec 2026",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED.",
+  "pts": [
+   [
+    "2026",
+    2.9,
+    2.7,
+    3.2
+   ],
+   [
+    "2027",
+    2.5,
+    1.5,
+    2.7
+   ],
+   [
+    "2028",
+    2.2,
+    1.6,
+    2.6
+   ],
+   [
+    "Long run",
+    2.2,
+    2.2,
+    2.2
+   ]
+  ]
+ },
+ "US inflation (PCE)": {
+  "asof": "9 Dec 2026",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED.",
+  "pts": [
+   [
+    "2026",
+    3.7,
+    3.2,
+    3.8
+   ],
+   [
+    "2027",
+    2.4,
+    2.0,
+    2.6
+   ],
+   [
+    "2028",
+    2.2,
+    2.0,
+    2.4
+   ],
+   [
+    "Long run",
+    2.0,
+    2.0,
+    2.0
+   ]
+  ]
+ },
+ "US unemployment": {
+  "asof": "9 Dec 2026",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED.",
+  "pts": [
+   [
+    "2026",
+    4.1,
+    4.0,
+    4.2
+   ],
+   [
+    "2027",
+    4.2,
+    4.0,
+    4.6
+   ],
+   [
+    "2028",
+    4.2,
+    3.9,
+    4.7
+   ],
+   [
+    "Long run",
+    4.2,
+    4.2,
+    4.2
+   ]
+  ]
+ },
+ "World growth": {
+  "asof": "latest WEO, pulled 17 Dec 2026",
+  "line": "Global inflation 4.7% in 2026, 4.1% in 2027. IMF World Economic Outlook, pulled automatically from the IMF DataMapper. No range is published.",
+  "pts": [
+   [
+    "2026",
+    3.1,
+    3.1,
+    3.1
+   ],
+   [
+    "2027",
+    3.4,
+    3.4,
+    3.4
+   ]
+  ]
+ },
+ "_kalshi": {
+  "asof": "17 Dec 2026",
+  "event": "Fed decision in Jan 2027?",
+  "pct": 85
+ },
+ "_stale": []
+}

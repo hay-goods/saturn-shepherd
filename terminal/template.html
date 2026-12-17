@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saturn Shepherd</title>
+<meta name="claude:search" content="A dark, space-themed terminal-style trend dashboard branded around Saturn, its moons Epimetheus and Pandora, and the idea of hindsight, with a core page of markets, interest rates, inflation, jobs and GDP, that stacks monthly series as ridgeline lines in the style of the Unknown Pleasures album cover, each drawn as its distance from a baseline. Tabs cover climate, AI and compute, energy, conflict and trade, plus an underbelly of obscure emerging stories with source reliability tiers. Readers can build their own stack of series and paste their own data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--ink:#f2f2ee;--dim:#8d8d88;--line:#2a2a28;--hot:#ff4b3e;--cool:#6fc3ff;--panel:#0e0e0d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(1px 1px at 12% 22%,#fff8 50%,#0000 51%),radial-gradient(1px 1px at 33% 68%,#fff6 50%,#0000 51%),radial-gradient(1.4px 1.4px at 58% 14%,#fff9 50%,#0000 51%),radial-gradient(1px 1px at 72% 82%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 88% 36%,#fff7 50%,#0000 51%),radial-gradient(1.2px 1.2px at 6% 88%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 47% 40%,#fff4 50%,#0000 51%),radial-gradient(1px 1px at 94% 8%,#fff8 50%,#0000 51%),radial-gradient(ellipse at 80% 50%,#1a160d 0%,#050505 60%);background-size:420px 300px,380px 260px,500px 340px,460px 320px,350px 280px,520px 360px,300px 240px,440px 310px,100% 100%}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:14px 8px}
+.hero{border-bottom:1px solid var(--line)}
+.saturn{width:min(500px,100%);justify-self:end;display:block}
+.sub{font-size:clamp(18px,2vw,24px);margin:0 0 6px;color:var(--ink);font-weight:500}
+.eyebrow{font-size:13px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.sub2{margin:0;color:var(--dim);font-size:14px}
+.hacts{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}.srcbtn.big{font:14px "IBM Plex Sans",sans-serif;padding:7px 12px;min-height:36px;margin:0;background:none;cursor:pointer}.srcbtn.ghost{border-color:#3a3a37}
+.hint{margin:10px 0 0;font-size:12.5px;color:#8d8d88;letter-spacing:.03em}.hint::before{content:"◌ ";color:#d8c08a}
+.sheepwrap{display:flex;justify-content:center;padding-top:26px}.sheep{background:none;border:0;color:var(--dim);font:13px "IBM Plex Sans",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;min-height:44px}.sheep svg{width:120px;height:auto}.sheep:hover,.sheep:focus-visible{color:var(--ink)}.sheep:focus-visible{outline:2px solid var(--cool);outline-offset:2px;border-radius:8px}.sh{animation:bob 4.5s ease-in-out infinite;transform-origin:50% 50%}@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.sh{animation:none}}
+.pmover{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 0 6px;font-size:15px}.pmover .eyebrow{margin:0}.pmover .srcbtn{margin:0}.pmover button.srcbtn{background:none;cursor:pointer;font:13px "IBM Plex Sans",sans-serif;border-color:#3a3a37}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin:10px 0 22px}
+.fcard{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#0a0a09;min-width:0}.fcard h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.ftag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:3px;padding:0 6px;margin-right:6px}.ftag.off{color:#d8c08a;border-color:#d8c08a}.ftag.mkt{color:#6fc3ff;border-color:#6fc3ff}.ftag.prj{color:#b8b8b2;border-color:#555;border-style:dashed}
+.fcard svg{width:100%;height:auto;margin:6px 0}.fcard .small{display:block;margin-top:2px}.fcard .frows{margin:6px 0;font-size:14px}.fcard .frows div{display:flex;gap:10px;padding:3px 0;border-bottom:1px solid #1b1b1a}.fcard .frows b{flex:0 0 96px;font-weight:500;color:#d8c08a}
+.layer{border:1px solid var(--line);border-radius:8px;margin-top:14px;padding:0}.layer>summary{cursor:pointer;padding:12px 14px;font-weight:500;list-style:none}.layer>summary::before{content:"◌ ";color:#d8c08a}.layer[open]>summary{border-bottom:1px solid var(--line)}.layerbody{padding:12px 14px}
+.lctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lctl select{background:#0e0e0d;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:40px;font:inherit;max-width:100%}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lchips span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 10px;font-size:13px}.lchips i{width:10px;height:10px;border-radius:50%;display:inline-block}.lchips button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:16px;min-width:28px;min-height:28px}
+.around{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 24px;margin-top:6px;padding-top:4px}.around>p{grid-column:1/-1;margin:14px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.around a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:10px 4px;border-bottom:1px solid #1b1b1a;min-height:52px}.around a:hover,.around a:focus-visible{background:#0e0e0d}.around .gl{width:22px;height:22px}.around a b{color:#d8c08a;font-weight:500;display:block;font-size:14px}.around a span.t{flex:1;min-width:0;font-size:14px;color:#c9c9c4}.around .arr{color:#d8c08a}
+.nextstop{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}.nextstop a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.nextstop .gl{width:22px;height:22px}.nextstop small{display:block;color:var(--dim);font-size:13px}.nextstop .arr{margin-left:auto;font-size:20px;color:#d8c08a}
+.mark{font-family:"Michroma",sans-serif;color:#d8c08a;font-size:15px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.saturn{justify-self:center;max-width:300px}.hgrid{padding-block:10px 0;gap:6px}.triad{gap:8px}.triad a{font-size:12px}.triad a b{font-size:9.5px;letter-spacing:0}}
+nav button[aria-selected=true]{border-color:#d8c08a}
+
+.brand{font-size:14px;color:var(--dim);margin:0 0 6px}
+h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:.01em}
+h1 .hot{color:var(--hot)}
+.lede{color:#c9c9c4;max-width:68ch;margin:0 0 6px}
+.num{font-family:"IBM Plex Mono",monospace}
+.moon{cursor:pointer;outline:none}.moon text{fill:#8d8d88;transition:fill .2s}.moon .mdot{fill:#d8c08a;fill-opacity:.7}.moon:hover text,.moon:focus-visible text,.moon.on text{fill:#f2f2ee}.moon.on .mdot{fill:#f2f2ee;fill-opacity:1}.moon .mring{fill:none;stroke:#f2f2ee;stroke-opacity:0}.moon.on .mring,.moon:focus-visible .mring{stroke-opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .navrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+nav.min .navrow{flex-wrap:nowrap}
+nav .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;min-width:0}
+nav.min .tabs{flex:1 1 0}
+#t-stack{margin-right:8px;position:relative;color:#d8c08a}
+#t-stack::after{content:'';position:absolute;right:-7px;top:22%;bottom:22%;border-right:1px solid var(--line)}
+.navbrand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:#d8c08a;padding:10px 0 2px;margin-right:4px}
+nav.min .navbrand{padding:6px 14px 6px 0;border-right:1px solid var(--line)}
+.navbrand .gl{width:26px;height:26px;opacity:1;color:#d8c08a;transition:transform .3s}
+.navbrand .bt{display:flex;flex-direction:row;align-items:baseline;gap:12px;line-height:1.15;overflow:hidden;max-width:420px;white-space:nowrap;transition:max-width .3s,opacity .25s}
+.navbrand .mark{font-size:15px}.navbrand .snap{font-size:12px;color:var(--dim)}
+nav.min .navbrand .bt{flex-direction:column;gap:0}nav.min .navbrand .mark{font-size:14px}nav.min .navbrand .snap{font-size:11px}
+.navbrand .short{display:none}nav.min .navbrand .full,nav.min .navbrand .snap{display:none}nav.min .navbrand .short{display:inline}nav.min .navbrand .bt{max-width:140px}
+nav.min button{padding-block:8px}nav.min .tsub{display:none}nav.min .navbrand .gl{transform:rotate(-14deg)}
+@media(max-width:380px){.navbrand .snap,.navbrand .full{display:none}.navbrand .short{display:inline}}
+@media(max-width:760px){nav.min .navbrand{padding-right:10px}.navbrand .bt{max-width:300px}nav.min .navbrand .bt{max-width:150px}nav.min .navbrand .snap{display:none}.navbrand .mark{font-size:13px}nav.min .navbrand .mark{font-size:12px}}
+.tname{display:inline-flex;align-items:center;gap:7px}.gl{width:17px;height:17px;flex:none;color:#d8c08a;opacity:.75}nav button[aria-selected=true] .gl{opacity:1}
+.brand .gl{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px;opacity:1}
+nav button{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;flex:none;background:none;border:0;color:var(--dim);font:500 15px "IBM Plex Sans",sans-serif;padding:12px 10px;min-height:44px;cursor:pointer;border-bottom:2px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+nav button:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 0 6px;color:var(--dim);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--dim);font:inherit;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chart{position:relative}
+svg{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid #555;padding:6px 9px;font:13px/1.4 "IBM Plex Mono",monospace;white-space:nowrap;display:none;z-index:3}
+.legend{font-size:13px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap;padding:4px 0 10px}
+.legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.legend i.h{background:var(--hot)}.legend i.b{height:10px;background:#ffffff1f}
+h2{font-size:22px;margin:34px 0 10px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:8px 8px 8px 0}
+td{border-bottom:1px solid #1b1b1a;padding:9px 8px 9px 0;vertical-align:top}
+td.r,th.r{text-align:right}
+.z{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.hot{color:var(--hot)}.cold{color:var(--cool)}
+.note{color:#b3b3ae}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0;margin-bottom:8px}
+.card{background:var(--bg);padding:16px;outline:1px solid var(--line);outline-offset:-1px}
+.alarms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding-top:14px;font-size:14px;color:var(--dim)}
+.alarms>p{grid-column:1/-1;margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.alarms>p.calm{text-transform:none;letter-spacing:0;font-size:14px}
+.arest{display:contents}.arest[hidden]{display:none}
+.linkish{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+.alarms{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.acard{border:1px solid #5a1d18;border-left:3px solid var(--hot);border-radius:6px;padding:10px 12px;background:#120706;display:flex;flex-direction:column;gap:6px}
+.acard b{color:var(--ink);font-weight:500;font-size:15px}
+.acard .acts{display:flex;gap:8px;flex-wrap:wrap}
+.acard .acts a,.acard .acts button{font:13px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1px solid #3a3a37;border-radius:4px;padding:5px 9px;min-height:32px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.acard .acts a{border-color:var(--hot)}
+.mood{display:inline-block;margin-right:6px;font-size:11px;border-radius:3px;padding:0 6px;vertical-align:1px;text-transform:uppercase;letter-spacing:.06em}.mood.hope{color:#d8c08a;border:1px solid #d8c08a}.mood.dread{color:#ff8a80;border:1px solid #ff8a80}
+.trendtag{display:inline-block;margin-left:6px;font-size:11px;color:var(--dim);border:1px solid #3a3a37;border-radius:3px;padding:0 5px;vertical-align:1px}
+.alarms .small{color:var(--dim);font-size:12px}
+@media(max-width:600px){.lede{display:none}.acard .small{display:none}}
+.srcbtn{display:inline-block;margin-top:4px;font-size:12px;color:var(--ink);border:1px solid var(--hot);border-radius:4px;padding:2px 7px;text-decoration:none;white-space:nowrap}
+.alarms button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.tsub{font-size:12px;font-weight:400;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 0}
+.chips button{background:none;border:1px solid #444;color:var(--dim);border-radius:999px;padding:6px 12px;min-height:36px;font:14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vb{display:inline-block;white-space:nowrap;font-size:12px;padding:2px 7px;border:1px solid #444;border-radius:3px;color:#8d8d88}
+.vb.al{border-color:var(--hot);color:var(--hot)}.vb.un{border-color:#e9e9e4;color:#fff}
+.stale{font-size:11px;color:#bbb;border:1px dashed #666;border-radius:3px;padding:1px 5px;margin-left:4px}
+#tbl tbody tr{cursor:pointer}#tbl tbody tr:hover{background:#111}
+.search{display:flex;gap:8px;align-items:center;padding-top:10px}
+.search input{max-width:360px}
+#sres{list-style:none;margin:6px 0 0;padding:0;max-width:520px}
+#sres button{width:100%;text-align:left;background:var(--panel);border:1px solid #222;color:var(--ink);padding:8px 10px;min-height:40px;font:14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.detail{position:fixed;inset:0;z-index:20;background:#000c;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow-y:auto}
+.dbox{background:#0a0a09;border:1px solid #333;max-width:760px;width:100%;padding:20px}
+.dbox h2{margin:0 0 4px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.dgrid div{border:1px solid #222;padding:10px}.dgrid b{display:block;font:500 20px 'IBM Plex Mono',monospace}
+.spark{width:100%;height:48px;display:block;margin:0 0 10px;border-bottom:1px solid #2a2a28}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .where{color:var(--dim);font-size:13px;margin:0 0 10px}
+.card .sig{font-size:15px;margin:0 0 8px}
+.card .base{font-size:14px;color:#c9c9c4;margin:0 0 10px}
+.tag{display:inline-block;white-space:nowrap;font-size:12px;padding:2px 7px;border:1px solid #444;border-radius:3px;margin-right:6px;color:#d0d0cc}
+.tag.al{border-color:var(--hot);color:var(--hot)}.tag.un{border-color:#e9e9e4;color:#fff}.tag.sq{border-color:#444;color:#8d8d88}
+.tag.o{border-color:#e9e9e4;color:#fff}.tag.p{border-color:#7a7a76}.tag.s{border-color:#555;color:#aaa}.tag.x{border-style:dashed;color:#999}
+.wire{list-style:none;margin:0;padding:0}
+.wire li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid #1b1b1a}
+.wire .d{color:var(--dim);font:13px "IBM Plex Mono",monospace;padding-top:2px}
+.wire a{text-decoration:none}.wire a:hover{text-decoration:underline}
+.wire .m{font-size:13px;color:var(--dim);grid-column:2}
+.wire li.sec a{color:#bdbdb8}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:2px 16px;margin:8px 0 14px}
+.picker label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px;cursor:pointer}
+.picker input{width:18px;height:18px;accent-color:#fff}
+textarea,input[type=text]{width:100%;background:var(--panel);color:var(--ink);border:1px solid #333;border-radius:6px;font:15px/1.4 "IBM Plex Mono",monospace;padding:10px}
+textarea{min-height:130px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;font:500 15px "IBM Plex Sans",sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid #444}
+pre{background:var(--panel);border:1px solid var(--line);padding:14px;overflow-x:auto;font:13px/1.5 "IBM Plex Mono",monospace;margin:8px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.small{font-size:13px;color:var(--dim)}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--dim);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #1b1b1a}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}.stack td:empty{display:none}.wire li{grid-template-columns:minmax(0,1fr)}.wire .m{grid-column:1}}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky .st{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#f2f2ee 50%,transparent 51%),radial-gradient(1.2px 1.2px at 34% 62%,#d8c08a 50%,transparent 51%),radial-gradient(1px 1px at 91% 47%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 55% 88%,#f2f2ee 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 81%,#d8c08a 50%,transparent 51%),radial-gradient(1px 1px at 66% 36%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 23% 40%,#f2f2ee 50%,transparent 51%),radial-gradient(1.4px 1.4px at 4% 8%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 44% 14%,#f2f2ee 50%,transparent 51%),radial-gradient(1.5px 1.5px at 95% 22%,#d8c08a 50%,transparent 51%),radial-gradient(1px 1px at 18% 33%,#f2f2ee 50%,transparent 51%),radial-gradient(1.4px 1.4px at 60% 52%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 84% 70%,#f2f2ee 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 78%,#d8c08a 50%,transparent 51%),radial-gradient(1px 1px at 72% 94%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 10% 57%,#f2f2ee 50%,transparent 51%),radial-gradient(1.2px 1.2px at 50% 30%,#f2f2ee 50%,transparent 51%),radial-gradient(1px 1px at 29% 92%,#f2f2ee 50%,transparent 51%),radial-gradient(1.2px 1.2px at 97% 85%,#f2f2ee 50%,transparent 51%);background-size:620px 520px;opacity:.6}
+.sky .st2{background-size:410px 370px;background-position:130px 90px;opacity:.3;animation:twk 9s ease-in-out infinite alternate}
+.sky svg{position:absolute;color:#d8c08a}
+.sky .arc{right:-120px;bottom:-60px;width:620px;opacity:.16}
+.sky .cons{left:3%;bottom:12%;width:170px;opacity:.34}
+.sky .drift{top:22%;left:-60px;width:34px;opacity:0;animation:drift 150s linear 20s infinite}
+@keyframes twk{from{opacity:.15}to{opacity:.4}}
+@keyframes drift{0%{transform:translateX(0);opacity:0}4%{opacity:.4}46%{opacity:.4}50%{transform:translateX(calc(100vw + 120px));opacity:0}100%{transform:translateX(calc(100vw + 120px));opacity:0}}
+@media(max-width:760px){.sky .cons{width:100px;bottom:6%}.sky .arc{width:420px}}
+@media(prefers-reduced-motion:reduce){.sky .st2,.sky .drift{animation:none}.sky .drift{display:none}}
+.lpair{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.lpair h3{margin:0 0 8px;font-size:15px;font-weight:500}.lpair select{max-width:44%}.lag{display:flex;gap:10px;align-items:center;font-size:14px;margin:10px 0;flex-wrap:wrap}.lag input{flex:1 1 160px;accent-color:#d8c08a}.pout{margin:6px 0;font-size:14px}.pout b{font-weight:500}#pbars{width:100%;max-width:520px;height:auto;display:block}#pbars rect{cursor:pointer}
+.lopen,.layer>summary.lbtn{display:inline-flex;align-items:center;gap:10px;background:#d8c08a;color:#050505;border:0;border-radius:8px;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:0 2px 0 #8a7748,0 6px 18px rgba(216,192,138,.18)}
+.layer{border:0;margin-top:10px;padding:0}.layer>summary.lbtn{padding:13px 22px;min-height:50px;list-style:none}.layer>summary.lbtn::-webkit-details-marker{display:none}.layer>summary.lbtn::before{content:none}.layer>summary.lbtn .chev::after{content:"▾";margin-left:4px}.layer[open]>summary.lbtn .chev::after{content:"▴"}.layer[open]{border:0}.layer[open] .layerbody{border:1px solid #d8c08a;border-radius:8px;margin-top:12px}
+.golayer{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}.layer>summary.lbtn{display:none}.golayer h2{margin:0 0 4px}
+.ringsh{margin:22px 0 6px;font-size:24px;font-weight:500}.ringssub{margin:0 0 12px;max-width:70ch}.lh{margin:0;font-size:18px;font-weight:500}.lhs{margin:2px 0 12px}
+.lopen{padding:7px 14px;min-height:36px;font-size:14px;width:auto;white-space:nowrap;flex:none}.lico{flex:none;width:18px;height:18px}.lopen:hover,.layer>summary.lbtn:hover{background:#e8d4a0}
+.fabl{position:fixed;right:16px;bottom:16px;z-index:5;padding:11px 16px;min-height:44px;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:no-preference){.fabl{animation:fabp 3s ease-in-out 2s 2}@keyframes fabp{50%{box-shadow:0 0 0 7px rgba(216,192,138,.18)}}}
+@media(max-width:560px){.fabl span{display:none}.fabl{padding:11px 13px;border-radius:50%}}
+.rchwrap{padding-block:0 14px}.rchcap{margin:0 0 8px}.rchips{display:flex;flex-wrap:wrap;gap:8px}.rchip{display:inline-flex;align-items:center;gap:8px;background:none;color:var(--ink);border:1px solid #3a3a37;border-radius:999px;padding:6px 12px;min-height:36px;font:14px "IBM Plex Sans",sans-serif;cursor:pointer}.rchip i{width:10px;height:10px;border-radius:50%;background:#d8c08a;flex:none}.rchip.hot i{background:#ff4b3e}.rchip.hot{border-color:#6a2a25}.rchip:hover,.rchip:focus-visible{border-color:#d8c08a;background:rgba(216,192,138,.1)}.rchip b{font-weight:500;color:var(--dim)}
+.saturn.hl #rback g:not(.on),.saturn.hl #rfront g:not(.on){opacity:.15}.saturn.hl g.on path{stroke-width:3px}
+@media(max-width:560px){.rchip{font-size:13px;padding:6px 10px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="st"></div><div class="st st2"></div><svg class="arc" viewBox="0 0 600 300" fill="none" stroke="currentColor"><ellipse cx="300" cy="190" rx="290" ry="100"/><ellipse cx="300" cy="190" rx="250" ry="84"/><ellipse cx="300" cy="190" rx="210" ry="70"/></svg><svg class="cons" viewBox="0 0 150 90" fill="currentColor" stroke="currentColor" stroke-width=".6"><g stroke-opacity=".6" fill="none"><path d="M18 52L40 40 66 46 90 36 112 48 98 70 60 72 36 66z"/><path d="M112 48L128 34 142 38"/></g><circle cx="18" cy="52" r="1.6"/><circle cx="40" cy="40" r="1.8"/><circle cx="66" cy="46" r="1.4"/><circle cx="90" cy="36" r="1.8"/><circle cx="112" cy="48" r="1.6"/><circle cx="98" cy="70" r="1.4"/><circle cx="60" cy="72" r="1.6"/><circle cx="36" cy="66" r="1.4"/><circle cx="128" cy="34" r="1.6"/><circle cx="142" cy="38" r="1.3"/></svg><svg class="drift" viewBox="0 0 40 34"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20a5 5 0 0 1 2-9 6 6 0 0 1 10-2 6 6 0 0 1 8 4 5 5 0 0 1 1 7z"/><path d="M12 25v6M26 25v6"/><path d="M31 15a3.2 2.6 0 0 1 6 1.5 3 3 0 0 1-4 3"/></g></svg></div>
+<nav aria-label="Sections" id="nav"><div class="w navrow"><a class="navbrand" id="brand" href="#pulse" aria-label="Saturn Shepherd, home"><span class="bt"><span class="mark"><span class="full">Saturn Shepherd</span><span class="short">SatShep</span></span><span class="snap">What strays from orbit</span></span></a><div class="tabs" role="tablist" id="tabs"></div></div></nav>
+<header class="hero"><div class="w hgrid">
+  <div>
+    <p class="eyebrow" id="eyebrow">Leading Stray Ring</p>
+    <p class="sub" id="sub"></p>
+    <p class="sub2" id="sub2"></p>
+    <p class="hacts" id="hacts"></p>
+    <p class="hint">Tap a moon to switch pages. Every line chart here is a ring, because cosmically everything is cyclical.</p>
+  </div>
+  <svg class="saturn" id="rings" viewBox="-70 10 540 280" role="img" aria-label="Saturn. Each ring is the last twelve months of one of the most off-normal rings, red where it is far from normal. The eight moons are the pages.">
+<defs><clipPath id="pl"><circle cx="200" cy="150" r="64"/></clipPath><radialGradient id="glow"><stop offset="0" stop-color="#d8c08a" stop-opacity=".18"/><stop offset="1" stop-color="#d8c08a" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="150" rx="200" ry="115" fill="url(#glow)"/>
+<g id="rback" transform="rotate(-14 200 150)"></g>
+<circle cx="200" cy="150" r="64" fill="#050505"/>
+<g transform="translate(200 150) scale(.889) translate(-200 -150)"><g clip-path="url(#pl)"><path d="M128.0 88.0 L130.4 88.0 L132.8 87.9 L135.2 87.9 L137.6 88.0 L140.0 87.9 L142.4 87.8 L144.8 87.9 L147.2 87.8 L149.6 87.8 L152.0 87.8 L154.4 87.7 L156.8 87.7 L159.2 87.5 L161.6 87.7 L164.0 87.6 L166.4 84.4 L168.8 87.1 L171.2 86.0 L173.6 87.7 L176.0 87.9 L178.4 84.7 L180.8 84.3 L183.2 83.2 L185.6 82.6 L188.0 86.3 L190.4 74.5 L192.8 83.1 L195.2 87.0 L197.6 86.0 L200.0 87.8 L202.4 86.7 L204.8 86.9 L207.2 87.3 L209.6 87.5 L212.0 85.4 L214.4 87.8 L216.8 86.9 L219.2 87.5 L221.6 84.1 L224.0 82.1 L226.4 86.8 L228.8 87.4 L231.2 85.8 L233.6 87.6 L236.0 87.7 L238.4 87.6 L240.8 87.9 L243.2 87.7 L245.6 87.6 L248.0 87.8 L250.4 87.9 L252.8 87.8 L255.2 88.0 L257.6 87.8 L260.0 87.8 L262.4 88.0 L264.8 87.9 L267.2 88.0 L269.6 88.0 L272.0 88.0 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 88.0 L130.4 88.0 L132.8 87.9 L135.2 87.9 L137.6 88.0 L140.0 87.9 L142.4 87.8 L144.8 87.9 L147.2 87.8 L149.6 87.8 L152.0 87.8 L154.4 87.7 L156.8 87.7 L159.2 87.5 L161.6 87.7 L164.0 87.6 L166.4 84.4 L168.8 87.1 L171.2 86.0 L173.6 87.7 L176.0 87.9 L178.4 84.7 L180.8 84.3 L183.2 83.2 L185.6 82.6 L188.0 86.3 L190.4 74.5 L192.8 83.1 L195.2 87.0 L197.6 86.0 L200.0 87.8 L202.4 86.7 L204.8 86.9 L207.2 87.3 L209.6 87.5 L212.0 85.4 L214.4 87.8 L216.8 86.9 L219.2 87.5 L221.6 84.1 L224.0 82.1 L226.4 86.8 L228.8 87.4 L231.2 85.8 L233.6 87.6 L236.0 87.7 L238.4 87.6 L240.8 87.9 L243.2 87.7 L245.6 87.6 L248.0 87.8 L250.4 87.9 L252.8 87.8 L255.2 88.0 L257.6 87.8 L260.0 87.8 L262.4 88.0 L264.8 87.9 L267.2 88.0 L269.6 88.0 L272.0 88.0" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 96.4 L130.4 96.4 L132.8 96.3 L135.2 96.4 L137.6 96.3 L140.0 96.4 L142.4 96.4 L144.8 96.2 L147.2 96.1 L149.6 96.2 L152.0 96.4 L154.4 96.2 L156.8 96.0 L159.2 95.5 L161.6 96.1 L164.0 96.1 L166.4 94.8 L168.8 95.7 L171.2 95.9 L173.6 91.2 L176.0 95.6 L178.4 95.8 L180.8 93.9 L183.2 93.0 L185.6 92.9 L188.0 85.6 L190.4 92.8 L192.8 88.0 L195.2 93.6 L197.6 94.6 L200.0 95.6 L202.4 91.3 L204.8 88.3 L207.2 87.1 L209.6 95.2 L212.0 94.2 L214.4 94.3 L216.8 94.7 L219.2 93.6 L221.6 96.0 L224.0 94.2 L226.4 95.9 L228.8 93.7 L231.2 92.6 L233.6 96.2 L236.0 95.8 L238.4 96.2 L240.8 95.9 L243.2 96.4 L245.6 96.0 L248.0 96.1 L250.4 96.0 L252.8 96.3 L255.2 96.3 L257.6 96.4 L260.0 96.3 L262.4 96.3 L264.8 96.3 L267.2 96.4 L269.6 96.4 L272.0 96.4 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 96.4 L130.4 96.4 L132.8 96.3 L135.2 96.4 L137.6 96.3 L140.0 96.4 L142.4 96.4 L144.8 96.2 L147.2 96.1 L149.6 96.2 L152.0 96.4 L154.4 96.2 L156.8 96.0 L159.2 95.5 L161.6 96.1 L164.0 96.1 L166.4 94.8 L168.8 95.7 L171.2 95.9 L173.6 91.2 L176.0 95.6 L178.4 95.8 L180.8 93.9 L183.2 93.0 L185.6 92.9 L188.0 85.6 L190.4 92.8 L192.8 88.0 L195.2 93.6 L197.6 94.6 L200.0 95.6 L202.4 91.3 L204.8 88.3 L207.2 87.1 L209.6 95.2 L212.0 94.2 L214.4 94.3 L216.8 94.7 L219.2 93.6 L221.6 96.0 L224.0 94.2 L226.4 95.9 L228.8 93.7 L231.2 92.6 L233.6 96.2 L236.0 95.8 L238.4 96.2 L240.8 95.9 L243.2 96.4 L245.6 96.0 L248.0 96.1 L250.4 96.0 L252.8 96.3 L255.2 96.3 L257.6 96.4 L260.0 96.3 L262.4 96.3 L264.8 96.3 L267.2 96.4 L269.6 96.4 L272.0 96.4" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 104.8 L130.4 104.8 L132.8 104.8 L135.2 104.8 L137.6 104.8 L140.0 104.7 L142.4 104.7 L144.8 104.7 L147.2 104.6 L149.6 104.6 L152.0 104.8 L154.4 104.4 L156.8 104.4 L159.2 104.6 L161.6 104.4 L164.0 104.7 L166.4 104.5 L168.8 101.7 L171.2 104.1 L173.6 104.7 L176.0 101.2 L178.4 97.7 L180.8 97.6 L183.2 103.1 L185.6 100.5 L188.0 101.1 L190.4 98.2 L192.8 104.0 L195.2 103.9 L197.6 100.7 L200.0 104.0 L202.4 103.8 L204.8 100.9 L207.2 102.4 L209.6 102.8 L212.0 103.0 L214.4 104.8 L216.8 103.4 L219.2 101.1 L221.6 100.7 L224.0 104.2 L226.4 102.5 L228.8 104.6 L231.2 104.5 L233.6 104.4 L236.0 104.0 L238.4 104.7 L240.8 104.4 L243.2 104.4 L245.6 104.6 L248.0 104.5 L250.4 104.6 L252.8 104.5 L255.2 104.6 L257.6 104.6 L260.0 104.7 L262.4 104.8 L264.8 104.7 L267.2 104.8 L269.6 104.8 L272.0 104.8 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 104.8 L130.4 104.8 L132.8 104.8 L135.2 104.8 L137.6 104.8 L140.0 104.7 L142.4 104.7 L144.8 104.7 L147.2 104.6 L149.6 104.6 L152.0 104.8 L154.4 104.4 L156.8 104.4 L159.2 104.6 L161.6 104.4 L164.0 104.7 L166.4 104.5 L168.8 101.7 L171.2 104.1 L173.6 104.7 L176.0 101.2 L178.4 97.7 L180.8 97.6 L183.2 103.1 L185.6 100.5 L188.0 101.1 L190.4 98.2 L192.8 104.0 L195.2 103.9 L197.6 100.7 L200.0 104.0 L202.4 103.8 L204.8 100.9 L207.2 102.4 L209.6 102.8 L212.0 103.0 L214.4 104.8 L216.8 103.4 L219.2 101.1 L221.6 100.7 L224.0 104.2 L226.4 102.5 L228.8 104.6 L231.2 104.5 L233.6 104.4 L236.0 104.0 L238.4 104.7 L240.8 104.4 L243.2 104.4 L245.6 104.6 L248.0 104.5 L250.4 104.6 L252.8 104.5 L255.2 104.6 L257.6 104.6 L260.0 104.7 L262.4 104.8 L264.8 104.7 L267.2 104.8 L269.6 104.8 L272.0 104.8" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 113.2 L130.4 113.2 L132.8 113.1 L135.2 113.2 L137.6 113.1 L140.0 113.2 L142.4 113.1 L144.8 112.9 L147.2 112.9 L149.6 113.1 L152.0 113.1 L154.4 113.1 L156.8 112.9 L159.2 112.7 L161.6 112.7 L164.0 112.8 L166.4 109.4 L168.8 113.1 L171.2 109.3 L173.6 112.6 L176.0 112.9 L178.4 111.8 L180.8 110.5 L183.2 112.4 L185.6 112.3 L188.0 111.4 L190.4 106.3 L192.8 111.4 L195.2 111.7 L197.6 107.8 L200.0 105.8 L202.4 110.4 L204.8 103.3 L207.2 105.6 L209.6 110.7 L212.0 109.7 L214.4 111.4 L216.8 107.9 L219.2 109.0 L221.6 107.5 L224.0 112.7 L226.4 110.4 L228.8 112.5 L231.2 112.6 L233.6 112.8 L236.0 113.2 L238.4 113.2 L240.8 112.8 L243.2 112.7 L245.6 112.8 L248.0 113.2 L250.4 113.1 L252.8 112.9 L255.2 113.1 L257.6 113.0 L260.0 113.2 L262.4 113.1 L264.8 113.1 L267.2 113.1 L269.6 113.2 L272.0 113.2 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 113.2 L130.4 113.2 L132.8 113.1 L135.2 113.2 L137.6 113.1 L140.0 113.2 L142.4 113.1 L144.8 112.9 L147.2 112.9 L149.6 113.1 L152.0 113.1 L154.4 113.1 L156.8 112.9 L159.2 112.7 L161.6 112.7 L164.0 112.8 L166.4 109.4 L168.8 113.1 L171.2 109.3 L173.6 112.6 L176.0 112.9 L178.4 111.8 L180.8 110.5 L183.2 112.4 L185.6 112.3 L188.0 111.4 L190.4 106.3 L192.8 111.4 L195.2 111.7 L197.6 107.8 L200.0 105.8 L202.4 110.4 L204.8 103.3 L207.2 105.6 L209.6 110.7 L212.0 109.7 L214.4 111.4 L216.8 107.9 L219.2 109.0 L221.6 107.5 L224.0 112.7 L226.4 110.4 L228.8 112.5 L231.2 112.6 L233.6 112.8 L236.0 113.2 L238.4 113.2 L240.8 112.8 L243.2 112.7 L245.6 112.8 L248.0 113.2 L250.4 113.1 L252.8 112.9 L255.2 113.1 L257.6 113.0 L260.0 113.2 L262.4 113.1 L264.8 113.1 L267.2 113.1 L269.6 113.2 L272.0 113.2" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 121.6 L130.4 121.6 L132.8 121.5 L135.2 121.5 L137.6 121.4 L140.0 121.6 L142.4 121.4 L144.8 121.4 L147.2 121.3 L149.6 121.3 L152.0 121.6 L154.4 121.2 L156.8 121.5 L159.2 121.1 L161.6 121.3 L164.0 121.3 L166.4 119.3 L168.8 120.5 L171.2 120.4 L173.6 121.4 L176.0 119.2 L178.4 118.9 L180.8 115.9 L183.2 114.0 L185.6 120.5 L188.0 118.4 L190.4 114.1 L192.8 120.4 L195.2 117.3 L197.6 115.1 L200.0 118.9 L202.4 119.4 L204.8 121.4 L207.2 111.5 L209.6 120.5 L212.0 121.4 L214.4 117.5 L216.8 118.9 L219.2 111.3 L221.6 118.6 L224.0 120.8 L226.4 117.7 L228.8 119.1 L231.2 121.2 L233.6 120.1 L236.0 121.3 L238.4 121.2 L240.8 121.3 L243.2 121.3 L245.6 121.6 L248.0 121.6 L250.4 121.4 L252.8 121.4 L255.2 121.6 L257.6 121.4 L260.0 121.5 L262.4 121.5 L264.8 121.6 L267.2 121.6 L269.6 121.6 L272.0 121.6 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 121.6 L130.4 121.6 L132.8 121.5 L135.2 121.5 L137.6 121.4 L140.0 121.6 L142.4 121.4 L144.8 121.4 L147.2 121.3 L149.6 121.3 L152.0 121.6 L154.4 121.2 L156.8 121.5 L159.2 121.1 L161.6 121.3 L164.0 121.3 L166.4 119.3 L168.8 120.5 L171.2 120.4 L173.6 121.4 L176.0 119.2 L178.4 118.9 L180.8 115.9 L183.2 114.0 L185.6 120.5 L188.0 118.4 L190.4 114.1 L192.8 120.4 L195.2 117.3 L197.6 115.1 L200.0 118.9 L202.4 119.4 L204.8 121.4 L207.2 111.5 L209.6 120.5 L212.0 121.4 L214.4 117.5 L216.8 118.9 L219.2 111.3 L221.6 118.6 L224.0 120.8 L226.4 117.7 L228.8 119.1 L231.2 121.2 L233.6 120.1 L236.0 121.3 L238.4 121.2 L240.8 121.3 L243.2 121.3 L245.6 121.6 L248.0 121.6 L250.4 121.4 L252.8 121.4 L255.2 121.6 L257.6 121.4 L260.0 121.5 L262.4 121.5 L264.8 121.6 L267.2 121.6 L269.6 121.6 L272.0 121.6" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 130.0 L130.4 130.0 L132.8 130.0 L135.2 129.9 L137.6 129.9 L140.0 129.9 L142.4 129.9 L144.8 129.9 L147.2 129.9 L149.6 129.8 L152.0 129.9 L154.4 129.8 L156.8 129.7 L159.2 129.6 L161.6 129.8 L164.0 129.9 L166.4 129.8 L168.8 127.2 L171.2 129.6 L173.6 127.7 L176.0 128.6 L178.4 124.3 L180.8 125.3 L183.2 129.6 L185.6 128.5 L188.0 127.2 L190.4 128.5 L192.8 130.0 L195.2 122.7 L197.6 129.1 L200.0 129.5 L202.4 128.8 L204.8 129.0 L207.2 126.6 L209.6 123.9 L212.0 125.9 L214.4 122.3 L216.8 129.3 L219.2 123.3 L221.6 129.4 L224.0 129.6 L226.4 129.6 L228.8 129.2 L231.2 129.9 L233.6 129.9 L236.0 129.4 L238.4 130.0 L240.8 129.2 L243.2 129.7 L245.6 129.8 L248.0 129.7 L250.4 129.7 L252.8 130.0 L255.2 129.9 L257.6 129.9 L260.0 129.9 L262.4 129.9 L264.8 129.9 L267.2 130.0 L269.6 130.0 L272.0 130.0 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 130.0 L130.4 130.0 L132.8 130.0 L135.2 129.9 L137.6 129.9 L140.0 129.9 L142.4 129.9 L144.8 129.9 L147.2 129.9 L149.6 129.8 L152.0 129.9 L154.4 129.8 L156.8 129.7 L159.2 129.6 L161.6 129.8 L164.0 129.9 L166.4 129.8 L168.8 127.2 L171.2 129.6 L173.6 127.7 L176.0 128.6 L178.4 124.3 L180.8 125.3 L183.2 129.6 L185.6 128.5 L188.0 127.2 L190.4 128.5 L192.8 130.0 L195.2 122.7 L197.6 129.1 L200.0 129.5 L202.4 128.8 L204.8 129.0 L207.2 126.6 L209.6 123.9 L212.0 125.9 L214.4 122.3 L216.8 129.3 L219.2 123.3 L221.6 129.4 L224.0 129.6 L226.4 129.6 L228.8 129.2 L231.2 129.9 L233.6 129.9 L236.0 129.4 L238.4 130.0 L240.8 129.2 L243.2 129.7 L245.6 129.8 L248.0 129.7 L250.4 129.7 L252.8 130.0 L255.2 129.9 L257.6 129.9 L260.0 129.9 L262.4 129.9 L264.8 129.9 L267.2 130.0 L269.6 130.0 L272.0 130.0" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 138.4 L130.4 138.4 L132.8 138.4 L135.2 138.3 L137.6 138.4 L140.0 138.4 L142.4 138.3 L144.8 138.2 L147.2 138.2 L149.6 138.4 L152.0 138.1 L154.4 138.4 L156.8 138.1 L159.2 138.1 L161.6 138.3 L164.0 138.2 L166.4 138.0 L168.8 136.2 L171.2 130.4 L173.6 135.5 L176.0 133.3 L178.4 137.3 L180.8 137.8 L183.2 134.4 L185.6 135.8 L188.0 138.3 L190.4 130.2 L192.8 135.5 L195.2 132.4 L197.6 138.0 L200.0 131.6 L202.4 137.5 L204.8 137.0 L207.2 136.6 L209.6 137.3 L212.0 133.9 L214.4 137.9 L216.8 135.5 L219.2 133.9 L221.6 137.8 L224.0 135.5 L226.4 138.1 L228.8 136.8 L231.2 138.1 L233.6 138.1 L236.0 138.0 L238.4 138.0 L240.8 138.0 L243.2 138.2 L245.6 138.0 L248.0 138.1 L250.4 138.1 L252.8 138.3 L255.2 138.2 L257.6 138.4 L260.0 138.3 L262.4 138.3 L264.8 138.3 L267.2 138.4 L269.6 138.4 L272.0 138.4 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 138.4 L130.4 138.4 L132.8 138.4 L135.2 138.3 L137.6 138.4 L140.0 138.4 L142.4 138.3 L144.8 138.2 L147.2 138.2 L149.6 138.4 L152.0 138.1 L154.4 138.4 L156.8 138.1 L159.2 138.1 L161.6 138.3 L164.0 138.2 L166.4 138.0 L168.8 136.2 L171.2 130.4 L173.6 135.5 L176.0 133.3 L178.4 137.3 L180.8 137.8 L183.2 134.4 L185.6 135.8 L188.0 138.3 L190.4 130.2 L192.8 135.5 L195.2 132.4 L197.6 138.0 L200.0 131.6 L202.4 137.5 L204.8 137.0 L207.2 136.6 L209.6 137.3 L212.0 133.9 L214.4 137.9 L216.8 135.5 L219.2 133.9 L221.6 137.8 L224.0 135.5 L226.4 138.1 L228.8 136.8 L231.2 138.1 L233.6 138.1 L236.0 138.0 L238.4 138.0 L240.8 138.0 L243.2 138.2 L245.6 138.0 L248.0 138.1 L250.4 138.1 L252.8 138.3 L255.2 138.2 L257.6 138.4 L260.0 138.3 L262.4 138.3 L264.8 138.3 L267.2 138.4 L269.6 138.4 L272.0 138.4" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 146.8 L130.4 146.8 L132.8 146.8 L135.2 146.7 L137.6 146.7 L140.0 146.7 L142.4 146.6 L144.8 146.7 L147.2 146.6 L149.6 146.5 L152.0 146.6 L154.4 146.6 L156.8 146.7 L159.2 146.5 L161.6 146.6 L164.0 146.6 L166.4 144.8 L168.8 146.1 L171.2 146.5 L173.6 146.4 L176.0 146.0 L178.4 146.0 L180.8 144.4 L183.2 144.3 L185.6 142.7 L188.0 146.5 L190.4 143.9 L192.8 146.5 L195.2 141.1 L197.6 144.4 L200.0 141.5 L202.4 146.1 L204.8 145.4 L207.2 142.1 L209.6 146.6 L212.0 136.2 L214.4 146.6 L216.8 145.4 L219.2 146.2 L221.6 146.2 L224.0 140.7 L226.4 146.4 L228.8 143.9 L231.2 145.8 L233.6 145.5 L236.0 146.5 L238.4 146.4 L240.8 146.7 L243.2 146.7 L245.6 146.7 L248.0 146.7 L250.4 146.6 L252.8 146.7 L255.2 146.6 L257.6 146.7 L260.0 146.6 L262.4 146.8 L264.8 146.8 L267.2 146.8 L269.6 146.8 L272.0 146.8 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 146.8 L130.4 146.8 L132.8 146.8 L135.2 146.7 L137.6 146.7 L140.0 146.7 L142.4 146.6 L144.8 146.7 L147.2 146.6 L149.6 146.5 L152.0 146.6 L154.4 146.6 L156.8 146.7 L159.2 146.5 L161.6 146.6 L164.0 146.6 L166.4 144.8 L168.8 146.1 L171.2 146.5 L173.6 146.4 L176.0 146.0 L178.4 146.0 L180.8 144.4 L183.2 144.3 L185.6 142.7 L188.0 146.5 L190.4 143.9 L192.8 146.5 L195.2 141.1 L197.6 144.4 L200.0 141.5 L202.4 146.1 L204.8 145.4 L207.2 142.1 L209.6 146.6 L212.0 136.2 L214.4 146.6 L216.8 145.4 L219.2 146.2 L221.6 146.2 L224.0 140.7 L226.4 146.4 L228.8 143.9 L231.2 145.8 L233.6 145.5 L236.0 146.5 L238.4 146.4 L240.8 146.7 L243.2 146.7 L245.6 146.7 L248.0 146.7 L250.4 146.6 L252.8 146.7 L255.2 146.6 L257.6 146.7 L260.0 146.6 L262.4 146.8 L264.8 146.8 L267.2 146.8 L269.6 146.8 L272.0 146.8" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 155.2 L130.4 155.2 L132.8 155.2 L135.2 155.1 L137.6 155.0 L140.0 155.1 L142.4 155.0 L144.8 155.0 L147.2 155.0 L149.6 155.1 L152.0 155.0 L154.4 155.1 L156.8 155.1 L159.2 154.7 L161.6 155.0 L164.0 154.9 L166.4 154.9 L168.8 155.1 L171.2 154.9 L173.6 154.9 L176.0 154.6 L178.4 154.8 L180.8 147.0 L183.2 154.0 L185.6 154.6 L188.0 148.0 L190.4 152.3 L192.8 149.4 L195.2 154.0 L197.6 154.4 L200.0 149.1 L202.4 152.0 L204.8 153.9 L207.2 154.3 L209.6 145.6 L212.0 146.6 L214.4 147.9 L216.8 153.1 L219.2 152.7 L221.6 155.0 L224.0 152.7 L226.4 154.6 L228.8 155.2 L231.2 154.9 L233.6 152.5 L236.0 154.8 L238.4 155.1 L240.8 155.1 L243.2 154.8 L245.6 154.9 L248.0 155.2 L250.4 155.2 L252.8 155.0 L255.2 155.1 L257.6 155.0 L260.0 155.1 L262.4 155.1 L264.8 155.1 L267.2 155.2 L269.6 155.2 L272.0 155.2 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 155.2 L130.4 155.2 L132.8 155.2 L135.2 155.1 L137.6 155.0 L140.0 155.1 L142.4 155.0 L144.8 155.0 L147.2 155.0 L149.6 155.1 L152.0 155.0 L154.4 155.1 L156.8 155.1 L159.2 154.7 L161.6 155.0 L164.0 154.9 L166.4 154.9 L168.8 155.1 L171.2 154.9 L173.6 154.9 L176.0 154.6 L178.4 154.8 L180.8 147.0 L183.2 154.0 L185.6 154.6 L188.0 148.0 L190.4 152.3 L192.8 149.4 L195.2 154.0 L197.6 154.4 L200.0 149.1 L202.4 152.0 L204.8 153.9 L207.2 154.3 L209.6 145.6 L212.0 146.6 L214.4 147.9 L216.8 153.1 L219.2 152.7 L221.6 155.0 L224.0 152.7 L226.4 154.6 L228.8 155.2 L231.2 154.9 L233.6 152.5 L236.0 154.8 L238.4 155.1 L240.8 155.1 L243.2 154.8 L245.6 154.9 L248.0 155.2 L250.4 155.2 L252.8 155.0 L255.2 155.1 L257.6 155.0 L260.0 155.1 L262.4 155.1 L264.8 155.1 L267.2 155.2 L269.6 155.2 L272.0 155.2" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 163.6 L130.4 163.6 L132.8 163.6 L135.2 163.5 L137.6 163.5 L140.0 163.4 L142.4 163.5 L144.8 163.5 L147.2 163.5 L149.6 163.4 L152.0 163.4 L154.4 163.6 L156.8 163.2 L159.2 163.2 L161.6 161.4 L164.0 163.5 L166.4 162.9 L168.8 163.0 L171.2 163.2 L173.6 160.3 L176.0 159.0 L178.4 159.1 L180.8 152.5 L183.2 158.8 L185.6 157.5 L188.0 161.4 L190.4 157.2 L192.8 155.6 L195.2 160.9 L197.6 162.0 L200.0 160.5 L202.4 161.2 L204.8 163.1 L207.2 160.3 L209.6 162.9 L212.0 162.1 L214.4 163.4 L216.8 162.7 L219.2 157.8 L221.6 156.8 L224.0 158.9 L226.4 162.8 L228.8 163.2 L231.2 163.4 L233.6 161.7 L236.0 163.3 L238.4 163.2 L240.8 163.3 L243.2 163.1 L245.6 163.6 L248.0 163.4 L250.4 163.5 L252.8 163.5 L255.2 163.3 L257.6 163.6 L260.0 163.4 L262.4 163.5 L264.8 163.5 L267.2 163.5 L269.6 163.6 L272.0 163.6 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 163.6 L130.4 163.6 L132.8 163.6 L135.2 163.5 L137.6 163.5 L140.0 163.4 L142.4 163.5 L144.8 163.5 L147.2 163.5 L149.6 163.4 L152.0 163.4 L154.4 163.6 L156.8 163.2 L159.2 163.2 L161.6 161.4 L164.0 163.5 L166.4 162.9 L168.8 163.0 L171.2 163.2 L173.6 160.3 L176.0 159.0 L178.4 159.1 L180.8 152.5 L183.2 158.8 L185.6 157.5 L188.0 161.4 L190.4 157.2 L192.8 155.6 L195.2 160.9 L197.6 162.0 L200.0 160.5 L202.4 161.2 L204.8 163.1 L207.2 160.3 L209.6 162.9 L212.0 162.1 L214.4 163.4 L216.8 162.7 L219.2 157.8 L221.6 156.8 L224.0 158.9 L226.4 162.8 L228.8 163.2 L231.2 163.4 L233.6 161.7 L236.0 163.3 L238.4 163.2 L240.8 163.3 L243.2 163.1 L245.6 163.6 L248.0 163.4 L250.4 163.5 L252.8 163.5 L255.2 163.3 L257.6 163.6 L260.0 163.4 L262.4 163.5 L264.8 163.5 L267.2 163.5 L269.6 163.6 L272.0 163.6" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 172.0 L130.4 172.0 L132.8 172.0 L135.2 172.0 L137.6 171.9 L140.0 171.8 L142.4 171.9 L144.8 172.0 L147.2 171.7 L149.6 171.8 L152.0 171.9 L154.4 171.8 L156.8 171.7 L159.2 171.7 L161.6 171.4 L164.0 171.9 L166.4 171.8 L168.8 171.6 L171.2 169.8 L173.6 171.3 L176.0 162.8 L178.4 168.5 L180.8 170.8 L183.2 167.5 L185.6 169.7 L188.0 168.1 L190.4 169.0 L192.8 171.9 L195.2 170.6 L197.6 169.9 L200.0 171.2 L202.4 169.5 L204.8 168.7 L207.2 171.1 L209.6 165.3 L212.0 171.3 L214.4 169.6 L216.8 159.7 L219.2 166.7 L221.6 166.2 L224.0 167.2 L226.4 170.4 L228.8 171.9 L231.2 171.4 L233.6 171.8 L236.0 171.4 L238.4 171.5 L240.8 171.6 L243.2 171.9 L245.6 171.7 L248.0 171.9 L250.4 171.8 L252.8 171.9 L255.2 171.7 L257.6 171.9 L260.0 172.0 L262.4 171.9 L264.8 171.9 L267.2 171.9 L269.6 172.0 L272.0 172.0 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 172.0 L130.4 172.0 L132.8 172.0 L135.2 172.0 L137.6 171.9 L140.0 171.8 L142.4 171.9 L144.8 172.0 L147.2 171.7 L149.6 171.8 L152.0 171.9 L154.4 171.8 L156.8 171.7 L159.2 171.7 L161.6 171.4 L164.0 171.9 L166.4 171.8 L168.8 171.6 L171.2 169.8 L173.6 171.3 L176.0 162.8 L178.4 168.5 L180.8 170.8 L183.2 167.5 L185.6 169.7 L188.0 168.1 L190.4 169.0 L192.8 171.9 L195.2 170.6 L197.6 169.9 L200.0 171.2 L202.4 169.5 L204.8 168.7 L207.2 171.1 L209.6 165.3 L212.0 171.3 L214.4 169.6 L216.8 159.7 L219.2 166.7 L221.6 166.2 L224.0 167.2 L226.4 170.4 L228.8 171.9 L231.2 171.4 L233.6 171.8 L236.0 171.4 L238.4 171.5 L240.8 171.6 L243.2 171.9 L245.6 171.7 L248.0 171.9 L250.4 171.8 L252.8 171.9 L255.2 171.7 L257.6 171.9 L260.0 172.0 L262.4 171.9 L264.8 171.9 L267.2 171.9 L269.6 172.0 L272.0 172.0" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 180.4 L130.4 180.4 L132.8 180.4 L135.2 180.3 L137.6 180.3 L140.0 180.3 L142.4 180.2 L144.8 180.3 L147.2 180.2 L149.6 180.2 L152.0 180.2 L154.4 180.3 L156.8 180.1 L159.2 180.0 L161.6 179.9 L164.0 180.4 L166.4 179.9 L168.8 179.0 L171.2 180.3 L173.6 178.8 L176.0 175.7 L178.4 179.1 L180.8 172.3 L183.2 178.7 L185.6 180.1 L188.0 180.0 L190.4 177.8 L192.8 179.8 L195.2 180.3 L197.6 175.3 L200.0 178.8 L202.4 174.8 L204.8 175.4 L207.2 177.7 L209.6 179.9 L212.0 179.7 L214.4 173.5 L216.8 179.7 L219.2 174.6 L221.6 178.8 L224.0 178.9 L226.4 180.0 L228.8 180.2 L231.2 174.4 L233.6 180.2 L236.0 180.0 L238.4 179.9 L240.8 180.1 L243.2 180.1 L245.6 180.1 L248.0 180.3 L250.4 180.2 L252.8 180.1 L255.2 180.1 L257.6 180.2 L260.0 180.3 L262.4 180.3 L264.8 180.3 L267.2 180.4 L269.6 180.4 L272.0 180.4 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 180.4 L130.4 180.4 L132.8 180.4 L135.2 180.3 L137.6 180.3 L140.0 180.3 L142.4 180.2 L144.8 180.3 L147.2 180.2 L149.6 180.2 L152.0 180.2 L154.4 180.3 L156.8 180.1 L159.2 180.0 L161.6 179.9 L164.0 180.4 L166.4 179.9 L168.8 179.0 L171.2 180.3 L173.6 178.8 L176.0 175.7 L178.4 179.1 L180.8 172.3 L183.2 178.7 L185.6 180.1 L188.0 180.0 L190.4 177.8 L192.8 179.8 L195.2 180.3 L197.6 175.3 L200.0 178.8 L202.4 174.8 L204.8 175.4 L207.2 177.7 L209.6 179.9 L212.0 179.7 L214.4 173.5 L216.8 179.7 L219.2 174.6 L221.6 178.8 L224.0 178.9 L226.4 180.0 L228.8 180.2 L231.2 174.4 L233.6 180.2 L236.0 180.0 L238.4 179.9 L240.8 180.1 L243.2 180.1 L245.6 180.1 L248.0 180.3 L250.4 180.2 L252.8 180.1 L255.2 180.1 L257.6 180.2 L260.0 180.3 L262.4 180.3 L264.8 180.3 L267.2 180.4 L269.6 180.4 L272.0 180.4" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 188.8 L130.4 188.8 L132.8 188.7 L135.2 188.8 L137.6 188.7 L140.0 188.7 L142.4 188.8 L144.8 188.7 L147.2 188.6 L149.6 188.7 L152.0 188.7 L154.4 188.5 L156.8 188.6 L159.2 188.6 L161.6 188.3 L164.0 188.5 L166.4 188.4 L168.8 187.9 L171.2 187.1 L173.6 187.4 L176.0 184.8 L178.4 188.1 L180.8 188.5 L183.2 184.1 L185.6 188.4 L188.0 181.9 L190.4 186.3 L192.8 188.2 L195.2 184.4 L197.6 186.8 L200.0 186.7 L202.4 184.5 L204.8 187.5 L207.2 184.3 L209.6 186.8 L212.0 184.6 L214.4 188.3 L216.8 188.2 L219.2 187.9 L221.6 185.3 L224.0 186.5 L226.4 183.6 L228.8 188.3 L231.2 187.5 L233.6 188.3 L236.0 188.6 L238.4 188.4 L240.8 188.4 L243.2 188.5 L245.6 188.3 L248.0 188.6 L250.4 188.7 L252.8 188.7 L255.2 188.7 L257.6 188.8 L260.0 188.7 L262.4 188.7 L264.8 188.8 L267.2 188.8 L269.6 188.8 L272.0 188.8 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 188.8 L130.4 188.8 L132.8 188.7 L135.2 188.8 L137.6 188.7 L140.0 188.7 L142.4 188.8 L144.8 188.7 L147.2 188.6 L149.6 188.7 L152.0 188.7 L154.4 188.5 L156.8 188.6 L159.2 188.6 L161.6 188.3 L164.0 188.5 L166.4 188.4 L168.8 187.9 L171.2 187.1 L173.6 187.4 L176.0 184.8 L178.4 188.1 L180.8 188.5 L183.2 184.1 L185.6 188.4 L188.0 181.9 L190.4 186.3 L192.8 188.2 L195.2 184.4 L197.6 186.8 L200.0 186.7 L202.4 184.5 L204.8 187.5 L207.2 184.3 L209.6 186.8 L212.0 184.6 L214.4 188.3 L216.8 188.2 L219.2 187.9 L221.6 185.3 L224.0 186.5 L226.4 183.6 L228.8 188.3 L231.2 187.5 L233.6 188.3 L236.0 188.6 L238.4 188.4 L240.8 188.4 L243.2 188.5 L245.6 188.3 L248.0 188.6 L250.4 188.7 L252.8 188.7 L255.2 188.7 L257.6 188.8 L260.0 188.7 L262.4 188.7 L264.8 188.8 L267.2 188.8 L269.6 188.8 L272.0 188.8" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 197.2 L130.4 197.2 L132.8 197.1 L135.2 197.2 L137.6 197.2 L140.0 197.1 L142.4 197.1 L144.8 197.0 L147.2 197.1 L149.6 197.1 L152.0 197.0 L154.4 197.1 L156.8 196.7 L159.2 196.9 L161.6 197.0 L164.0 197.1 L166.4 197.1 L168.8 196.7 L171.2 196.9 L173.6 194.1 L176.0 193.6 L178.4 191.0 L180.8 194.3 L183.2 196.9 L185.6 195.9 L188.0 187.4 L190.4 193.5 L192.8 197.0 L195.2 192.8 L197.6 196.5 L200.0 196.1 L202.4 193.9 L204.8 194.8 L207.2 196.0 L209.6 194.0 L212.0 194.9 L214.4 194.6 L216.8 197.1 L219.2 195.7 L221.6 194.4 L224.0 196.6 L226.4 192.0 L228.8 194.8 L231.2 195.3 L233.6 196.7 L236.0 196.9 L238.4 197.1 L240.8 197.1 L243.2 196.4 L245.6 197.1 L248.0 196.9 L250.4 196.9 L252.8 197.0 L255.2 197.2 L257.6 197.2 L260.0 197.1 L262.4 197.1 L264.8 197.2 L267.2 197.2 L269.6 197.2 L272.0 197.2 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 197.2 L130.4 197.2 L132.8 197.1 L135.2 197.2 L137.6 197.2 L140.0 197.1 L142.4 197.1 L144.8 197.0 L147.2 197.1 L149.6 197.1 L152.0 197.0 L154.4 197.1 L156.8 196.7 L159.2 196.9 L161.6 197.0 L164.0 197.1 L166.4 197.1 L168.8 196.7 L171.2 196.9 L173.6 194.1 L176.0 193.6 L178.4 191.0 L180.8 194.3 L183.2 196.9 L185.6 195.9 L188.0 187.4 L190.4 193.5 L192.8 197.0 L195.2 192.8 L197.6 196.5 L200.0 196.1 L202.4 193.9 L204.8 194.8 L207.2 196.0 L209.6 194.0 L212.0 194.9 L214.4 194.6 L216.8 197.1 L219.2 195.7 L221.6 194.4 L224.0 196.6 L226.4 192.0 L228.8 194.8 L231.2 195.3 L233.6 196.7 L236.0 196.9 L238.4 197.1 L240.8 197.1 L243.2 196.4 L245.6 197.1 L248.0 196.9 L250.4 196.9 L252.8 197.0 L255.2 197.2 L257.6 197.2 L260.0 197.1 L262.4 197.1 L264.8 197.2 L267.2 197.2 L269.6 197.2 L272.0 197.2" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 205.6 L130.4 205.6 L132.8 205.6 L135.2 205.6 L137.6 205.5 L140.0 205.4 L142.4 205.6 L144.8 205.4 L147.2 205.5 L149.6 205.5 L152.0 205.6 L154.4 205.3 L156.8 205.3 L159.2 205.2 L161.6 204.8 L164.0 204.0 L166.4 205.2 L168.8 202.7 L171.2 205.5 L173.6 204.3 L176.0 205.5 L178.4 201.1 L180.8 200.8 L183.2 204.6 L185.6 200.0 L188.0 200.1 L190.4 199.8 L192.8 199.0 L195.2 194.2 L197.6 202.2 L200.0 205.3 L202.4 204.2 L204.8 201.3 L207.2 202.7 L209.6 204.8 L212.0 203.5 L214.4 204.5 L216.8 205.3 L219.2 201.3 L221.6 204.8 L224.0 204.9 L226.4 202.9 L228.8 205.4 L231.2 205.1 L233.6 205.4 L236.0 203.0 L238.4 205.5 L240.8 205.5 L243.2 205.4 L245.6 205.5 L248.0 205.5 L250.4 205.4 L252.8 205.4 L255.2 205.5 L257.6 205.4 L260.0 205.5 L262.4 205.5 L264.8 205.5 L267.2 205.6 L269.6 205.6 L272.0 205.6 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 205.6 L130.4 205.6 L132.8 205.6 L135.2 205.6 L137.6 205.5 L140.0 205.4 L142.4 205.6 L144.8 205.4 L147.2 205.5 L149.6 205.5 L152.0 205.6 L154.4 205.3 L156.8 205.3 L159.2 205.2 L161.6 204.8 L164.0 204.0 L166.4 205.2 L168.8 202.7 L171.2 205.5 L173.6 204.3 L176.0 205.5 L178.4 201.1 L180.8 200.8 L183.2 204.6 L185.6 200.0 L188.0 200.1 L190.4 199.8 L192.8 199.0 L195.2 194.2 L197.6 202.2 L200.0 205.3 L202.4 204.2 L204.8 201.3 L207.2 202.7 L209.6 204.8 L212.0 203.5 L214.4 204.5 L216.8 205.3 L219.2 201.3 L221.6 204.8 L224.0 204.9 L226.4 202.9 L228.8 205.4 L231.2 205.1 L233.6 205.4 L236.0 203.0 L238.4 205.5 L240.8 205.5 L243.2 205.4 L245.6 205.5 L248.0 205.5 L250.4 205.4 L252.8 205.4 L255.2 205.5 L257.6 205.4 L260.0 205.5 L262.4 205.5 L264.8 205.5 L267.2 205.6 L269.6 205.6 L272.0 205.6" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 214.0 L130.4 214.0 L132.8 213.9 L135.2 213.9 L137.6 213.9 L140.0 213.9 L142.4 213.9 L144.8 213.8 L147.2 213.9 L149.6 213.9 L152.0 213.6 L154.4 213.6 L156.8 213.8 L159.2 213.8 L161.6 213.9 L164.0 212.2 L166.4 213.5 L168.8 212.8 L171.2 213.2 L173.6 213.5 L176.0 213.7 L178.4 212.7 L180.8 210.5 L183.2 207.7 L185.6 205.1 L188.0 213.0 L190.4 210.6 L192.8 206.3 L195.2 210.0 L197.6 209.7 L200.0 213.0 L202.4 209.5 L204.8 213.2 L207.2 213.6 L209.6 213.5 L212.0 211.7 L214.4 212.4 L216.8 213.6 L219.2 211.9 L221.6 213.8 L224.0 212.0 L226.4 213.6 L228.8 213.8 L231.2 213.5 L233.6 213.8 L236.0 213.7 L238.4 213.8 L240.8 213.7 L243.2 213.8 L245.6 213.7 L248.0 213.9 L250.4 213.8 L252.8 213.7 L255.2 214.0 L257.6 213.8 L260.0 213.9 L262.4 213.9 L264.8 213.9 L267.2 214.0 L269.6 214.0 L272.0 214.0 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 214.0 L130.4 214.0 L132.8 213.9 L135.2 213.9 L137.6 213.9 L140.0 213.9 L142.4 213.9 L144.8 213.8 L147.2 213.9 L149.6 213.9 L152.0 213.6 L154.4 213.6 L156.8 213.8 L159.2 213.8 L161.6 213.9 L164.0 212.2 L166.4 213.5 L168.8 212.8 L171.2 213.2 L173.6 213.5 L176.0 213.7 L178.4 212.7 L180.8 210.5 L183.2 207.7 L185.6 205.1 L188.0 213.0 L190.4 210.6 L192.8 206.3 L195.2 210.0 L197.6 209.7 L200.0 213.0 L202.4 209.5 L204.8 213.2 L207.2 213.6 L209.6 213.5 L212.0 211.7 L214.4 212.4 L216.8 213.6 L219.2 211.9 L221.6 213.8 L224.0 212.0 L226.4 213.6 L228.8 213.8 L231.2 213.5 L233.6 213.8 L236.0 213.7 L238.4 213.8 L240.8 213.7 L243.2 213.8 L245.6 213.7 L248.0 213.9 L250.4 213.8 L252.8 213.7 L255.2 214.0 L257.6 213.8 L260.0 213.9 L262.4 213.9 L264.8 213.9 L267.2 214.0 L269.6 214.0 L272.0 214.0" fill="none" stroke="#f2f2ee" stroke-width="1.1"/><path d="M128.0 222.4 L130.4 222.4 L132.8 222.3 L135.2 222.3 L137.6 222.4 L140.0 222.3 L142.4 222.4 L144.8 222.2 L147.2 222.1 L149.6 222.2 L152.0 222.3 L154.4 222.2 L156.8 222.4 L159.2 222.0 L161.6 222.4 L164.0 221.1 L166.4 222.4 L168.8 221.7 L171.2 219.7 L173.6 221.5 L176.0 216.5 L178.4 222.1 L180.8 215.6 L183.2 220.8 L185.6 222.4 L188.0 221.6 L190.4 221.5 L192.8 221.5 L195.2 215.8 L197.6 221.1 L200.0 217.3 L202.4 219.3 L204.8 215.2 L207.2 217.5 L209.6 222.0 L212.0 217.0 L214.4 221.7 L216.8 218.7 L219.2 221.6 L221.6 222.2 L224.0 221.7 L226.4 221.6 L228.8 217.8 L231.2 222.3 L233.6 218.8 L236.0 221.8 L238.4 221.9 L240.8 221.3 L243.2 221.8 L245.6 222.3 L248.0 222.2 L250.4 222.2 L252.8 222.4 L255.2 222.2 L257.6 222.2 L260.0 222.3 L262.4 222.3 L264.8 222.3 L267.2 222.4 L269.6 222.4 L272.0 222.4 L272 242 L128 242Z" fill="#050505"/><path d="M128.0 222.4 L130.4 222.4 L132.8 222.3 L135.2 222.3 L137.6 222.4 L140.0 222.3 L142.4 222.4 L144.8 222.2 L147.2 222.1 L149.6 222.2 L152.0 222.3 L154.4 222.2 L156.8 222.4 L159.2 222.0 L161.6 222.4 L164.0 221.1 L166.4 222.4 L168.8 221.7 L171.2 219.7 L173.6 221.5 L176.0 216.5 L178.4 222.1 L180.8 215.6 L183.2 220.8 L185.6 222.4 L188.0 221.6 L190.4 221.5 L192.8 221.5 L195.2 215.8 L197.6 221.1 L200.0 217.3 L202.4 219.3 L204.8 215.2 L207.2 217.5 L209.6 222.0 L212.0 217.0 L214.4 221.7 L216.8 218.7 L219.2 221.6 L221.6 222.2 L224.0 221.7 L226.4 221.6 L228.8 217.8 L231.2 222.3 L233.6 218.8 L236.0 221.8 L238.4 221.9 L240.8 221.3 L243.2 221.8 L245.6 222.3 L248.0 222.2 L250.4 222.2 L252.8 222.4 L255.2 222.2 L257.6 222.2 L260.0 222.3 L262.4 222.3 L264.8 222.3 L267.2 222.4 L269.6 222.4 L272.0 222.4" fill="none" stroke="#f2f2ee" stroke-width="1.1"/></g></g>
+<circle cx="200" cy="150" r="64" fill="none" stroke="#f2f2ee" stroke-opacity=".45"/>
+<g id="rfront" transform="rotate(-14 200 150)"></g>
+<ellipse cx="200" cy="150" rx="232" ry="112" fill="none" stroke="#d8c08a" stroke-opacity=".18" stroke-dasharray="1 5"/>
+<g id="moons" font-size="11.5" fill="#8d8d88"></g>
+</svg>
+</div><div class="w rchwrap"><p class="small rchcap">The rings in the picture. Tap one to open its chart.</p><div class="rchips" id="rchips"></div></div></header>
+<div class="w alarms" id="alarms"></div>
+<nav class="w around" id="around" aria-label="Around the moons" hidden></nav>
+<div class="detail" id="detail" hidden></div>
+<main class="w">
+  <div id="pmover"></div>
+  <section id="view-future" hidden>
+    <h2>Published forecasts</h2>
+    <p class="note">What official bodies and markets expect, with the source and date on each card. The dot is the median expectation. The bar is the range across forecasters where one is published.</p>
+    <div class="fgrid" id="fcards"></div>
+    <h2>Where it could land</h2>
+    <p class="note">Our own projections, not forecasts. Each band shows where a series would be in six months if the next six months moved like the past five years. The wider the band, the less anyone knows.</p>
+    <div class="fgrid" id="cones"></div>
+    <h2>On the launch pad</h2>
+    <p class="note">Rings the team has spotted for the terminal but not yet promoted, and what is holding each one back.</p>
+    <div class="scroll"><table class="stack" id="launch"><thead><tr><th>Candidate</th><th>Topic</th><th>Would use</th><th>Holding it back</th></tr></thead><tbody></tbody></table></div>
+    <p><button class="btn" id="ftoggle"></button></p>
+  </section>
+  <section id="view-chart">
+    <div class="bar">
+      <span id="tabnote"></span>
+      <span hidden>Baseline
+        <span class="seg" role="group" aria-label="Baseline">
+          <button id="b-hind" aria-pressed="true">Hindsight</button><button id="b-fixed" aria-pressed="false">Fixed 2021–25</button><button id="b-roll" aria-pressed="false">Rolling 36 months</button>
+        </span>
+      </span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="chart" id="chartbox"><svg id="ridge" role="img" aria-label="Ridgeline chart of ring deviations from baseline"></svg><div class="tip" id="tip"></div></div>
+    <div class="legend"><span><i></i>distance from normal</span><span><i class="b"></i>normal range</span><span><i class="h"></i>far outside normal</span></div>
+    <p id="moreui" hidden><button class="btn" id="more"></button></p>
+    <p id="randui" hidden><button class="btn g" id="shuffle">Open the box</button></p>
+    <h2 id="ringsh" class="ringsh"></h2>
+    <p class="ringssub small">Each line is a ring: one series drawn against its own normal. Normal means what that series usually does at this time of year (the same month across the past five years) and over the last three years. A ring has strayed when it sits well outside both, and red marks the ones far outside.</p>
+    <div class="search"><input type="text" id="q" placeholder="Search all rings" aria-label="Search all rings" autocomplete="off"></div>
+    <ul id="sres"></ul>
+  <section id="golayer" class="golayer" hidden>
+    <h2>Go a step deeper</h2>
+    <p class="note">Overlay any rings on one chart, then test whether they move together and whether one tends to lead the other.</p>
+    <details class="layer" id="layer" open hidden>
+      <summary class="lbtn"><svg class="lico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-18 12 12)"/><ellipse cx="12" cy="12" rx="7" ry="2.6" transform="rotate(-18 12 12)"/><path d="M3 18c3-2 5-1 8-3s5-3 10-5" opacity=".6"/></svg><span>Layer rings</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="layerbody">
+        <h3 class="lh">Layered rings</h3>
+        <p class="small lhs">The rings you pick, drawn on one scale so you can compare how they strayed from orbit.</p>
+        <div class="lctl"><select id="ladd" aria-label="Add a ring to the figure"></select> <button class="btn g" id="lflock">Add these to Your Flock</button> <span class="small" id="lmsg"></span></div>
+        <div class="lchips" id="lchips"></div>
+        <div class="chart" id="lbox"><svg id="lsvg" role="img" aria-label="Several rings overlaid as distance from their own normal"></svg><div class="tip" id="ltip"></div></div>
+        <p class="note">Each line is distance from its own normal, so very different things share one scale. Lines that move together are not evidence that one drives the other: check shared drivers first. With two or more rings, the box below scores how closely a pair moves together and whether one tends to lead.</p>
+        <div class="lpair" id="lpair" hidden>
+          <h3>Do two rings move together?</h3>
+          <div class="lctl"><select id="pa" aria-label="First ring"></select> <span class="small">against</span> <select id="pb" aria-label="Second ring, which the slider shifts in time"></select></div>
+          <label class="lag">Shift the second ring in time <input type="range" id="plag" min="-12" max="12" step="1" value="0" aria-label="Lag in months"> <b class="num" id="plagv">0</b></label>
+          <p class="pout" id="pout"></p>
+          <svg id="pbars" viewBox="0 0 250 64" role="img" aria-label="Correlation at each lag from minus 12 to plus 12 months"></svg>
+          <p class="small" id="pbarcap">Each bar is the correlation at one lag (leads/lags, in months). Tap a bar to try it.</p>
+          <p class="note" id="pcav"></p>
+        </div>
+      </div>
+    </details>
+  </section>
+    <div id="stackui" hidden>
+      <h2>Build your flock</h2>
+      <p class="note">Tick any rings to gather them into one stack. Your flock stays in this browser.</p>
+      <div class="picker" id="picker"></div>
+      <details>
+        <summary>Add your own series</summary>
+        <p class="small">First line is the name. Then one month per line as YYYY-MM,value. Months before Jan 2021 or after the latest month shown are ignored.</p>
+        <textarea id="own" spellcheck="false" placeholder="Akita bear sightings&#10;2024-04,120&#10;2024-05,310"></textarea>
+        <p><button class="btn" id="addown">Add to stack</button> <button class="btn g" id="clrown">Remove my series</button> <span class="small" id="ownmsg"></span></p>
+      </details>
+    </div>
+    <h2 id="tbl-h">Rings in this view</h2>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Ring</th><th class="r">Latest</th><th>As of</th><th class="r">Deviation</th><th>Verdict</th><th>Why it might move</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+    <div id="pageextra"></div>
+  </section>
+
+  <section id="view-under" hidden>
+    <h2>From your own apps: wine and beer</h2>
+    <p class="note">Annual series carried over from your California Wine &amp; Climate and Beer + Climate apps, judged the same way: the latest year against the five before it, alarming only if it persists or sets a record.</p>
+    <div class="cards" id="apps"></div>
+    <h2>The underbelly</h2>
+    <p class="note">Obscure but emerging, each with a baseline long enough to judge it against.</p>
+    <div class="cards" id="cards"></div>
+    <h2>The wire</h2>
+    <p class="note">Recent coverage, sorted by how much to trust the outlet. Official means a government or intergovernmental body; press means an established newsroom with a corrections policy; specialist means trade, academic or naval press; secondary means an aggregator worth a look but not a citation.</p>
+    <div class="bar" style="padding-top:0"><span class="seg" role="group" aria-label="Filter wire" id="wf"></span></div>
+    <ul class="wire" id="wire"></ul>
+  </section>
+
+  <section id="method">
+    <h2>How far from normal is it?</h2>
+    <div style="max-width:80ch">
+        <p class="note">Deviation = (value − baseline mean) ÷ baseline standard deviation. The hindsight view scores each month twice, against the same month in up to five prior years and against the 36 months before it, and keeps the smaller score; if the two disagree on direction it counts as zero. Under 1 is status quo, 1 to 2 unusual, 2 or more alarming, and alarming also needs the month before to be at least 1.5 or a record, so one spike reads as a one-off. Fixed and rolling views are there for comparison.</p><p class="note">A steady trend can still read alarming (chip output is one), so every alarming ring gets the question: trend or shock?</p>
+        <p class="note">Two series moving together is not evidence that one drives the other. Each ring lists its likely drivers; when two light up together, check those first. Oil, freight, EU gas and wheat all share the 2026 Hormuz shock, for example.</p>
+        <p class="small">Values refresh daily from FRED and NOAA; the date on each ring is its latest published month, so it varies by series. Spot-check a value against its source link before quoting it.</p>
+    </div>
+  </section>
+</main>
+<div class="w nextstop" id="nextstop"></div>
+<div class="w sheepwrap"><button class="sheep" id="sheep" aria-label="Back to top"><svg viewBox="0 0 96 70" aria-hidden="true"><g class="sh">
+<g fill="#d8c08a"><circle cx="30" cy="34" r="10.5"/><circle cx="42" cy="29" r="11.5"/><circle cx="54" cy="34" r="10.5"/><circle cx="40" cy="41" r="11.5"/><circle cx="27" cy="42" r="8"/><circle cx="53" cy="43" r="8.5"/></g>
+<g fill="#050505"><circle cx="30" cy="34" r="9.2"/><circle cx="42" cy="29" r="10.2"/><circle cx="54" cy="34" r="9.2"/><circle cx="40" cy="41" r="10.2"/><circle cx="27" cy="42" r="6.8"/><circle cx="53" cy="43" r="7.2"/></g>
+<g stroke="#d8c08a" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M31 50v10M38 52v10M48 52v10M55 50v10"/></g>
+<g fill="#050505" stroke="#d8c08a" stroke-width="1.6"><ellipse cx="69" cy="36" rx="7" ry="6.2"/><path d="M63 31l-4-3 1 6M75 31l4-3-1 6" stroke-linejoin="round"/></g>
+<circle cx="71" cy="35" r="1.2" fill="#f2f2ee"/>
+<circle cx="69" cy="35" r="12.5" fill="#6fc3ff" fill-opacity=".08" stroke="#f2f2ee" stroke-opacity=".7" stroke-width="1.2"/><path d="M60.5 29a11 11 0 0 1 6-4.5" stroke="#f2f2ee" stroke-opacity=".8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g><g fill="#f2f2ee"><circle cx="8" cy="12" r="1"/><circle cx="86" cy="12" r="1.2"/><circle cx="12" cy="62" r=".9"/><circle cx="88" cy="58" r="1"/></g></svg><span>Back to the top</span></button></div>
+<footer class="w"><p>Why the name: shepherd moons are the small moons whose gravity keeps a planet’s rings sharp. Prometheus and Pandora shepherd Saturn’s F ring from either side, Atlas guards the edge of the A ring, and Epimetheus shares an orbit with Janus, the two swapping places about every four years. Saturn Shepherd does the same job for data: it holds each ring against its own normal and shows what strays from orbit.</p>
+<p>For information only, not financial advice.</p>
+<p>Sources: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>, Federal Reserve Bank of St. Louis, which republishes BLS, BEA, Federal Reserve, Eurostat and Japan Cabinet Office data; <a href="https://www.ncei.noaa.gov/" target="_blank" rel="noopener">NOAA NCEI</a>; <a href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">IMF World Economic Outlook</a>; <a href="https://www.eia.gov/outlooks/steo/" target="_blank" rel="noopener">US EIA Short-Term Energy Outlook</a>; <a href="https://kalshi.com/" target="_blank" rel="noopener">Kalshi</a> market data; and the outlets linked in the wire. This product uses the FRED&reg; API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. Research notes behind the obscure picks: <a href="https://claude.ai/artifact/GSwAVVjJzzZJTtiymc1r7T">Global trends and trackable baseline sources</a>.</p></footer>
+
+<script>
+{
+const SERIES = __SERIES__;
+const START = [2021, 0], NM = Math.max(...SERIES.map(s => s.v.length)); // months from Jan 2021
+const MONTHS = Array.from({length: NM}, (_, i) => { const d = new Date(START[0], START[1] + i, 1); return d; });
+const mlabel = (i, q) => q ? 'Q' + (Math.floor(MONTHS[i].getMonth() / 3) + 1) + ' ' + MONTHS[i].getFullYear() : MONTHS[i].toLocaleString('en', {month: 'short', year: 'numeric'});
+const CATS = [
+  {id: 'stack', name: 'Your Flock', sub: 'Build your own', note: 'Your own flock of rings, stacked together.'},
+  {id: 'pulse', name: 'Epimetheus', sub: 'What’s off normal', note: 'Every ring that hindsight calls unusual or alarming, strongest first. Nothing here is hand-picked: it re-sorts itself each refresh.'},
+  {id: 'future', name: 'Prometheus', sub: 'Forecasts and projections', note: 'Published forecasts from official bodies and markets, each with its source and date, plus our own projections, clearly labelled as projections. Nothing here is a prediction we made up.', subs: ['r/economics', 'r/futurology', 'r/geopolitics'],
+    plan: [['GDPNow', 'Atlanta Fed, live nowcast of this quarter'], ['Fed funds futures path', 'CME FedWatch, market-implied rate path'], ['US budget and economic outlook', 'Congressional Budget Office'], ['Prediction markets', 'Kalshi and Polymarket odds, secondary tier']]},
+  {id: 'markets', name: 'Janus', sub: 'Stocks, rates, jobs', note: 'Stocks, rates, credit, currencies, inflation, jobs and growth. Filter by how often the source updates to build a daily or weekly habit.', subs: ['r/stocks', 'r/investing', 'r/economics', 'r/wallstreetbets'],
+    plan: [['House prices', 'FHFA and Case-Shiller via FRED'], ['US gasoline pump price', 'EIA weekly retail prices'], ['Air travel', 'TSA daily checkpoint numbers']]},
+  {id: 'world', name: 'Titan', sub: 'Trade, energy, climate', note: 'The stories that never leave the front page, measured. Use the topic chips to narrow it down.', subs: ['r/worldnews', 'r/geopolitics', 'r/climate', 'r/singularity'],
+    plan: [['War events by country', 'ACLED and UCDP (free registration)'], ['Measles cases', 'CDC weekly counts'], ['Open model downloads', 'Hugging Face Hub API']]},
+  {id: 'wild', name: 'Iapetus', sub: 'Obscure but real', note: 'Far from the usual orbit but still backed by official or specialist data: odd commodities, your wine and beer research, and the underbelly.', subs: ['r/HighStrangeness', 'r/UnresolvedMysteries', 'r/Damnthatsinteresting', 'r/agriculture'],
+    plan: [['US beer and wine production', 'TTB monthly statistical reports'], ['Fine wine prices', 'Liv-ex indices (licence terms to check)'], ['Akita bear sightings', 'Kumadas, Akita Prefecture'], ['Antarctic sea ice, daily', 'NSIDC Sea Ice Index G02135']]},
+  {id: 'random', name: 'Pandora', sub: 'Random picks', note: 'Eight rings out of the box at random, each tagged dread or hope by which way it is moving. Hope stayed in the box. Lines that seem to move together here almost never have anything to do with each other: co-moving is not causal.', subs: ['r/mildlyinteresting', 'r/todayilearned', 'r/InternetIsBeautiful', 'r/RandomThoughts'],
+    plan: [['Sunspot number', 'SILSO, Royal Observatory of Belgium'], ['UFO reports', 'NUFORC (crowd-sourced, secondary tier)'], ['US wildfire acres burned', 'NIFC year-to-date statistics']]},
+  {id: 'atlas', name: 'Atlas', sub: 'Everything', note: 'Atlas holds up the sky, and he is a moon of Saturn too. Every ring on one page, furthest from normal first.'}
+];
+const PAGE = {
+  markets: ['SP500', 'NASDAQCOM', 'NIKKEI225', 'VIXCLS', 'TB3MS', 'FEDFUNDS', 'GS2', 'GS10', 'GS30', 'CURVE_10Y3M', 'MORTGAGE30US', 'HY_OAS', 'DTWEXBGS', 'EXUSEU', 'EXJPUS', 'EXCHUS', 'CPI_YOY', 'UNRATE', 'PAYEMS_CHG', 'GDP_US', 'GDP_EA', 'GDP_JP'],
+  world: ['DCOILWTICO', 'POILBREUSDM', 'MHHNGSP', 'PNGASEUUSDM', 'APU000072610', 'BOPGSTB', 'IMPCH', 'EPUTRADE', 'PCU483111483111', 'PCOPPUSDM', 'ADEFNO', 'PWHEAMTUSDM', 'GEPUCURRENT', 'NOAA_LO', 'NOAA_OCEAN', 'IPG3344S', 'PCU518210518210'],
+  wild: ['PBEEFUSDM', 'PSOYBUSDM', 'PURANUSDM']
+};
+const CAD = {SP500: 'Daily', NASDAQCOM: 'Daily', NIKKEI225: 'Daily', VIXCLS: 'Daily', TB3MS: 'Daily', FEDFUNDS: 'Daily', GS2: 'Daily', GS10: 'Daily', GS30: 'Daily', CURVE_10Y3M: 'Daily', HY_OAS: 'Daily', DTWEXBGS: 'Daily', EXUSEU: 'Daily', EXJPUS: 'Daily', EXCHUS: 'Daily', MORTGAGE30US: 'Weekly', CPI_YOY: 'Monthly', UNRATE: 'Monthly', PAYEMS_CHG: 'Monthly', GDP_US: 'Quarterly', GDP_EA: 'Quarterly', GDP_JP: 'Quarterly'};
+const TOPIC = {trade: 'Trade', energy: 'Energy', conflict: 'Conflict', climate: 'Climate', ai: 'AI and compute'};
+const ORDER = ['markets', 'world', 'wild'];
+PAGE.future = ['CURVE_10Y3M', 'HY_OAS', 'VIXCLS', 'GS2', 'PCOPPUSDM', 'IPG3344S', 'PAYEMS_CHG', 'ADEFNO', 'GEPUCURRENT', 'EPUTRADE'];
+// which way is good news for most people: 1 up is hope, -1 up is dread, 0 neither
+const GOOD = {SP500: 1, NASDAQCOM: 1, NIKKEI225: 1, VIXCLS: -1, CURVE_10Y3M: 1, HY_OAS: -1, MORTGAGE30US: -1, CPI_YOY: -1, UNRATE: -1, PAYEMS_CHG: 1, GDP_US: 1, GDP_EA: 1, GDP_JP: 1, DCOILWTICO: -1, POILBREUSDM: -1, MHHNGSP: -1, PNGASEUUSDM: -1, APU000072610: -1, NOAA_LO: -1, NOAA_OCEAN: -1, IPG3344S: 1, PCU518210518210: -1, ADEFNO: -1, PWHEAMTUSDM: -1, GEPUCURRENT: -1, EPUTRADE: -1, PCU483111483111: -1, PBEEFUSDM: -1};
+const mood = r => { const g = GOOD[r.s.id], z = r.lz; if (!g || z == null || Math.abs(z) < 1) return ''; return g * z > 0 ? '<span class="mood hope">hope</span>' : '<span class="mood dread">dread</span>'; };
+let chip = 'All';
+let randomIds = [];
+const shuffle = () => { const ids = SERIES.map(s => s.id); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } randomIds = ids.slice(0, 8); };
+shuffle();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+
+const OBS = [
+  {t: 'New World screwworm', w: 'Texas and the US Southwest', s: 'Over 200 US animal cases in 2026, with November the worst month so far.', b: 'Zero US cases from 1982 to 2025, so any count is far outside the norm.', tier: 'o', src: 'USDA APHIS status page', u: 'https://www.aphis.usda.gov/node/7944/current-status'},
+  {t: 'Campi Flegrei uplift', w: 'Pozzuoli, near Naples', s: '171.5 cm cumulative uplift by end of Oct 2026; new swarms in December.', b: 'Uplift record from the 1950s; 34 cm of it came after Jan 2025.', tier: 'o', src: 'Italian Civil Protection', u: 'https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/bradyseism-phlegraean-fields/'},
+  {t: 'Bear sightings in Japan', w: 'Akita and Iwate, Tohoku', s: '50,776 sightings in FY2025 and 13 deaths; bears still active into December 2026.', b: 'Ministry of the Environment series from FY2009; FY2025 was up about 150% and set records on every measure.', tier: 'o', src: 'Nippon.com, from MoE data', u: 'https://www.nippon.com/en/japan-data/h02784/'},
+  {t: 'Antarctic sea ice', w: 'Southern Ocean', s: '2026 winter peak of 17.59 million sq km, third smallest; record daily lows followed in October.', b: '48-year daily climatology from NSIDC, the cleanest baseline here.', tier: 'p', src: 'Carbon Brief', u: 'https://www.carbonbrief.org/concerning-low-sea-ice-persists-as-antarctic-hits-third-lowest-winter-peak'},
+  {t: 'Desert locust', w: 'Morocco, Algeria, Mauritania', s: 'Outbreak moved north of Agadir in early 2026, with 34,564 ha treated in February.', b: 'FAO survey records back to the 1930s; monthly bulletins.', tier: 'o', src: 'FAO Locust Watch', u: 'https://www.fao.org/locust-watch/information/news/en'},
+  {t: 'Oropouche fever', w: 'Manaus and 22 Brazilian states', s: 'Study suggests over 5 million infections in Brazil, far above reported cases.', b: 'Reliable national counts only from 2024, so this is a weak baseline.', tier: 's', src: 'Agência FAPESP', u: 'https://agencia.fapesp.br/oropouche-virus-has-already-infected-more-than-5-million-people-in-brazil-study-suggests/58413'},
+  {t: 'Harmful algal bloom', w: 'South Australia gulfs', s: 'Karenia bloom since early 2025; testing improved by May 2026 but the bloom was still active mid-year.', b: 'Weekly cell counts by beach; Sentinel-3 chlorophyll from 2016.', tier: 'o', src: 'SA Primary Industries', u: 'https://pir.sa.gov.au/algal-bloom'},
+  {t: 'Nipah virus', w: 'Kozhikode, Kerala', s: 'Confirmed case with onset 30 May 2026.', b: 'Kerala clusters since 2018 give a May to September seasonal baseline.', tier: 'o', src: 'WHO Disease Outbreak News', u: 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON609'}
+];
+const TIERS = {o: 'Official', p: 'Press', s: 'Specialist', x: 'Secondary'};
+const WIRE = [
+  {d: '2026-12-11', h: 'Campi Flegrei: M3.5 quake felt across Naples as swarm continues', o: 'Nature World News', tier: 'x', topic: 'Volcano', u: 'https://natureworldnews.com/articles/74344/20261211/m35-quake-strikes-campi-flegrei-felt-across-naples-swarm-continues.htm'},
+  {d: '2026-12-10', h: 'New World screwworm: current status (updated)', o: 'USDA APHIS', tier: 'o', topic: 'Livestock', u: 'https://www.aphis.usda.gov/node/7944/current-status'},
+  {d: '2026-12-07', h: "Bear sighting forces Morioka racecourse to close early as Japan's bears stay active in December", o: 'Nature World News', tier: 'x', topic: 'Wildlife', u: 'https://www.natureworldnews.com/articles/74288/20261207/bear-sighting-forces-morioka-racecourse-close-early-japans-bears-stay-active-december.htm'},
+  {d: '2026-12-06', h: 'Outbreaks under monitoring, week 49', o: 'UK Health Security Agency', tier: 'o', topic: 'Disease', u: 'https://www.gov.uk/government/publications/outbreaks-under-monitoring-in-2026/outbreaks-under-monitoring-week-49-week-ending-6-december-2026'},
+  {d: '2026-12-04', h: "Nearly a third of ships sailing through the 'Tehran tollbooth' aren't linked to Iran", o: 'USNI News', tier: 's', topic: 'Shipping', u: 'https://news.usni.org/2026/12/04/nearly-a-third-of-ships-sailing-through-tehran-tollbooth-arent-linked-to-iran'},
+  {d: '2026-12-04', h: 'Why are attacks intensifying in the Strait of Hormuz and what’s next?', o: 'Al Jazeera', tier: 'p', topic: 'Conflict', u: 'https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next'},
+  {d: '2026-12-03', h: 'Strait of Hormuz brief, 3 December 2026', o: "Lloyd's List Intelligence", tier: 's', topic: 'Shipping', u: 'https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026'},
+  {d: '2026-12', h: 'Screwworm cases tripled in November in US outbreak’s worst month', o: 'Bloomberg Government', tier: 'p', topic: 'Livestock', u: 'https://news.bgov.com/bloomberg-government-news/screwworm-cases-tripled-in-november-in-us-outbreaks-worst-month'},
+  {d: '2026-12', h: 'Rising attacks outside Hormuz heap pressure on Gulf oil and gas', o: 'Energy Connects', tier: 's', topic: 'Energy', u: 'https://www.energyconnects.com/news/gas-lng/2026/december/rising-attacks-outside-hormuz-heap-pressure-on-gulf-oil-and-gas/'},
+  {d: '2026-11-10', h: 'US power demand to beat record highs in 2026 and 2027 as AI use surges, EIA says', o: 'Reuters via BOE Report', tier: 'p', topic: 'AI and power', u: 'https://boereport.com/2026/11/10/us-power-demand-to-beat-record-highs-in-2026-and-2027-as-ai-use-surges-eia-says/amp/'},
+  {d: '2026-10-30', h: 'Japan bear sightings and attacks', o: 'Stars and Stripes', tier: 'p', topic: 'Wildlife', u: 'https://www.stripes.com/theaters/asia_pacific/2026-10-30/japan-bear-sightings-attacks-23306745.html'},
+  {d: '2026-10', h: 'Antarctic sea ice sets daily record lows in October', o: 'Watchers', tier: 'x', topic: 'Climate', u: 'https://watchers.news/epicenter/antarctic-sea-ice-october-2026-daily-record-lows-2/'},
+  {d: '2026-09', h: 'Arctic sea ice minimum and Antarctic maximum, September 2026 briefing', o: 'Met Office', tier: 'o', topic: 'Climate', u: 'https://www.metoffice.gov.uk/research/approach/monitoring/sea-ice/2026/briefing-on-arctic-sea-ice-minimum-and-antarctic-sea-ice-maximum-report---september-2026'},
+  {d: '2026-09', h: 'Antarctic sea ice grows to its 2026 maximum', o: 'NASA Earth Observatory', tier: 'o', topic: 'Climate', u: 'https://science.nasa.gov/earth/earth-observatory/antarctic-sea-ice-grows-to-its-2026-maximum/'},
+  {d: '2026-08-27', h: 'How a 95 percent drop in Hormuz traffic changed global shipping', o: 'Al Jazeera', tier: 'p', topic: 'Shipping', u: 'https://aljazeera.com/news/2026/8/27/how-a-95-percent-drop-in-hormuz-traffic-changed-global-shipping'},
+  {d: '2026-07-21', h: 'Desert locust: seasonal precipitation predictions', o: 'FAO Locust Watch', tier: 'o', topic: 'Agriculture', u: 'https://www.fao.org/locust-watch/information/news/brief-detail/1/en'},
+  {d: '2026-06', h: 'A year on, Australia’s biggest harmful algal bloom continues to wreak havoc', o: 'Mongabay', tier: 'p', topic: 'Oceans', u: 'https://news.mongabay.com/2026/06/a-year-on-australias-biggest-harmful-algal-bloom-continues-to-wreak-havoc/'},
+  {d: '2026-05-01', h: 'Algal bloom testing results continue positive trend', o: 'Premier of South Australia', tier: 'o', topic: 'Oceans', u: 'https://premier.sa.gov.au/media-releases/news-items/algal-bloom-testing-results-continue-positive-trend'},
+  {d: '2026-03-30', h: 'Oil tops $116 a barrel as Iran accuses US of preparing invasion', o: 'Al Jazeera', tier: 'p', topic: 'Energy', u: 'https://aljazeera.com/economy/2026/3/30/oil-rises-above-116-a-barrel-as-iran-accuses-us-of-preparing-invasion'},
+  {d: '2026-03', h: 'Strait of Hormuz disruption sends oil prices surging', o: 'World Bank Data Blog', tier: 'o', topic: 'Energy', u: 'https://blogs.worldbank.org/en/opendata/strait-of-hormuz-disruption-sends-oil-prices-surging'},
+  {d: '2026', h: 'Data centre electricity use surged in 2025, even with tightening bottlenecks', o: 'International Energy Agency', tier: 'o', topic: 'AI and power', u: 'https://iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions'},
+  {d: '2026', h: 'Oropouche virus has already infected more than 5 million people in Brazil, study suggests', o: 'Agência FAPESP', tier: 's', topic: 'Disease', u: 'https://agencia.fapesp.br/oropouche-virus-has-already-infected-more-than-5-million-people-in-brazil-study-suggests/58413'}
+];
+
+function extras() {
+  const c = CATS.find(x => x.id === tab), el = document.getElementById('pageextra');
+  if (!c.subs) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="cols"><div><h2>Coming to this page</h2><table><tbody>${c.plan.map(([n, s]) => `<tr><td>${esc(n)}<div class="small">${esc(s)}</div></td><td class="r"><span class="tag x">Planned</span></td></tr>`).join('')}</tbody></table></div><div><h2>Where the ideas come from</h2><p class="note">Subreddits that feed this page's category ideas, read for what people ask about, not as sources: ${c.subs.map(s => `<a href="https://www.reddit.com/${esc(s)}/">${esc(s)}</a>`).join(', ')}. A ring only goes live once it has an official or specialist series behind it.</p></div></div>`;
+}
+
+const APPS = [{"t":"Napa Cabernet grape price","u":"$ per ton","y0":2007,"v":[4303.0,4780.0,4773.0,4454.0,4656.0,5060.0,5497.0,5926.0,6327.0,6838.0,7507.0,7954.0,7947.0,6268.0,8080.0,8739.0,9236.0,9157.0,8645.0],"src":"California Wine & Climate app (official crush data)","url":"https://claude.ai/artifact/Q9X3ECHaYSB5CgLHLnENTG"},{"t":"Wine grapes crushed, tracked districts","u":"tons; 5 districts \u00d7 4 varieties","y0":2007,"v":[978324,917894,1162010,1065398,941452,1300502,1352175,1246255,1123402,1272797,1209990,1411392,1234147,1030946,1204892,1124380,1192983,960664,860326],"src":"California Wine & Climate app (official crush data)","url":"https://claude.ai/artifact/Q9X3ECHaYSB5CgLHLnENTG"},{"t":"Average grape price, tracked districts","u":"$ per ton, tonnage-weighted","y0":2007,"v":[1042,1096,1069,1021,1109,1287,1271,1362,1199,1371,1466,1594,1566,1142,1483,1643,1895,1929,1894],"src":"California Wine & Climate app (official crush data)","url":"https://claude.ai/artifact/Q9X3ECHaYSB5CgLHLnENTG"},{"t":"Sonoma growing-season heat","u":"degree days, Apr\u2013Oct","y0":2007,"v":[2254,2453,2352,1990,2070,2227,2460,2771,2758,2468,2755,2436,2619,3005,2520,2588,2366,2780,2409],"src":"California Wine & Climate app (district climate)","url":"https://claude.ai/artifact/Q9X3ECHaYSB5CgLHLnENTG"},{"t":"Idaho barley country: days over 90\u00b0F","u":"days per growing season","y0":1991,"v":[6.74,2.94,0.47,10.2,3.34,8.02,3.26,10.13,5.5,8.57,6.03,10.8,14.7,6.36,8.78,13.56,16.6,7.41,6.87,5.16,4.31,9.99,12.19,10.38,5.15,6.59,11.83,10.77,4.64,4.64,15.28,11.24,9.91,11.25,7.8],"src":"Beer + Climate app","url":"https://claude.ai/artifact/8kMurgUKvKVxSmVMdZqzj3"},{"t":"Montana barley country: days over 90\u00b0F","u":"days per growing season","y0":1991,"v":[4.0,0.15,0.33,5.31,2.7,3.87,2.04,6.45,5.98,8.4,4.11,9.87,11.8,4.85,7.67,12.94,14.1,5.17,3.35,3.17,3.86,10.98,4.49,4.57,4.37,4.55,13.1,5.04,2.11,3.89,13.19,6.72,4.94,10.16,5.06],"src":"Beer + Climate app","url":"https://claude.ai/artifact/8kMurgUKvKVxSmVMdZqzj3"}];
+function annualVerdict(v) {
+  const i = v.length - 1, zp = k => { const b = v.slice(Math.max(0, k - 5), k); if (b.length < 3) return null; const m = mean(b), s = sd(b, m); return s ? (v[k] - m) / s : null; };
+  const c = zp(i), p = zp(i - 1), hist = v.slice(0, i);
+  const rec = v[i] > Math.max(...hist) ? 'record high' : v[i] < Math.min(...hist) ? 'record low' : '';
+  if (c == null) return {v: 'TOO SHORT', z: null, rec};
+  if (Math.abs(c) < 1) return {v: 'STATUS QUO', z: c, rec};
+  if (Math.abs(c) < 2) return {v: 'UNUSUAL', z: c, rec};
+  return (p != null && Math.abs(p) >= 1.5 && (p > 0) === (c > 0)) || rec ? {v: 'ALARMING', z: c, rec} : {v: 'UNUSUAL', z: c, rec, flag: 'one-off?'};
+}
+function appCards() {
+  document.getElementById('apps').innerHTML = APPS.map(a => {
+    const d = annualVerdict(a.v), n = a.v.length, lo = Math.min(...a.v), hi = Math.max(...a.v);
+    const pts = a.v.map((x, i) => `${(i / (n - 1) * 240).toFixed(1)},${(44 - (x - lo) / (hi - lo || 1) * 40).toFixed(1)}`).join(' ');
+    const last = a.v[n - 1], cls = d.v === 'ALARMING' ? 'al' : d.v === 'UNUSUAL' ? 'un' : 'sq';
+    return `<div class="card"><h3>${esc(a.t)}</h3><p class="where">${esc(a.u)} · ${a.y0}–${a.y0 + n - 1}</p>
+      <svg viewBox="0 0 240 48" class="spark" preserveAspectRatio="none"><polyline points="0,48 ${pts} 240,48" fill="#050505" stroke="none"/><polyline points="${pts}" fill="none" stroke="${d.v === 'ALARMING' ? '#ff4b3e' : '#f2f2ee'}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+      <p class="sig"><span class="num">${fmt(last)}</span> in ${a.y0 + n - 1}, <span class="z ${zcls(d.z)}">${zfmt(d.z)}</span> vs the 5 years before</p>
+      <span class="tag ${cls}">${d.v.toLowerCase().replace(/^./, c => c.toUpperCase())}</span>${d.flag ? '<span class="small">one-off? </span>' : ''}${d.rec ? `<span class="small">${d.rec} </span>` : ''}<a class="small" href="${esc(a.url)}">${esc(a.src)}</a></div>`;
+  }).join('');
+}
+
+const REC = {"PCOPPUSDM":{"r":"high","n":9},"NOAA_OCEAN":{"r":"","n":10},"IPG3344S":{"r":"high","n":28},"PCU483111483111":{"r":"","n":10},"NOAA_LO":{"r":"high","n":4},"PCU518210518210":{"r":"","n":22},"BOPGSTB":{"r":"","n":7},"VIXCLS":{"r":"","n":9},"HY_OAS":{"r":"","n":6},"SP500":{"r":"","n":26},"NIKKEI225":{"r":"","n":21},"APU000072610":{"r":"","n":23},"GS30":{"r":"","n":14},"GS10":{"r":"high","n":12},"PBEEFUSDM":{"r":"","n":18},"DCOILWTICO":{"r":"","n":5},"NASDAQCOM":{"r":"","n":23},"GDP_US":{"r":"","n":3},"CURVE_10Y3M":{"r":"","n":11},"ADEFNO":{"r":"","n":9},"EXCHUS":{"r":"","n":10},"EXJPUS":{"r":"","n":20},"PAYEMS_CHG":{"r":"","n":10},"MORTGAGE30US":{"r":"","n":11},"PURANUSDM":{"r":"","n":8},"GDP_JP":{"r":"","n":7},"PSOYBUSDM":{"r":"","n":9},"IMPCH":{"r":"","n":7},"GS2":{"r":"","n":17},"DTWEXBGS":{"r":"","n":9},"GDP_EA":{"r":"","n":6},"POILBREUSDM":{"r":"","n":4},"UNRATE":{"r":"","n":4},"GEPUCURRENT":{"r":"","n":8},"TB3MS":{"r":"","n":22},"FEDFUNDS":{"r":"","n":18},"EXUSEU":{"r":"","n":7},"CPI_YOY":{"r":"","n":16},"MHHNGSP":{"r":"","n":9},"PNGASEUUSDM":{"r":"","n":3},"PWHEAMTUSDM":{"r":"","n":18},"EPUTRADE":{"r":"","n":10}};
+const TREND = new Set(["SP500", "NASDAQCOM", "NIKKEI225", "DTWEXBGS", "IPG3344S", "PCU518210518210", "PCU483111483111", "NOAA_LO", "NOAA_OCEAN", "DCOILWTICO", "POILBREUSDM", "MHHNGSP", "PNGASEUUSDM", "PURANUSDM", "APU000072610", "PCOPPUSDM", "PBEEFUSDM", "PSOYBUSDM", "PWHEAMTUSDM", "ADEFNO", "IMPCH"]);
+const recNote = id => REC[id] && REC[id].r ? `record ${REC[id].r}, one of ${REC[id].n} records since 2022` + (REC[id].n >= 12 ? ' (routine for this series)' : '') : '';
+const TR = {"SP500":{"a":[13,14],"u":[17,17]},"VIXCLS":{"a":[0,1],"u":[1,4]},"FEDFUNDS":{"a":[0,0],"u":[3,6]},"GS2":{"a":[0,0],"u":[0,1]},"GS10":{"a":[0,0],"u":[3,7]},"CPI_YOY":{"a":[0,0],"u":[8,13]},"UNRATE":{"a":[0,0],"u":[0,4]},"GDP_US":{"a":[0,0],"u":[1,1]},"DTWEXBGS":{"a":[1,3],"u":[1,4]},"DCOILWTICO":{"a":[1,3],"u":[5,11]},"POILBREUSDM":{"a":[0,1],"u":[6,12]},"MHHNGSP":{"a":[0,0],"u":[0,3]},"PURANUSDM":{"a":[5,5],"u":[1,5]},"APU000072610":{"a":[0,0],"u":[29,30]},"NOAA_LO":{"a":[0,1],"u":[1,3]},"NOAA_OCEAN":{"a":[1,1],"u":[5,8]},"IPG3344S":{"a":[15,15],"u":[16,16]},"PCU518210518210":{"a":[9,9],"u":[14,18]},"ADEFNO":{"a":[7,8],"u":[5,9]},"PWHEAMTUSDM":{"a":[0,0],"u":[18,22]},"GEPUCURRENT":{"a":[4,5],"u":[3,9]},"BOPGSTB":{"a":[1,4],"u":[2,3]},"IMPCH":{"a":[4,4],"u":[6,11]},"EPUTRADE":{"a":[8,9],"u":[4,6]},"PCU483111483111":{"a":[0,0],"u":[3,3]},"PSOYBUSDM":{"a":[4,4],"u":[15,18]},"PCOPPUSDM":{"a":[8,8],"u":[5,5]},"PBEEFUSDM":{"a":[4,4],"u":[20,20]}};
+const LAUNCH = [{"t":"Bundibugyo Ebola outbreak size (DRC)","c":"health","s":"WHO situation reports / UKHSA outbreaks under monitoring","tier":"official","st":"verifying","b":"Event series: needs a past-outbreak baseline, not a monthly one"},{"t":"Early US flu season (H1N1 subclade E1)","c":"health","s":"CDC FluView","tier":"official","st":"verifying","b":"Waiting on the fact checker"},{"t":"Global temperature record Nov 2026 (super El Nino)","c":"climate","s":"Copernicus C3S Climate Pulse / NOAA CPC","tier":"official","st":"verifying","b":"Waiting on the fact checker"},{"t":"US December record-high streak","c":"climate","s":"NOAA NCEI GHCN-Daily","tier":"official","st":"backlog","b":"Waiting on the fact checker"},{"t":"H5 bird flu human cases in US","c":"health","s":"CDC H5 situation summary","tier":"official","st":"backlog","b":"Waiting on the fact checker"},{"t":"First mpox case in Bangladesh","c":"health","s":"UKHSA outbreaks under monitoring","tier":"official","st":"backlog","b":"Waiting on the fact checker, and no series picked yet"},{"t":"Heating oil 18-week high","c":"energy","s":"FRED / EIA","tier":"official","st":"verifying","b":"Waiting on the fact checker"},{"t":"Norovirus surge in US","c":"health","s":"CDC NoroSTAT / NREVSS","tier":"official","st":"backlog","b":"Waiting on the fact checker"},{"t":"COVID levels rising in US","c":"health","s":"CDC NWSS","tier":"official","st":"backlog","b":"Waiting on the fact checker"},{"t":"\"Super El Nino explains the heat, the early flu and the copper spike\"","c":"cross-cutting","s":"NOAA CPC + registry series","tier":"official","st":"speculative","b":"Speculative: needs a fact-check pass and a test before it can go live"}];
+const badge = d => { const k = d.v === 'ALARMING' ? 'al' : d.v === 'UNUSUAL' ? 'un' : 'sq', sym = k === 'al' ? '▲' : k === 'un' ? '△' : '●'; return `<span class="vb ${k}">${sym} ${d.v.toLowerCase().replace(/^./, c => c.toUpperCase())}</span>`; };
+const isStale = r => (typeof STALE_IDS !== "undefined" && STALE_IDS.includes(r.s.id)) || (r.li >= 0 && r.li < NM - 1 - (r.s.q ? 5 : 3));
+// ---------- state ----------
+let base = 'hind';
+let own = store.get('ept-own', []);
+let picks = store.get('ept-picks', ['SP500', 'GS10', 'DCOILWTICO', 'PCU483111483111', 'PNGASEUUSDM', 'PWHEAMTUSDM', 'NOAA_OCEAN', 'PBEEFUSDM']);
+let tab = 'pulse', pulseOpen = false;
+const all = () => SERIES.concat(own);
+
+// Hindsight verdict, ported from team/tools/verdict.py
+function zOf(x, b) { b = b.filter(y => y != null); if (b.length < 3) return null; const m = mean(b), s = sd(b, m); return s ? (x - m) / s : null; }
+function both(v, i) {
+  const x = v[i]; if (x == null) return [null, null];
+  const seas = zOf(x, [1, 2, 3, 4, 5].map(k => i - 12 * k >= 0 ? v[i - 12 * k] : null));
+  const rb = v.slice(Math.max(0, i - 36), i).filter(y => y != null);
+  return [seas, rb.length >= 24 ? zOf(x, rb) : null];
+}
+function cons(a, b) { const vs = [a, b].filter(s => s != null); if (!vs.length) return null; if (vs.length === 2 && (vs[0] > 0) !== (vs[1] > 0)) return 0; return vs.reduce((p, c) => Math.abs(c) < Math.abs(p) ? c : p); }
+function verdict(v) {
+  const i = lastIdx(v); if (i < 0) return {v: 'NO DATA', z: null};
+  const c = cons(...both(v, i)), p = i ? cons(...both(v, i - 1)) : null;
+  const hist = v.slice(0, i).filter(x => x != null);
+  const rec = hist.length && (v[i] > Math.max(...hist) ? 'record high' : v[i] < Math.min(...hist) ? 'record low' : '');
+  if (c == null) return {v: 'TOO SHORT', z: null, rec};
+  if (Math.abs(c) < 1) return {v: 'STATUS QUO', z: c, rec};
+  if (Math.abs(c) < 2) return {v: 'UNUSUAL', z: c, rec};
+  const persisted = p != null && Math.abs(p) >= 1.5 && (p > 0) === (c > 0);
+  return persisted || rec ? {v: 'ALARMING', z: c, rec} : {v: 'UNUSUAL', z: c, rec, flag: 'one-off?'};
+}
+function zs(v, mode) {
+  const out = new Array(v.length).fill(null);
+  if (mode === 'hind') return v.map((_, i) => cons(...both(v, i)));
+  if (mode === 'fixed') {
+    const b = v.slice(0, 60).filter(x => x != null);
+    if (b.length < 6) { const a = v.filter(x => x != null); return zsArr(v, a); }
+    return zsArr(v, b);
+  }
+  for (let i = 0; i < v.length; i++) {
+    if (v[i] == null) continue;
+    const w = v.slice(Math.max(0, i - 36), i).filter(x => x != null);
+    if (w.length < 8) continue;
+    const m = mean(w), s = sd(w, m);
+    out[i] = s ? (v[i] - m) / s : 0;
+  }
+  return out;
+}
+function zsArr(v, b) { const m = mean(b), s = sd(b, m); return v.map(x => x == null ? null : (s ? (x - m) / s : 0)); }
+const mean = a => a.reduce((p, c) => p + c, 0) / a.length;
+const sd = (a, m) => Math.sqrt(a.reduce((p, c) => p + (c - m) ** 2, 0) / (a.length - 1));
+const lastIdx = v => { for (let i = v.length - 1; i >= 0; i--) if (v[i] != null) return i; return -1; };
+const fmt = (x, u) => { if (x == null) return '—'; const a = Math.abs(x); const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 3; return x.toLocaleString('en', {maximumFractionDigits: d, minimumFractionDigits: d}); };
+const zcls = z => z == null ? '' : z >= 2 ? 'hot' : z <= -2 ? 'cold' : '';
+const zfmt = z => z == null ? '—' : (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z).toFixed(1);
+
+function rows() {
+  let list;
+  if (tab === 'stack') list = all().filter(s => picks.includes(s.id));
+  else if (tab === 'pulse') list = SERIES.map(s => ({s, d: verdict(s.v)})).filter(x => x.d.v === 'ALARMING' || x.d.v === 'UNUSUAL').sort((a, b) => Math.abs(b.d.z) - Math.abs(a.d.z)).map(x => x.s);
+  else if (tab === 'atlas') list = SERIES.map(s => ({s, d: verdict(s.v)})).sort((a, b) => Math.abs(b.d.z ?? 0) - Math.abs(a.d.z ?? 0)).map(x => x.s);
+  else if (tab === 'random') list = randomIds.map(id => SERIES.find(s => s.id === id));
+  else list = (PAGE[tab] || []).map(id => SERIES.find(s => s.id === id));
+  list = list.filter(Boolean);
+  if (tab === 'markets' && chip !== 'All') list = list.filter(s => CAD[s.id] === chip);
+  if (tab === 'world' && chip !== 'All') list = list.filter(s => TOPIC[s.cat] === chip);
+  if (tab === 'pulse' && !pulseOpen) list = list.slice(0, 8);
+  return list.map(s => { const z = zs(s.v, base); const li = lastIdx(s.v); return {s, z, li, lz: li >= 0 ? z[li] : null, vd: verdict(s.v)}; });
+}
+
+// ---------- ridgeline ----------
+const svg = document.getElementById('ridge'), tip = document.getElementById('tip'), box = document.getElementById('chartbox');
+let geo = null;
+function draw() {
+  const R = rows(), W = svg.clientWidth || 800;
+  const narrow = W < 560, gl = narrow ? 8 : Math.min(220, W * 0.25), gr = narrow ? 8 : 64;
+  const step = narrow ? 50 : 46, amp = step * 0.26, top = 70, lblH = narrow ? 14 : 0;
+  const ng = 0;
+  const H = top + R.length * (step + lblH) + Math.max(0, ng - 1) * 30 + 34;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  let x0 = NM - 1; R.forEach(r => { const f = r.z.findIndex(z => z != null); if (f >= 0 && f < x0) x0 = f; }); if (x0 >= NM - 12) x0 = 0; x0 = Math.floor(x0 / 12) * 12;
+  const x = i => gl + (W - gl - gr) * (i - x0) / (NM - 1 - x0);
+  let g = '';
+  // year ticks
+  let yrs = ''; for (let i = x0; i < NM; i += 12) yrs += `<text x="${x(i)}" y="${H - 8}" fill="#8d8d88" font-size="12" font-family="IBM Plex Mono" text-anchor="${i > x0 ? 'middle' : 'start'}">${MONTHS[i].getFullYear()}</text>`;
+  for (let i = x0; i < NM; i += 12) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${top - 50}" y2="${H - 24}" stroke="#1d1d1b"/>`;
+  if (base === 'fixed' && x0 < 60) g += `<line x1="${x(59.5)}" x2="${x(59.5)}" y1="${top - 50}" y2="${H - 24}" stroke="#555" stroke-dasharray="3 4"/><text x="${x(59.5) - 6}" y="${H - 30}" fill="#8d8d88" font-size="12" text-anchor="end">baseline</text><text x="${x(59.5) + 6}" y="${H - 30}" fill="#8d8d88" font-size="12">2026</text>`;
+  if (!R.length) g += `<text x="${W / 2}" y="${top + 10}" fill="#8d8d88" font-size="15" text-anchor="middle">Tick rings below to build your flock.</text>`;
+  const ys = []; let labels = '', gy = 0;
+  R.forEach((r, k) => {
+    if (false) { gy += k ? 30 : (narrow ? 8 : 0); labels += `<text x="${narrow ? gl : 8}" y="${top + gy + k * (step + lblH) - amp - (narrow ? 20 : 4)}" fill="#8d8d88" font-size="12">${esc(r.s.grp)}</text>`; }
+    const y0 = top + gy + k * (step + lblH) + lblH; ys.push(y0);
+    const pts = []; r.z.forEach((z, i) => { if (z != null) pts.push([x(i), y0 - Math.max(-3, Math.min(3, z)) * amp, Math.abs(z) > 3]); });
+    if (!pts.length) return;
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    const hot = base === 'hind' ? r.vd.v === 'ALARMING' : r.lz != null && Math.abs(r.lz) >= 2;
+    g += `<path d="${line}L${pts[pts.length - 1][0]} ${H}L${pts[0][0]} ${H}Z" fill="#050505"/>`;
+    g += `<rect x="${gl}" y="${y0 - amp}" width="${W - gl - gr}" height="${2 * amp}" fill="#ffffff" fill-opacity=".03"/>`;
+    g += `<line x1="${gl}" x2="${W - gr}" y1="${y0}" y2="${y0}" stroke="#3a3a37" stroke-dasharray="2 4"/>`;
+    g += `<path d="${line}" fill="none" stroke="${hot ? '#ffb1aa' : '#f2f2ee'}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    pts.forEach(p => { if (p[2]) g += `<path d="M${(p[0] - 3).toFixed(1)} ${p[1].toFixed(1)}h6" stroke="#8d8d88" stroke-width="2"/>`; });
+    if (pts[0][0] > x(x0) + 40) g += `<text x="${pts[0][0] - 6}" y="${y0 + 4}" fill="#5f5f5b" font-size="11" text-anchor="end">history too short</text>`;
+    const lp = pts[pts.length - 1];
+    g += `<circle cx="${lp[0]}" cy="${lp[1]}" r="3.5" fill="${hot ? (r.lz > 0 ? '#ff4b3e' : '#6fc3ff') : '#f2f2ee'}"/>`;
+    const nm = esc(r.s.name);
+    if (narrow) labels += `<rect x="${gl - 2}" y="${y0 - amp - 15}" width="${(r.s.name.length + 6) * 7.2}" height="18" fill="#050505" fill-opacity=".85"/><text x="${gl}" y="${y0 - amp - 2}" fill="#f2f2ee" font-size="13">${nm} <tspan fill="${hot ? (r.lz > 0 ? '#ff4b3e' : '#6fc3ff') : '#8d8d88'}" font-family="IBM Plex Mono">${zfmt(r.lz)}</tspan></text>`;
+    else {
+      labels += `<text x="${gl - 12}" y="${y0 + 4}" fill="${hot ? '#ff8a80' : '#f2f2ee'}" font-size="13.5" text-anchor="end">${nm}</text>`;
+      labels += `<text x="${W - gr + 10}" y="${y0 + 4}" fill="${hot ? (r.lz > 0 ? '#ff4b3e' : '#6fc3ff') : '#8d8d88'}" font-size="13" font-family="IBM Plex Mono">${zfmt(r.lz)}</text>`;
+    }
+  });
+  svg.innerHTML = g + `<g paint-order="stroke" stroke="#050505" stroke-width="4" stroke-linejoin="round">${labels}</g>` + yrs;
+  geo = {R, x, x0, ys, gl, gr, W, step, lblH, top};
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+svg.addEventListener('pointermove', e => {
+  if (!geo || !geo.R.length) return;
+  const rc = svg.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top;
+  const i = geo.x0 + Math.round((px - geo.gl) / (geo.W - geo.gl - geo.gr) * (NM - 1 - geo.x0));
+  let k = 0, best = 1e9; geo.ys.forEach((y, j) => { const d = Math.abs(py - y); if (d < best) { best = d; k = j; } });
+  if (i < 0 || i >= NM) { tip.style.display = 'none'; return; }
+  geo.k = k; const r = geo.R[k], v = r.s.v[i], z = r.z[i];
+  if (v == null) { tip.style.display = 'none'; return; }
+  tip.textContent = `${r.s.name} · ${mlabel(i, r.s.q)}\n${fmt(v)} ${r.s.unit} · ${zfmt(z)} dev`;
+  tip.style.whiteSpace = 'pre'; tip.style.display = 'block';
+  const tx = Math.min(px + 14, rc.width - tip.offsetWidth - 4); tip.style.left = Math.max(4, tx) + 'px'; tip.style.top = (geo.ys[k] - 54) + 'px';
+});
+svg.addEventListener('pointerleave', () => tip.style.display = 'none');
+
+// ---------- table ----------
+function table() {
+  const R = rows().slice().sort((a, b) => Math.abs(b.lz ?? 0) - Math.abs(a.lz ?? 0));
+  const vt = (d, r) => (tab === 'random' ? mood(r) : '') + badge(d) + (TREND.has(r.s.id) ? '<span class="trendtag" title="Trend-type series: levels drift up over time, so records are common">trend</span>' : '') + (isStale(r) ? '<span class="stale">STALE</span>' : '') + ((d.v === 'ALARMING' || d.v === 'UNUSUAL') && r.s.url ? `<div><a class="srcbtn" href="${esc(r.s.url)}" target="_blank" rel="noopener">Go to source ↗</a></div>` : '') + (d.v !== 'STATUS QUO' && recNote(r.s.id) ? `<div class="small">${esc(recNote(r.s.id))}</div>` : d.rec ? `<div class="small">${d.rec}</div>` : '') + (d.flag ? '<div class="small">one-off?</div>' : '');
+  document.querySelector('#tbl tbody').innerHTML = R.map(r => `<tr data-id="${esc(r.s.id)}" tabindex="0"><td>${esc(r.s.name)}<div class="small">${esc(r.s.unit)}${CAD[r.s.id] ? ' · ' + CAD[r.s.id] : ''}</div></td><td class="r num">${fmt(r.s.v[r.li])}</td><td class="num">${r.li >= 0 ? esc(mlabel(r.li, r.s.q)) : '—'}</td><td class="r z ${zcls(r.lz)}">${zfmt(r.lz)}</td><td>${vt(r.vd, r)}</td><td class="note">${esc(r.s.note || '')}</td><td>${r.s.url ? `<a href="${esc(r.s.url)}">${esc(r.s.src)}</a>` : esc(r.s.src || 'Your data')}</td></tr>`).join('');
+}
+
+// ---------- underbelly ----------
+document.getElementById('cards').innerHTML = OBS.map(o => `<div class="card"><h3>${esc(o.t)}</h3><p class="where">${esc(o.w)}</p><p class="sig">${esc(o.s)}</p><p class="base">Against the norm: ${esc(o.b)}</p><span class="tag ${o.tier}">${TIERS[o.tier]}</span><a class="small" href="${esc(o.u)}">${esc(o.src)}</a></div>`).join('');
+let wf = 'all';
+const wfb = document.getElementById('wf');
+wfb.innerHTML = [['all', 'All'], ['o', 'Official'], ['p', 'Press'], ['s', 'Specialist'], ['x', 'Secondary']].map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === wf}">${n}</button>`).join('');
+wfb.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wf = b.dataset.k; wfb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); wire(); });
+function wire() {
+  const ord = {o: 0, p: 1, s: 2, x: 3};
+  const L = WIRE.filter(w => wf === 'all' || w.tier === wf).sort((a, b) => b.d.localeCompare(a.d) || ord[a.tier] - ord[b.tier]);
+  document.getElementById('wire').innerHTML = L.map(w => `<li class="${w.tier === 'x' ? 'sec' : ''}"><span class="d">${esc(w.d)}</span><a href="${esc(w.u)}">${esc(w.h)}</a><span class="m"><span class="tag ${w.tier}">${TIERS[w.tier]}</span>${esc(w.o)} · ${esc(w.topic)}</span></li>`).join('');
+}
+wire();
+
+// ---------- stack picker ----------
+function picker() {
+  document.getElementById('picker').innerHTML = all().map(s => `<label><input type="checkbox" value="${esc(s.id)}" ${picks.includes(s.id) ? 'checked' : ''}>${esc(s.name)}</label>`).join('');
+}
+document.getElementById('picker').addEventListener('change', e => {
+  const v = e.target.value; picks = e.target.checked ? picks.concat(v) : picks.filter(p => p !== v); store.set('ept-picks', picks); render();
+});
+document.getElementById('addown').addEventListener('click', () => {
+  const lines = document.getElementById('own').value.split(/\n/).map(l => l.trim()).filter(Boolean);
+  const msg = document.getElementById('ownmsg');
+  if (lines.length < 2) { msg.textContent = 'Need a name and at least one month.'; return; }
+  const v = new Array(NM).fill(null); let n = 0;
+  lines.slice(1).forEach(l => { const m = l.match(/^(\d{4})-(\d{1,2})\s*[,;\t]\s*(-?[\d.]+)/); if (!m) return; const i = (+m[1] - 2021) * 12 + (+m[2] - 1); if (i >= 0 && i < NM) { v[i] = +m[3]; n++; } });
+  if (n < 2) { msg.textContent = 'Could not read two or more months.'; return; }
+  const id = 'own-' + Date.now();
+  own = own.concat({id, name: lines[0].slice(0, 60), cat: 'own', unit: '', note: 'Your series', src: 'Your data', url: '', v});
+  picks = picks.concat(id); store.set('ept-own', own); store.set('ept-picks', picks);
+  msg.textContent = `Added ${n} months.`; document.getElementById('own').value = ''; render();
+});
+document.getElementById('clrown').addEventListener('click', () => { const ids = own.map(o => o.id); own = []; picks = picks.filter(p => !ids.includes(p)); store.set('ept-own', own); store.set('ept-picks', picks); render(); });
+
+// ---------- baseline toggle, tabs, copy ----------
+const bf = document.getElementById('b-fixed'), br = document.getElementById('b-roll');
+const bh = document.getElementById('b-hind');
+function setBase(b) { base = b; store.set('ept-base2', b); render(); }
+bf.addEventListener('click', () => setBase('fixed')); br.addEventListener('click', () => setBase('roll')); bh.addEventListener('click', () => setBase('hind'));
+const GLYPH = {
+  saturn: '<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.2" transform="rotate(-20 12 12)"/>',
+  pulse: '<path d="M5 12a7 7 0 1 0 2.05-4.95"/><path d="M4 3.8v3.7h3.7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  future: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.5 2 2.8C11 8.5 11.3 5.5 12 3z"/>',
+  markets: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M8.5 9.5l-2.5 2.5 2.5 2.5M15.5 9.5l2.5 2.5-2.5 2.5"/>',
+  world: '<circle cx="12" cy="12" r="8"/><path d="M5.6 8.5h12.8M4.2 12h15.6M5.6 15.5h12.8"/>',
+  wild: '<circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="6" stroke-dasharray="1.5 2.5"/><circle cx="21.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  random: '<path d="M9 5h6"/><path d="M10 5v2C7.2 8 6 10.3 6 13.2 6 17.3 8.6 21 12 21s6-3.7 6-7.8C18 10.3 16.8 8 14 7V5"/><path d="M18.5 1.5v3M17 3h3"/>',
+  stack: '<g transform="rotate(-35 12 12)"><rect x="9.5" y="9" width="5" height="6" rx="1"/><path d="M9.5 10.5H5v3h4.5M14.5 10.5H19v3h-4.5M7.2 10.5v3M16.8 10.5v3"/><path d="M12 9V6.5"/></g><path d="M16.5 18.5a4 4 0 0 0 3-3M17 21a6.5 6.5 0 0 0 4.5-4.5"/>',
+  atlas: '<circle cx="12" cy="7.5" r="4.5"/><path d="M7.5 7.5h9"/><path d="M5 12.5c1.5 0 2.5-.5 3.5-1.5M19 12.5c-1.5 0-2.5-.5-3.5-1.5"/><path d="M4.5 21c.5-4 3.3-6.5 7.5-6.5s7 2.5 7.5 6.5"/>'
+};
+const glyph = (k, cls = 'gl') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${GLYPH[k]}</svg>`;
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = CATS.map(c => `<button role="tab" id="t-${c.id}" data-t="${c.id}" aria-selected="false"><span class="tname">${glyph(c.id)}${c.name}</span><span class="tsub">${c.sub}</span></button>`).join('');
+tabsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.t; });
+function route() { chip = 'All'; const h = location.hash.slice(1); tab = CATS.some(c => c.id === h) ? h : 'pulse'; render(); }
+addEventListener('hashchange', route);
+
+
+// ---------- Prometheus: published forecasts and labelled projections ----------
+const FC_AUTO = {};
+const FORECASTS = [
+  {t: 'Fed funds rate', u: 'year-end, %', d: 'pct', kind: 'off', tag: 'Official projection', asof: '9 Dec 2026', sid: 'FEDFUNDS',
+   pts: [['2026', 4.1, 4.1, 4.1], ['2027', 4.6, 3.6, 4.9], ['2028', 4.1, 3.6, 4.9], ['Long run', 3.4, 3.0, 4.0]],
+   line: 'Fed officials’ median, after December’s hike. Traders on Kalshi put a January hike at 70% (9 Dec).', src: 'Federal Reserve, Summary of Economic Projections', url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm', src2: 'Kalshi odds', url2: 'https://news.kalshi.com/p/fed-interest-rate-odds-january-hike-chances-surge-to-70-after-december-increase'},
+  {t: 'US inflation (PCE)', u: 'Q4 on Q4, %', d: 'pct', kind: 'off', tag: 'Official projection', asof: '9 Dec 2026',
+   pts: [['2026', 3.7, 3.2, 3.8], ['2027', 2.4, 2.0, 2.6], ['2028', 2.2, 2.0, 2.4], ['Long run', 2.0, 2.0, 2.0]],
+   line: 'Core PCE: 3.3, 2.7, 2.3. The bond market’s own read, the 10-year breakeven, was 2.09% on 16 Dec.', src: 'Federal Reserve, Summary of Economic Projections', url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm', src2: 'FRED breakeven', url2: 'https://fred.stlouisfed.org/series/T10YIE'},
+  {t: 'US growth', u: 'real GDP, %', d: 'pct', kind: 'off', tag: 'Official projection', asof: '9 Dec 2026', sid: 'GDP_US',
+   pts: [['2026', 2.9, 2.7, 3.2], ['2027', 2.5, 1.5, 2.7], ['2028', 2.2, 1.6, 2.6], ['Long run', 2.2, 1.7, 2.5]],
+   line: 'Median across Fed officials; bars span the full range of their projections.', src: 'Federal Reserve, Summary of Economic Projections', url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm'},
+  {t: 'US unemployment', u: 'Q4, %', d: 'pct', kind: 'off', tag: 'Official projection', asof: '9 Dec 2026', sid: 'UNRATE',
+   pts: [['2026', 4.1, 4.0, 4.2], ['2027', 4.2, 4.0, 4.6], ['2028', 4.2, 3.9, 4.7], ['Long run', 4.2, 3.8, 4.5]],
+   line: 'Officials expect a mostly steady job market even with rates higher.', src: 'Federal Reserve, Summary of Economic Projections', url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm'},
+  {t: 'World growth', u: 'real GDP, %', d: 'pct', kind: 'off', tag: 'Official forecast', asof: 'Oct 2026',
+   pts: [['2026', 3.1, 3.1, 3.1], ['2027', 3.4, 3.4, 3.4]],
+   line: 'Advanced economies 2.1 then 1.8; emerging 3.7 then 4.4. Global inflation 4.7 easing to 4.1. No range is published.', src: 'IMF, World Economic Outlook (DataMapper)', url: 'https://www.imf.org/external/datamapper/NGDP_RPCH@WEO'},
+  {t: 'Brent crude oil', u: '$ per barrel', d: 'usd', kind: 'off', tag: 'Official forecast', asof: 'Dec 2026', sid: 'POILBREUSDM',
+   pts: [['2026 avg', 96, 96, 96], ['2027 avg', 85, 85, 85], ['Q4 2027', 77, 77, 77]],
+   line: 'Prices fall below $90 in Q2 2027 as global stocks build. No range is published.', src: 'US EIA, Short-Term Energy Outlook', url: 'https://www.eia.gov/outlooks/steo/'},
+  {t: 'Henry Hub natural gas', u: '$ per MMBtu', d: 'usd2', kind: 'off', tag: 'Official forecast', asof: 'Dec 2026', sid: 'MHHNGSP',
+   pts: [['2026 avg', 3.42, 3.42, 3.42], ['2027 avg', 2.91, 2.91, 2.91]],
+   line: 'Same outlook as the Brent card.', src: 'US EIA, Short-Term Energy Outlook', url: 'https://www.eia.gov/outlooks/steo/'},
+  {t: 'El Niño', u: 'NOAA seasonal outlook', kind: 'off', tag: 'Official outlook', asof: '10 Dec 2026',
+   rows: [['Now', 'El Niño advisory in effect; Niño-3.4 at +2.3 °C in November'], ['Dec to Feb', '77% chance the event is very strong'], ['Peak', '25% chance it reaches historic strength, down from about 60% in November'], ['Apr to Jun 2027', '58% chance of neutral conditions']],
+   line: 'Numbers as reported by The Watchers; check them against NOAA’s own discussion.', src: 'NOAA Climate Prediction Center', url: 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml', src2: 'The Watchers report', url2: 'https://watchers.news/2026/12/10/noaa-lowers-chance-of-historic-strength-el-nino-to-25-but-very-strong-event-remains-likely/'}
+];
+FORECASTS.forEach(f => { const a = FC_AUTO[f.t]; if (a) Object.assign(f, a); });
+const fnum = (v, d) => d === 'usd' ? '$' + Math.round(v) : d === 'usd2' ? '$' + v.toFixed(2) : v.toFixed(1) + '%';
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fcCard(f) {
+  let body;
+  if (f.rows) body = `<div class="frows">${f.rows.map(r => `<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`;
+  else {
+    const pts = f.pts.map(p => ({l: p[0], v: p[1], lo: p[2], hi: p[3]}));
+    const S = f.sid && SERIES.find(x => x.id === f.sid), li = S ? lastIdx(S.v) : -1;
+    const now = li >= 0 ? {l: 'Now', v: S.v[li], sub: mlabel(li, S.q)} : null;
+    const vals = pts.flatMap(p => [p.lo, p.hi, p.v]).concat(now ? [now.v] : []);
+    const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo || 1) * .3;
+    const W = 340, H = 130, L = 26, R = 26, T = 24, B = 30, n = pts.length + (now ? 1 : 0);
+    const X = k => L + (W - L - R) * (n === 1 ? .5 : k / (n - 1)), Y = v => T + (H - T - B) * (1 - (v - (lo - pad)) / ((hi - lo) + 2 * pad));
+    const all = (now ? [now] : []).concat(pts);
+    let g = '', path = '';
+    all.forEach((p, k) => { const x = X(k); path += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + Y(p.v).toFixed(1); });
+    g += `<path d="${path}" fill="none" stroke="#d8c08a" stroke-opacity=".45" stroke-dasharray="3 4"/>`;
+    all.forEach((p, k) => { const x = X(k), isNow = now && k === 0;
+      if (!isNow && p.hi > p.lo) g += `<line x1="${x}" x2="${x}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="#d8c08a" stroke-width="5" stroke-opacity=".35" stroke-linecap="round"/>`;
+      g += `<circle cx="${x}" cy="${Y(p.v)}" r="4" fill="${isNow ? '#050505' : '#d8c08a'}" stroke="${isNow ? '#f2f2ee' : '#d8c08a'}" stroke-width="1.5"/>`;
+      g += `<text x="${x}" y="${Y(p.v) - 9}" fill="#f2f2ee" font-size="12" text-anchor="middle" font-family="IBM Plex Mono">${fnum(p.v, f.d)}</text>`;
+      g += `<text x="${x}" y="${H - 14}" fill="#8d8d88" font-size="11" text-anchor="middle">${esc(p.l)}</text>` + (isNow ? `<text x="${x}" y="${H - 2}" fill="#6a6a66" font-size="10" text-anchor="middle">${esc(p.sub)}</text>` : '');
+    });
+    body = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.t)} forecast: ${pts.map(p => p.l + ' ' + fnum(p.v, f.d)).join(', ')}">${g}</svg>`;
+  }
+  return `<div class="fcard"><h3>${esc(f.t)}</h3><span class="small">${esc(f.u)}</span><p style="margin:6px 0 0"><span class="ftag ${f.kind}">${esc(f.tag)}</span><span class="small" style="display:inline">as of ${esc(f.asof)}</span></p>${body}<span class="small">${esc(f.line)}</span><span class="small"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ↗</a>${f.url2 ? ` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2)} ↗</a>` : ''}</span></div>`;
+}
+const CONES = [['SP500', 'pct'], ['DCOILWTICO', 'pct'], ['GS10', 'diff'], ['MORTGAGE30US', 'diff'], ['UNRATE', 'diff'], ['CPI_YOY', 'diff']];
+function coneCard(id, kind) {
+  const s = SERIES.find(x => x.id === id); if (!s) return '';
+  const v = s.v, last = lastIdx(v), HZ = 6, HIST = 24;
+  const q = (arr, p) => { const a = arr.slice().sort((x, y) => x - y); return a[Math.max(0, Math.min(a.length - 1, Math.round(p * (a.length - 1))))]; };
+  const bands = []; let n6 = 0;
+  for (let h = 1; h <= HZ; h++) { const ch = []; for (let i = 0; i + h <= last; i++) if (v[i] != null && v[i + h] != null && (kind === 'diff' || v[i] > 0)) ch.push(kind === 'pct' ? v[i + h] / v[i] - 1 : v[i + h] - v[i]);
+    if (h === HZ) n6 = ch.length; bands.push(ch.length >= 12 ? [10, 25, 75, 90].map(p => { const c = q(ch, p / 100); return kind === 'pct' ? v[last] * (1 + c) : v[last] + c; }) : null); }
+  if (bands.some(b => !b)) return '';
+  const h0 = Math.max(0, last - HIST + 1), hist = []; for (let i = h0; i <= last; i++) if (v[i] != null) hist.push([i - h0, v[i]]);
+  const vals = hist.map(p => p[1]).concat(bands.flat()), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo || 1) * .08;
+  const W = 340, H = 130, L = 8, R = 8, T = 10, B = 20, N = last - h0 + 1 + HZ;
+  const X = k => L + (W - L - R) * k / (N - 1), Y = x => T + (H - T - B) * (1 - (x - (lo - pad)) / ((hi - lo) + 2 * pad));
+  const k0 = last - h0, poly = (a, b) => [...bands.map((r, h) => [k0 + h + 1, r[a]]), ...bands.map((r, h) => [k0 + h + 1, r[b]]).reverse()].map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('') + 'Z';
+  const line = hist.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+  const d6 = new Date(MONTHS[last].getFullYear(), MONTHS[last].getMonth() + HZ, 1);
+  const g = `<path d="${poly(0, 3)}" fill="#d8c08a" fill-opacity=".14"/><path d="${poly(1, 2)}" fill="#d8c08a" fill-opacity=".22"/><line x1="${X(k0)}" x2="${X(k0)}" y1="${T}" y2="${H - B}" stroke="#3a3a37" stroke-dasharray="2 3"/><path d="${line}" fill="none" stroke="#f2f2ee" stroke-width="1.5"/><circle cx="${X(k0)}" cy="${Y(v[last])}" r="3.5" fill="#f2f2ee"/><text x="${X(k0) - 4}" y="${H - 6}" fill="#8d8d88" font-size="11" text-anchor="end">${MN[MONTHS[last].getMonth()]} ${MONTHS[last].getFullYear()}</text><text x="${W - R}" y="${H - 6}" fill="#8d8d88" font-size="11" text-anchor="end">${MN[d6.getMonth()]} ${d6.getFullYear()}</text>`;
+  const b6 = bands[HZ - 1], f = x => fmt(x, s.unit);
+  return `<div class="fcard"><h3>${esc(s.name)}</h3><span class="small">${esc(s.unit)}</span><p style="margin:6px 0 0"><span class="ftag prj">Projection, not a forecast</span></p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.name)} last two years and a six-month range from ${f(b6[0])} to ${f(b6[3])}">${g}</svg><span class="small">Latest ${f(v[last])}. In six months, 8 in 10 outcomes land between <b>${f(b6[0])}</b> and <b>${f(b6[3])}</b> (the darker band, half of them, is ${f(b6[1])} to ${f(b6[2])}). Built from ${n6} past six-month moves since 2021; no trend assumed.</span></div>`;
+}
+let fOpen = false;
+function futureUI() {
+  document.getElementById('fcards').innerHTML = FORECASTS.map(fcCard).join('');
+  document.getElementById('cones').innerHTML = CONES.map(c => coneCard(c[0], c[1])).join('');
+}
+
+// ---------- Epimetheus: layer several rings in one figure ----------
+let layer = store.get('ept-layer', null);
+const LCOL = ['#d8c08a', '#6fc3ff', '#7bd88f', '#b79cff', '#ffa94d', '#ff8fb1'];
+const layerIds = () => { if (!layer) layer = SERIES.map(s => ({s, d: verdict(s.v)})).sort((a, b) => Math.abs(b.d.z ?? 0) - Math.abs(a.d.z ?? 0)).slice(0, 3).map(x => x.s.id); return layer.filter(id => SERIES.some(s => s.id === id)); };
+const lsvg = document.getElementById('lsvg'), ltip = document.getElementById('ltip');
+let lgeo = null;
+function layerUI() {
+  const ids = layerIds();
+  document.getElementById('lchips').innerHTML = ids.map((id, k) => { const s = SERIES.find(x => x.id === id), z = zs(s.v, base), li = lastIdx(s.v); return `<span><i style="background:${LCOL[k % 6]}"></i>${esc(s.name)} <b class="num">${zfmt(li >= 0 ? z[li] : null)}</b><button data-rm="${esc(id)}" aria-label="Remove ${esc(s.name)}">×</button></span>`; }).join('') || '<span class="small">Pick a ring to start.</span>';
+  const sel = document.getElementById('ladd');
+  sel.innerHTML = `<option value="">${ids.length >= 6 ? 'Six is the most' : 'Add a ring…'}</option>` + SERIES.filter(s => !ids.includes(s.id)).sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  sel.disabled = ids.length >= 6;
+  pairUI();
+  layerDraw();
+}
+function layerDraw() {
+  const det = document.getElementById('layer'); if (det.hidden || !det.open) return;
+  const ids = layerIds(), W = lsvg.clientWidth || 700, H = 280, gl = 34, gr = 10, T = 12, B = 22;
+  const Ls = ids.map((id, k) => { const s = SERIES.find(x => x.id === id); return {s, z: zs(s.v, base), c: LCOL[k % 6]}; });
+  let x0 = NM - 1; Ls.forEach(l => { const f = l.z.findIndex(z => z != null); if (f >= 0 && f < x0) x0 = f; }); if (x0 > NM - 13) x0 = 0; x0 = Math.floor(x0 / 12) * 12;
+  const x = i => gl + (W - gl - gr) * (i - x0) / (NM - 1 - x0), y = z => T + (H - T - B) * (1 - (Math.max(-3, Math.min(3, z)) + 3) / 6);
+  let g = `<rect x="${gl}" y="${y(1)}" width="${W - gl - gr}" height="${y(-1) - y(1)}" fill="#fff" fill-opacity=".04"/>`;
+  [-2, -1, 0, 1, 2].forEach(z => { g += `<line x1="${gl}" x2="${W - gr}" y1="${y(z)}" y2="${y(z)}" stroke="${z === 0 ? '#3a3a37' : '#1d1d1b'}" ${z === 0 ? 'stroke-dasharray="2 4"' : ''}/><text x="${gl - 6}" y="${y(z) + 4}" fill="#6a6a66" font-size="11" text-anchor="end" font-family="IBM Plex Mono">${z > 0 ? '+' : z < 0 ? '−' : ''}${Math.abs(z)}</text>`; });
+  for (let i = x0; i < NM; i += 12) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="#1d1d1b"/><text x="${x(i) + 2}" y="${H - 6}" fill="#8d8d88" font-size="11" font-family="IBM Plex Mono">${MONTHS[i].getFullYear()}</text>`;
+  Ls.forEach(l => { const pts = []; const sh = pairOn && l.s.id === pairB ? pairLag : 0; l.z.forEach((z, i) => { if (z != null && i + sh >= x0 && i + sh < NM) pts.push([x(i + sh), y(z)]); }); if (!pts.length) return;
+    g += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('')}" fill="none" stroke="${l.c}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="${l.c}"/>`; });
+  if (!Ls.length) g += `<text x="${W / 2}" y="${H / 2}" fill="#8d8d88" text-anchor="middle">Add a ring above.</text>`;
+  lsvg.setAttribute('viewBox', `0 0 ${W} ${H}`); lsvg.setAttribute('height', H); lsvg.innerHTML = g;
+  lgeo = {Ls, x0, gl, gr, W};
+}
+document.getElementById('ladd').addEventListener('change', e => { if (e.target.value && layerIds().length < 6) { layer = layerIds().concat(e.target.value); store.set('ept-layer', layer); layerUI(); } });
+document.getElementById('lchips').addEventListener('click', e => { const b = e.target.closest('button[data-rm]'); if (b) { layer = layerIds().filter(i => i !== b.dataset.rm); store.set('ept-layer', layer); layerUI(); } });
+document.getElementById('lflock').addEventListener('click', () => { picks = [...new Set(picks.concat(layerIds()))]; store.set('ept-picks', picks); document.getElementById('lmsg').textContent = 'Added to Your Flock.'; });
+function openLayer() {
+  const go = () => { const d = document.getElementById('layer'); d.hidden = false; d.open = true; layerUI(); d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); };
+  if (tab === 'pulse') go(); else { location.hash = '#pulse'; setTimeout(go, 80); }
+}
+const fabSync = () => {};
+document.getElementById('layer').addEventListener('toggle', () => { if (document.getElementById('layer').open) layerUI(); fabSync(); });
+new ResizeObserver(() => layerDraw()).observe(lsvg);
+// ---------- correlation and lead/lag between two layered rings ----------
+let pairA = null, pairB = null, pairLag = 0, pairOn = false;
+const SHARED = [
+  {n: 'the 2026 Hormuz shock', ids: ['DCOILWTICO', 'POILBREUSDM', 'PNGASEUUSDM', 'MHHNGSP', 'PCU483111483111', 'PWHEAMTUSDM', 'CPI_YOY']},
+  {n: 'the El Niño and ocean-warming backdrop', ids: ['NOAA_LO', 'NOAA_OCEAN']},
+  {n: 'the same interest-rate cycle', ids: ['TB3MS', 'FEDFUNDS', 'GS2', 'GS10', 'GS30', 'MORTGAGE30US', 'CURVE_10Y3M']},
+  {n: 'the same equity-market mood', ids: ['SP500', 'NASDAQCOM', 'NIKKEI225', 'VIXCLS', 'HY_OAS']},
+  {n: 'the same trade-policy swings', ids: ['BOPGSTB', 'IMPCH', 'EPUTRADE', 'GEPUCURRENT', 'ADEFNO']}
+];
+const sname = id => (SERIES.find(x => x.id === id) || {name: id}).name;
+function pearson(a, b, k) { // a at month t against b at month t-k; positive k = b moved first
+  const xs = [], ys = [], ts = [];
+  for (let t = 0; t < NM; t++) { const j = t - k; if (j < 0 || j >= NM) continue; if (a[t] != null && b[j] != null) { xs.push(a[t]); ys.push(b[j]); ts.push(t); } }
+  const n = xs.length; if (n < 12) return {r: null, n};
+  const mx = mean(xs), my = mean(ys); let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+  return {r: sxx && syy ? sxy / Math.sqrt(sxx * syy) : null, n, t0: ts[0], t1: ts[n - 1]};
+}
+const rfmt = r => r == null ? 'n/a' : (r < 0 ? '−' : '+') + Math.abs(r).toFixed(2);
+const lagWords = (k, A, B) => k > 0 ? `${B} leads ${A} by ${k} month${k > 1 ? 's' : ''}` : k < 0 ? `${B} lags ${A} by ${-k} month${k < -1 ? 's' : ''}` : 'no lag';
+function pairUI() {
+  const ids = layerIds(), box = document.getElementById('lpair'); pairOn = ids.length >= 2; box.hidden = !pairOn; if (!pairOn) return;
+  if (!ids.includes(pairA)) pairA = ids[0]; if (!ids.includes(pairB) || pairB === pairA) pairB = ids.find(i => i !== pairA);
+  const opt = sel => ids.map(i => `<option value="${esc(i)}"${i === sel ? ' selected' : ''}>${esc(sname(i))}</option>`).join('');
+  document.getElementById('pa').innerHTML = opt(pairA); document.getElementById('pb').innerHTML = opt(pairB);
+  document.getElementById('plag').value = pairLag; pairCalc();
+}
+function pairCalc() {
+  if (!pairOn) return;
+  const A = SERIES.find(x => x.id === pairA), B = SERIES.find(x => x.id === pairB); if (!A || !B) return;
+  const za = zs(A.v, base), zb = zs(B.v, base), res = [];
+  for (let k = -12; k <= 12; k++) res.push({k, ...pearson(za, zb, k)});
+  const ok = res.filter(x => x.r != null), best = ok.length ? ok.reduce((m, x) => Math.abs(x.r) > Math.abs(m.r) ? x : m) : null, cur = res[pairLag + 12];
+  const An = esc(A.name), Bn = esc(B.name);
+  document.getElementById('plagv').textContent = (pairLag > 0 ? '+' : pairLag < 0 ? '−' : '') + Math.abs(pairLag) + ' mo';
+  let out = cur.r == null ? `Not enough overlap at this lag (${cur.n} months; at least 12 needed).` : `Pearson r = <b class="num">${rfmt(cur.r)}</b> over <b>${cur.n}</b> months (${esc(mlabel(cur.t0))} to ${esc(mlabel(cur.t1))}), ${lagWords(pairLag, An, Bn)}.`;
+  if (best) out += `<br>Strongest across ±12 months: r = <b class="num">${rfmt(best.r)}</b> at lag ${best.k > 0 ? '+' : best.k < 0 ? '−' : ''}${Math.abs(best.k)}, ${lagWords(best.k, An, Bn)}. That is the best of 25 tries, so it flatters the link.`;
+  document.getElementById('pout').innerHTML = out;
+  const grp = SHARED.find(g => g.ids.includes(pairA) && g.ids.includes(pairB));
+  document.getElementById('pcav').innerHTML = `Correlation is not causation, and two series that both trend will correlate with no link at all. A lead of a few months is a pattern in the past, not a forecast.${grp ? ` <b>Likely shared driver:</b> both respond to ${esc(grp.n)}, so look there before reading anything into it.` : ''}`;
+  document.getElementById('pbars').innerHTML = res.map((x, i) => { const h = x.r == null ? 0 : Math.abs(x.r) * 27, up = x.r != null && x.r >= 0, isB = best && x.k === best.k, isC = x.k === pairLag;
+    return `<rect data-k="${x.k}" x="${i * 10 + 1}" y="${up ? 30 - h : 30}" width="8" height="${Math.max(h, 1)}" fill="${isB ? '#f2f2ee' : '#d8c08a'}" fill-opacity="${isB ? 1 : .55}" ${isC ? 'stroke="#ff4b3e" stroke-width="1.2"' : ''}><title>Lag ${x.k}: r ${rfmt(x.r)}</title></rect>`; }).join('') + '<line x1="0" x2="250" y1="30" y2="30" stroke="#3a3a37"/><text x="1" y="62" fill="#8d8d88" font-size="7">−12 mo</text><text x="125" y="62" fill="#8d8d88" font-size="7" text-anchor="middle">0</text><text x="249" y="62" fill="#8d8d88" font-size="7" text-anchor="end">+12 mo</text>';
+  document.getElementById('pbarcap').textContent = `Bars are correlation at each lag, up for positive, down for negative. White is the strongest. Positive lag means ${sname(pairB)} moves first (it leads).`;
+}
+document.getElementById('pa').addEventListener('change', e => { pairA = e.target.value; if (pairB === pairA) pairB = layerIds().find(i => i !== pairA); pairLag = 0; pairUI(); layerDraw(); });
+document.getElementById('pb').addEventListener('change', e => { pairB = e.target.value; if (pairA === pairB) pairA = layerIds().find(i => i !== pairB); pairLag = 0; pairUI(); layerDraw(); });
+document.getElementById('plag').addEventListener('input', e => { pairLag = +e.target.value; pairCalc(); layerDraw(); });
+document.getElementById('pbars').addEventListener('click', e => { const r = e.target.closest('rect[data-k]'); if (r) { pairLag = +r.dataset.k; document.getElementById('plag').value = pairLag; pairCalc(); layerDraw(); } });
+lsvg.addEventListener('pointermove', e => {
+  if (!lgeo) return; const rc = lsvg.getBoundingClientRect(), px = e.clientX - rc.left;
+  const i = lgeo.x0 + Math.round((px - lgeo.gl) / (lgeo.W - lgeo.gl - lgeo.gr) * (NM - 1 - lgeo.x0)); if (i < lgeo.x0 || i >= NM) { ltip.style.display = 'none'; return; }
+  ltip.textContent = MN[MONTHS[i].getMonth()] + ' ' + MONTHS[i].getFullYear() + '\n' + lgeo.Ls.map(l => `${l.s.name}: ${zfmt(l.z[i])}`).join('\n');
+  ltip.style.whiteSpace = 'pre'; ltip.style.display = 'block'; ltip.style.left = Math.max(4, Math.min(px + 14, rc.width - ltip.offsetWidth - 4)) + 'px'; ltip.style.top = '20px';
+});
+lsvg.addEventListener('pointerleave', () => ltip.style.display = 'none');
+
+// ---------- biggest mover on each page ----------
+function pageMover() {
+  const el = document.getElementById('pmover');
+  if (true) { el.innerHTML = ''; return; } // the hero now shows each page's own biggest mover
+  const R = rows().filter(r => r.vd && r.vd.z != null).sort((a, b) => Math.abs(b.vd.z) - Math.abs(a.vd.z)), r = R[0];
+  if (!r) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="pmover"><span class="eyebrow">Leading Stray Ring</span><b>${esc(r.s.name)}</b><span class="num ${r.vd.z > 0 ? 'hot' : 'cold'}">${zfmt(r.vd.z)}</span>${badge(r.vd)}${r.s.url && r.vd.v !== 'STATUS QUO' ? `<a class="srcbtn" href="${esc(r.s.url)}" target="_blank" rel="noopener">Go to source ↗</a>` : ''}<button class="srcbtn" data-id="${esc(r.s.id)}">Chart</button></div>`;
+}
+document.getElementById('pmover').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) openDetail(b.dataset.id); });
+document.getElementById('ftoggle').addEventListener('click', () => { fOpen = !fOpen; render(); });
+
+
+// ---------- Epimetheus: around the moons ----------
+function aroundMoons() {
+  const el = document.getElementById('around');
+  const top = ids => ids.map(id => SERIES.find(s => s.id === id)).filter(Boolean).map(s => ({s, d: verdict(s.v)})).filter(x => x.d.z != null).sort((a, b) => Math.abs(b.d.z) - Math.abs(a.d.z))[0];
+  const mv = x => x ? `${esc(x.s.name)} <span class="num ${x.d.z > 0 ? 'hot' : 'cold'}">${zfmt(x.d.z)}</span>` : 'Quiet right now';
+  const fed = FORECASTS[0].pts[1];
+  const kp = FC_AUTO._kalshi && FC_AUTO._kalshi.pct != null ? Math.round(FC_AUTO._kalshi.pct) : 70;
+  const rows = [['future', `Fed officials see ${fed[1].toFixed(1)}% by end-2027; Kalshi puts a January hike at ${kp}%`], ['markets', mv(top(PAGE.markets))], ['world', mv(top(PAGE.world))], ['wild', mv(top(PAGE.wild))]];
+  const r0 = SERIES.find(s => s.id === randomIds[0]);
+  if (r0) { const d = verdict(r0.v), g = GOOD[r0.id], m = g && d.z != null && Math.abs(d.z) >= 1 ? (g * d.z > 0 ? ' <span class="mood hope">hope</span>' : ' <span class="mood dread">dread</span>') : ''; rows.push(['random', `Out of the box: ${esc(r0.name)} <span class="num ${d.z > 0 ? 'hot' : 'cold'}">${zfmt(d.z)}</span>${m}`]); }
+  let own = false; try { own = localStorage.getItem('ept-picks') != null; } catch (e) {}
+  if (own) { const x = top(picks); if (x) rows.unshift(['stack', `Your flock: ${mv(x)}`]); }
+  rows.push(['atlas', 'All of them, furthest from normal first']);
+  el.innerHTML = '<p>Around the moons</p>' + rows.map(([id, line]) => { const c = CATS.find(k => k.id === id); return `<a href="#${id}">${glyph(id)}<span class="t"><b>${esc(c.name)}</b>${line}</span><span class="arr" aria-hidden="true">→</span></a>`; }).join('');
+}
+function render() {
+  heroUI();
+  tabsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  document.querySelectorAll('#moons .moon').forEach(m => m.classList.toggle('on', m.dataset.m === tab));
+  document.getElementById('view-under').hidden = tab !== 'wild';
+  document.getElementById('view-future').hidden = tab !== 'future';
+  document.getElementById('view-chart').hidden = tab === 'future' && !fOpen;
+  document.getElementById('ftoggle').textContent = fOpen ? 'Hide the early-warning gauges' : 'Show early-warning gauges (past data that tends to move first)';
+  if (tab === 'future') futureUI();
+  const lay = document.getElementById('layer'); lay.hidden = tab !== 'pulse'; document.getElementById('golayer').hidden = lay.hidden; if (tab === 'pulse' && lay.open) layerUI(); fabSync();
+  pageMover();
+  document.getElementById('around').hidden = tab !== 'pulse'; if (tab === 'pulse') aroundMoons();
+  document.getElementById('randui').hidden = tab !== 'random';
+  extras(); chips();
+  { const c = CATS.find(x => x.id === tab); document.getElementById('ringsh').textContent = tab === 'pulse' ? 'Rings straying from orbit' : tab === 'atlas' ? 'Every ring' : tab === 'stack' ? 'The rings in your flock' : c.name + ' rings: ' + c.sub; }
+  document.getElementById('tabnote').textContent = CATS.find(c => c.id === tab).note + (tab === 'atlas' ? ` ${SERIES.length} rings in all.` : '');
+  document.getElementById('stackui').hidden = tab !== 'stack';
+  if (tab === 'stack') picker();
+  bf.setAttribute('aria-pressed', base === 'fixed'); br.setAttribute('aria-pressed', base === 'roll'); bh.setAttribute('aria-pressed', base === 'hind');
+  document.getElementById('alarms').style.display = tab === 'pulse' ? '' : 'none';
+  { const i = CATS.findIndex(c => c.id === tab), n = CATS[i + 1];
+    document.getElementById('nextstop').innerHTML = n ? `<a href="#${n.id}">${glyph(n.id)}<span><b>Next: ${esc(n.name)}</b><small>${esc(n.sub)}</small></span><span class="arr" aria-hidden="true">→</span></a>` : `<a href="#pulse">${glyph('pulse')}<span><b>Back to Epimetheus</b><small>${esc(CATS.find(c => c.id === 'pulse').sub)}</small></span><span class="arr" aria-hidden="true">↑</span></a>`; }
+  const folded = tab === 'pulse' && !pulseOpen;
+  document.getElementById('moreui').hidden = tab !== 'pulse';
+  const offN = SERIES.filter(s => ['ALARMING', 'UNUSUAL'].includes(verdict(s.v).v)).length;
+  document.getElementById('more').textContent = folded ? `Show all ${offN} off-normal rings and the table` : 'Show less';
+  document.getElementById('tbl-h').hidden = folded; document.getElementById('tbl').closest('.scroll').hidden = folded;
+  draw(); table();
+}
+document.getElementById('more').addEventListener('click', () => { pulseOpen = !pulseOpen; render(); });
+appCards();
+document.querySelector('#launch tbody').innerHTML = LAUNCH.map(l => `<tr><td>${esc(l.t)}</td><td>${esc(l.c)}</td><td>${esc(l.s)}<div class="small">${esc(l.tier)}</div></td><td class="note">${esc(l.b)}</td></tr>`).join('');
+
+function openDetail(id) {
+  const s = all().find(x => x.id === id); if (!s) return;
+  const v = s.v, i = lastIdx(v), [se, ro] = both(v, i), d = verdict(v), tr = TR[id];
+  const pts = v.map((x, k) => x == null ? null : [k, x]).filter(Boolean), lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
+  const path = pts.map((p, k) => (k ? 'L' : 'M') + (p[0] / (NM - 1) * 700).toFixed(1) + ' ' + (150 - (p[1] - lo) / (hi - lo || 1) * 140).toFixed(1)).join('');
+  const rec = tr ? [tr.a[1] ? `When hindsight called it alarming, the move held ${tr.a[0]} of ${tr.a[1]} times three months later.` : '', tr.u[1] ? `Unusual calls held ${tr.u[0]} of ${tr.u[1]} times.` : ''].filter(Boolean).join(' ') : 'No past calls to check yet.';
+  const el = document.getElementById('detail');
+  el.innerHTML = `<div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt"><p class="small" style="margin:0">${esc(s.unit || '')}${CAD[id] ? ' · updates ' + CAD[id].toLowerCase() : ''}</p><h2 id="dt">${esc(s.name)}</h2>${badge(d)}
+    <svg viewBox="0 0 700 160" style="width:100%;height:auto;margin:12px 0"><path d="${path}" fill="none" stroke="#f2f2ee" stroke-width="1.5"/><text x="0" y="158" fill="#8d8d88" font-size="12">${MONTHS[pts[0][0]].getFullYear()}</text><text x="700" y="158" fill="#8d8d88" font-size="12" text-anchor="end">${esc(mlabel(i, s.q))}</text></svg>
+    <div class="dgrid"><div>Latest<b>${fmt(v[i])}</b><span class="small">${esc(mlabel(i, s.q))}</span></div><div>Vs same month, past 5 years<b>${zfmt(se)}</b></div><div>Vs last 36 months<b>${zfmt(ro)}</b></div><div>Hindsight score<b class="${zcls(d.z)}">${zfmt(d.z)}</b></div></div>
+    ${recNote(id) ? `<p class="note">${esc(recNote(id).replace(/^r/, 'R'))}.${TREND.has(id) ? ' This is a trend-type series, so new highs come often and say less than they seem.' : ''}</p>` : ''}<p class="note">${esc(rec)}</p><p class="note">${esc(s.note || '')}</p>
+    <p>${s.url ? `<a class="btn g" href="${esc(s.url)}" target="_blank" rel="noopener">Go to source: ${esc(s.src)} ↗</a> ` : ''}<button class="btn" id="dadd">${picks.includes(id) ? 'In your flock' : 'Add to your flock'}</button> <button class="btn" id="dover">Overlay with…</button> <button class="btn" id="dclose">Close</button></p></div>`;
+  el.hidden = false; document.getElementById('dclose').focus();
+  document.getElementById('dadd').onclick = e => { if (!picks.includes(id)) { picks = picks.concat(id); store.set('ept-picks', picks); } e.target.textContent = 'In your flock'; };
+  document.getElementById('dover').onclick = () => {
+    layer = [id].concat(layerIds().filter(i => i !== id)).slice(0, 6); store.set('ept-layer', layer); pairA = id; pairB = null; pairLag = 0; closeDetail();
+    const go = () => { const d = document.getElementById('layer'); d.hidden = false; d.open = true; layerUI(); d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); };
+    if (tab === 'pulse') go(); else { location.hash = '#pulse'; setTimeout(go, 80); } };
+  document.getElementById('dclose').onclick = closeDetail;
+}
+function closeDetail() { document.getElementById('detail').hidden = true; }
+document.getElementById('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+document.getElementById('sheep').addEventListener('click', () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+document.getElementById('brand').insertAdjacentHTML('afterbegin', glyph('saturn'));
+{ const nv = document.getElementById('nav'); const f = () => { const y = scrollY; if (y > 90) nv.classList.add('min'); else if (y < 20) nv.classList.remove('min'); }; addEventListener('scroll', f, {passive: true}); f(); }
+document.querySelector('#tbl tbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+document.querySelector('#tbl tbody').addEventListener('keydown', e => { const tr = e.target.closest('tr'); if (tr && e.key === 'Enter') openDetail(tr.dataset.id); });
+svg.addEventListener('click', () => { if (geo && geo.k != null && geo.R[geo.k]) openDetail(geo.R[geo.k].s.id); });
+const q = document.getElementById('q'), sres = document.getElementById('sres');
+q.addEventListener('input', () => { const t = q.value.trim().toLowerCase(); sres.innerHTML = t ? all().filter(s => s.name.toLowerCase().includes(t)).slice(0, 8).map(s => `<li><button data-id="${esc(s.id)}">${esc(s.name)} ${badge(verdict(s.v))}</button></li>`).join('') || '<li class="small">No ring matches.</li>' : ''; });
+sres.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { openDetail(b.dataset.id); q.value = ''; sres.innerHTML = ''; } });
+function chips() {
+  const el = document.getElementById('chips');
+  const opts = tab === 'markets' ? ['All', 'Daily', 'Weekly', 'Monthly', 'Quarterly'] : tab === 'world' ? ['All', ...Object.values(TOPIC)] : null;
+  el.hidden = !opts; if (!opts) return;
+  el.innerHTML = opts.map(o => `<button aria-pressed="${o === chip}" data-c="${esc(o)}">${esc(o)}</button>`).join('');
+}
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { chip = b.dataset.c; render(); } });
+// ---------- data rings around Saturn ----------
+// ---------- moons around the planet ----------
+{
+  const SZ = {pulse: 3.4, future: 2.8, markets: 2.6, world: 4.2, wild: 3, random: 2.4, stack: 5, atlas: 3.6};
+  const ang = {pulse: -38, future: -78, markets: -118, world: 205, wild: 160, random: 118, stack: 78, atlas: 28};
+  document.getElementById('moons').innerHTML = CATS.map(c => {
+    const a = ang[c.id] * Math.PI / 180, x = 200 + 232 * Math.cos(a), y = 150 + 112 * Math.sin(a), right = Math.cos(a) >= 0, r = SZ[c.id] || 3;
+    return `<g class="moon" data-m="${c.id}" tabindex="0" role="link" aria-label="${esc(c.name)}: ${esc(c.sub)}"><title>${esc(c.name)}: ${esc(c.sub)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="#0000"/><circle class="mring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 4}"/>${c.id === 'stack' ? `<g transform="rotate(-30 ${x.toFixed(1)} ${y.toFixed(1)})"><rect class="mdot" x="${(x - 3).toFixed(1)}" y="${(y - 2.4).toFixed(1)}" width="6" height="4.8" rx="1"/><rect class="mdot" x="${(x - 11.5).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="7" height="4" rx=".5"/><rect class="mdot" x="${(x + 4.5).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="7" height="4" rx=".5"/><path d="M${(x - 4.5).toFixed(1)} ${y.toFixed(1)}H${(x - 3).toFixed(1)}M${(x + 3).toFixed(1)} ${y.toFixed(1)}H${(x + 4.5).toFixed(1)}" stroke="#d8c08a"/><ellipse cx="${x.toFixed(1)}" cy="${(y - 4.6).toFixed(1)}" rx="2.6" ry="1.8" fill="#f2f2ee"/><circle cx="${(x + 2.7).toFixed(1)}" cy="${(y - 4.9).toFixed(1)}" r="1" fill="#8d8d88"/><path d="M${(x - 1).toFixed(1)} ${(y - 3).toFixed(1)}v1M${(x + 1).toFixed(1)} ${(y - 3).toFixed(1)}v1" stroke="#8d8d88" stroke-width=".7"/></g>` : `<circle class="mdot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`}<text x="${(x + (right ? 1 : -1) * (r + 7)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${esc(c.name)}</text></g>`;
+  }).join('');
+  const go = e => { const m = e.target.closest('.moon'); if (m && (e.type === 'click' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = m.dataset.m; } };
+  const mg = document.getElementById('moons'); mg.addEventListener('click', go); mg.addEventListener('keydown', go);
+}
+{
+  const pick = SERIES.map(s => ({s, d: verdict(s.v), z: zs(s.v, 'hind')})).filter(x => x.d.z != null).sort((a, b) => Math.abs(a.d.z) - Math.abs(b.d.z)).slice(-9);
+  const K = .22, cx = 200, cy = 150; let back = '', front = '';
+  pick.forEach((x, n) => {
+    const rx = 92 + n * 12, li = lastIdx(x.s.v), zz = [];
+    for (let j = 0; j < 12; j++) { const v = x.z[li - 11 + j]; zz.push(v == null ? null : Math.max(-3, Math.min(3, v))); }
+    const segs = [];
+    for (let j = 0; j < 11; j++) for (let k = 0; k < 8; k++) {
+      const a = zz[j], b = zz[j + 1]; if (a == null || b == null) continue;
+      const f = k / 8, z = a + (b - a) * f, f2 = (k + 1) / 8, z2 = a + (b - a) * f2;
+      const th = Math.PI / 2 + 2 * Math.PI * ((j + f) - 11.5) / 12, th2 = Math.PI / 2 + 2 * Math.PI * ((j + f2) - 11.5) / 12;
+      const P = (t, zv) => [cx + (rx + zv * 3.2) * Math.cos(t), cy + (rx + zv * 3.2) * K * Math.sin(t)];
+      segs.push({p: P(th, z), q: P(th2, z2), hot: Math.max(Math.abs(z), Math.abs(z2)) >= 2, fr: Math.sin((th + th2) / 2) >= 0});
+    }
+    const ttl = `<title>${esc(x.s.name)}: ${zfmt(x.d.z)} from normal, ${x.d.v.toLowerCase()}</title>`;
+    let bk = '', fr = '';
+    segs.forEach(sg => { const el = `<path d="M${sg.p[0].toFixed(1)} ${sg.p[1].toFixed(1)}L${sg.q[0].toFixed(1)} ${sg.q[1].toFixed(1)}" stroke="${sg.hot ? '#ff4b3e' : '#d8c08a'}" stroke-opacity="${sg.hot ? 1 : .55}" stroke-width="${sg.hot ? 1.8 : 1.2}"/>`; if (sg.fr) fr += el; else bk += el; });
+    back += `<g data-id="${esc(x.s.id)}">${ttl}${bk}</g>`;
+    if (zz[11] != null) { const t = Math.PI / 2 + 2 * Math.PI * (-.5) / 12, rr = rx + zz[11] * 3.2; fr += `<circle cx="${(cx + rr * Math.cos(t)).toFixed(1)}" cy="${(cy + rr * K * Math.sin(t)).toFixed(1)}" r="${x.d.v === 'ALARMING' ? 2.6 : 1.6}" fill="${x.d.v === 'ALARMING' ? '#ff4b3e' : '#f2f2ee'}"/>`; }
+    front += `<g data-id="${esc(x.s.id)}">${ttl}${fr}</g>`;
+  });
+  document.getElementById('rback').innerHTML = back;
+  document.getElementById('rfront').innerHTML = front;
+  const rch = document.getElementById('rchips'), svgR = document.getElementById('rings');
+  rch.innerHTML = pick.slice().reverse().map(x => `<button type="button" class="rchip${x.d.v === 'ALARMING' ? ' hot' : ''}" data-id="${esc(x.s.id)}"><i aria-hidden="true"></i>${esc(x.s.name)} <b class="num">${zfmt(x.d.z)}</b></button>`).join('');
+  const hl = (id, on) => { svgR.classList.toggle('hl', on); svgR.querySelectorAll('g[data-id]').forEach(g => g.classList.toggle('on', on && g.dataset.id === id)); };
+  rch.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) openDetail(b.dataset.id); });
+  rch.addEventListener('mouseover', e => { const b = e.target.closest('button[data-id]'); if (b) hl(b.dataset.id, true); });
+  rch.addEventListener('mouseout', () => hl('', false)); rch.addEventListener('focusin', e => { const b = e.target.closest('button[data-id]'); if (b) hl(b.dataset.id, true); }); rch.addEventListener('focusout', () => hl('', false));
+}
+function heroUI() {
+  const ids = tab === 'pulse' || tab === 'atlas' ? null : tab === 'stack' ? (picks.length ? picks : null) : tab === 'random' ? randomIds : (PAGE[tab] || null);
+  const pool = ids ? SERIES.filter(s => ids.includes(s.id)) : SERIES;
+  const sc = pool.map(s => ({s, d: verdict(s.v)})).filter(x => x.d.z != null).sort((a, b) => Math.abs(b.d.z) - Math.abs(a.d.z));
+  const al = sc.filter(x => x.d.v === 'ALARMING'), top = al[0] || sc[0], isAl = !!al[0];
+  const r = top && REC[top.s.id], up = top && top.d.z > 0, here = tab === 'pulse' || tab === 'atlas' ? '' : ' here';
+  document.getElementById('sub').innerHTML = !top ? 'Nothing to show yet.' : isAl ? (r && r.r ? `${esc(top.s.name)} hit a record ${esc(r.r)}.` : `${esc(top.s.name)} is far ${up ? 'above' : 'below'} its usual range.`) : `All rings${here} are holding orbit. Closest to straying: ${esc(top.s.name)}, ${zfmt(top.d.z)} from normal.`;
+  document.getElementById('hacts').innerHTML = top ? `${top.s.url ? `<a class="srcbtn big" href="${esc(top.s.url)}" target="_blank" rel="noopener">Go to source ↗</a> ` : ''}<button class="srcbtn big ghost" data-id="${esc(top.s.id)}">Chart</button>` : '';
+  { const li = Math.max(...SERIES.filter(s => !s.q).map(s => lastIdx(s.v))), c = CATS.find(x => x.id === tab); document.getElementById('eyebrow').textContent = (isAl ? 'Leading Stray Ring - ' : 'Leading Ring (holding orbit) - ') + c.name + ' · data through ' + mlabel(li); }
+  const n = al.length - (isAl ? 1 : 0), w = here ? ' here' : '';
+  document.getElementById('sub2').innerHTML = n > 0 ? `<span class="hot num">${n}</span> more ${n === 1 ? 'ring has' : 'rings have'} strayed from orbit${w}. Each ring in the picture is one series’ last year; red is far from normal.` : isAl ? `No other ring${w} is far outside normal. Each ring in the picture is one series’ last year; red is far from normal.` : `Nothing${w} is far outside normal, so no red. Each ring in the picture is one series’ last year.`;
+}
+document.getElementById('hacts').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) openDetail(b.dataset.id); });
+{
+  const home = id => Object.keys(PAGE).find(p => PAGE[p].includes(id));
+  const hits = SERIES.map(s => ({s, d: verdict(s.v)})).filter(x => x.d.v === 'ALARMING').sort((a, b) => Math.abs(b.d.z) - Math.abs(a.d.z));
+  const el = document.getElementById('alarms');
+  const plain = x => { const z = x.d.z, up = z > 0, r = REC[x.s.id], far = Math.abs(z) >= 2 ? 'far ' : ''; return (r && r.r ? `${x.s.name} hit a record ${r.r}.` : `${x.s.name} is ${far}${up ? 'above' : 'below'} its usual range.`) + (r && r.n >= 12 ? ' It sets records often, so weigh it lightly.' : ''); };
+  const card = x => `<div class="acard"><b>${esc(plain(x))}</b><span class="small">${esc(x.s.note || '')}</span><span><span class="num hot">${zfmt(x.d.z)}</span> from normal · ${esc(mlabel(lastIdx(x.s.v), x.s.q))}</span><span class="acts">${x.s.url ? `<a href="${esc(x.s.url)}" target="_blank" rel="noopener" title="${esc(x.s.src)}">Go to source ↗</a>` : ''}<button data-id="${esc(x.s.id)}">Chart</button></span></div>`;
+  const calm = SERIES.filter(s => verdict(s.v).v === 'STATUS QUO').length, odd = SERIES.filter(s => verdict(s.v).v === 'UNUSUAL').length;
+  el.innerHTML = hits.length ? `<p>Off normal right now</p>` + hits.slice(1, 4).map(card).join('') + `<div class="arest" hidden>${hits.slice(4).map(card).join('')}</div>` + `<p class="calm">${hits.length > 4 ? `<button class="linkish" id="amore">+ ${hits.length - 4} more alarming</button> · ` : ''}${odd} more ${odd === 1 ? 'ring is' : 'rings are'} a little unusual, and ${calm} ${calm === 1 ? 'ring is' : 'rings are'} holding steady.</p>` : '<p>Nothing alarming on both baselines right now.</p>';
+  document.getElementById('amore')?.addEventListener('click', e => { el.querySelector('.arest').hidden = false; e.target.remove(); });
+  el.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) openDetail(b.dataset.id); });
+}
+document.getElementById('shuffle').addEventListener('click', () => { shuffle(); render(); });
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "_doc": "How fetch.py refreshes each id in terminal/series.json. fred = FRED series averaged to monthly; derived ones are computed from FRED inputs; noaa = NCEI Climate at a Glance global series.",
+  "SP500": {"fred": "SP500"}, "NASDAQCOM": {"fred": "NASDAQCOM"}, "NIKKEI225": {"fred": "NIKKEI225"},
+  "VIXCLS": {"fred": "VIXCLS"}, "TB3MS": {"fred": "TB3MS"}, "FEDFUNDS": {"fred": "FEDFUNDS"},
+  "GS2": {"fred": "GS2"}, "GS10": {"fred": "GS10"}, "GS30": {"fred": "GS30"},
+  "CURVE_10Y3M": {"derived": "spread", "a": "GS10", "b": "TB3MS"},
+  "MORTGAGE30US": {"fred": "MORTGAGE30US"}, "HY_OAS": {"fred": "BAMLH0A0HYM2"},
+  "DTWEXBGS": {"fred": "DTWEXBGS"}, "EXUSEU": {"fred": "EXUSEU"}, "EXJPUS": {"fred": "EXJPUS"}, "EXCHUS": {"fred": "EXCHUS"},
+  "CPI_YOY": {"derived": "yoy", "fred": "CPIAUCSL"},
+  "UNRATE": {"fred": "UNRATE"},
+  "PAYEMS_CHG": {"derived": "diff", "fred": "PAYEMS"},
+  "GDP_US": {"derived": "qyoy", "fred": "GDPC1"},
+  "GDP_EA": {"derived": "qyoy", "fred": "CLVMNACSCAB1GQEA19"},
+  "GDP_JP": {"derived": "qyoy", "fred": "JPNRGDPEXP"},
+  "DCOILWTICO": {"fred": "DCOILWTICO"}, "POILBREUSDM": {"fred": "POILBREUSDM"}, "MHHNGSP": {"fred": "MHHNGSP"},
+  "PNGASEUUSDM": {"fred": "PNGASEUUSDM"}, "PURANUSDM": {"fred": "PURANUSDM"}, "APU000072610": {"fred": "APU000072610"},
+  "IPG3344S": {"fred": "IPG3344S"}, "PCU518210518210": {"fred": "PCU518210518210"},
+  "ADEFNO": {"fred": "ADEFNO"}, "PWHEAMTUSDM": {"fred": "PWHEAMTUSDM"}, "GEPUCURRENT": {"fred": "GEPUCURRENT"},
+  "BOPGSTB": {"fred": "BOPGSTB"}, "IMPCH": {"fred": "IMPCH"}, "EPUTRADE": {"fred": "EPUTRADE"},
+  "PCU483111483111": {"fred": "PCU483111483111"}, "PSOYBUSDM": {"fred": "PSOYBUSDM"},
+  "PCOPPUSDM": {"fred": "PCOPPUSDM"}, "PBEEFUSDM": {"fred": "PBEEFUSDM"},
+  "NOAA_LO": {"noaa": "land_ocean"}, "NOAA_OCEAN": {"noaa": "ocean"}
+}
