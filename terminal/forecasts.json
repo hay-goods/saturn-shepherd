@@ -178,10 +178,5 @@
   "event": "Fed decision in Jan 2027?",
   "pct": 85
  },
- "_stale": [
-  "Fed funds rate",
-  "US inflation (PCE)",
-  "US growth",
-  "US unemployment"
- ]
+ "_stale": []
 }
