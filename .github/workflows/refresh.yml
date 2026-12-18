@@ -35,7 +35,8 @@ jobs:
         if: github.event_name != 'push'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python pipeline/fetch.py
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python pipeline/probe_eia.py || true; python pipeline/fetch.py
 
       - name: Pull published forecasts (Fed SEP, IMF, EIA, Kalshi)
         if: github.event_name != 'push'

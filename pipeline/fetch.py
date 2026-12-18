@@ -57,6 +57,25 @@ def fred(series_id, start="2019-01-01", freq="m"):
     return out
 
 
+EIA_KEY = os.environ.get("EIA_API_KEY", "").strip()
+
+
+def eia(spec):
+    """EIA API v2 series averaged to months. spec: route, series, freq (weekly|monthly)."""
+    if not EIA_KEY:
+        raise RuntimeError("no EIA_API_KEY")
+    url = ("https://api.eia.gov/v2/%s/data/?api_key=%s&frequency=%s&data[0]=value&facets[series][]=%s"
+           "&start=%s&sort[0][column]=period&sort[0][direction]=asc&length=5000"
+           % (spec["route"], EIA_KEY, spec["freq"], spec["series"], "2020-12-01" if spec["freq"] == "weekly" else "2020-12"))
+    acc = {}
+    for r in json.loads(get(url))["response"]["data"]:
+        if r.get("value") in (None, ""):
+            continue
+        k = (int(r["period"][:4]), int(r["period"][5:7]))
+        acc.setdefault(k, []).append(float(r["value"]))
+    return {k: sum(v) / len(v) for k, v in acc.items()}
+
+
 def noaa(kind):
     y, _ = last_complete_month()
     for path in (f"globe/tavg/{kind}/1/0/2019-{y}/data.csv", f"globe/{kind}/1/0/2019-{y}/data.csv"):
@@ -88,6 +107,8 @@ def grid(d, n, nd=2):
 def build(spec, n):
     if "noaa" in spec:
         return grid(noaa(spec["noaa"]), n)
+    if "eia" in spec:
+        return grid(eia(spec["eia"]), n, 0 if spec["eia"].get("nd") == 0 else 2)
     if spec.get("derived") == "spread":
         a, b = fred(spec["a"]), fred(spec["b"])
         return grid({k: a[k] - b[k] for k in a if k in b}, n)
@@ -114,7 +135,7 @@ def main():
     t0 = time.time()
     consecutive_net = 0
     for s in series:
-        if consecutive_net >= 3 and "noaa" not in specs.get(s["id"], {}):
+        if consecutive_net >= 3 and "noaa" not in specs.get(s["id"], {}) and "eia" not in specs.get(s["id"], {}):
             stale.append({"id": s["id"], "why": "skipped: 3 network failures in a row (FRED unreachable from this runner? add FRED_API_KEY secret)"}); continue
         if time.time() - t0 > 600:
             stale.append({"id": s["id"], "why": "time budget (10 min) exhausted"}); continue
@@ -134,7 +155,7 @@ def main():
             s["v"] = v
             consecutive_net = 0
         except Exception as e:
-            if "noaa" not in spec and ("timed out" in str(e) or "URLError" in repr(e) or "HTTP Error" in str(e)):
+            if "noaa" not in spec and ("timed out" in str(e) or "URLError" in repr(e) or "HTTP Error 5" in str(e) or "HTTP Error 429" in str(e)):
                 consecutive_net += 1
             stale.append({"id": s["id"], "why": str(e)[:200]})
         print(f"{'ok   ' if not stale or stale[-1]['id'] != s['id'] else 'STALE'} {s['id']} {time.time() - t0:.0f}s", flush=True)
