@@ -606,7 +606,7 @@ const tabsEl = document.getElementById('tabs');
 tabsEl.innerHTML = CATS.map(c => `<button role="tab" id="t-${c.id}" data-t="${c.id}" aria-selected="false"><span class="tname">${glyph(c.id)}${c.name}</span><span class="tsub">${c.sub}</span></button>`).join('');
 tabsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.t; });
 function route() { chip = 'All'; const h = location.hash.slice(1); tab = CATS.some(c => c.id === h) ? h : 'pulse'; render(); }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 
 // ---------- Prometheus: published forecasts and labelled projections ----------
