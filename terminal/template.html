@@ -259,6 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
     <div id="stackui" hidden>
       <h2>Build your flock</h2>
       <p class="note">Tick any rings to gather them into one stack. Your flock stays in this browser.</p>
+      <p class="selbtns"><button class="btn" id="selall" type="button">Select all</button> <button class="btn g" id="selclr" type="button">Clear all</button></p>
       <div class="picker" id="picker"></div>
       <details>
         <summary>Add your own series</summary>
@@ -573,6 +574,8 @@ function picker() {
 document.getElementById('picker').addEventListener('change', e => {
   const v = e.target.value; picks = e.target.checked ? picks.concat(v) : picks.filter(p => p !== v); store.set('ept-picks', picks); render();
 });
+document.getElementById('selall').addEventListener('click', () => { picks = all().map(s => s.id); store.set('ept-picks', picks); render(); });
+document.getElementById('selclr').addEventListener('click', () => { picks = []; store.set('ept-picks', picks); render(); });
 document.getElementById('addown').addEventListener('click', () => {
   const lines = document.getElementById('own').value.split(/\n/).map(l => l.trim()).filter(Boolean);
   const msg = document.getElementById('ownmsg');
