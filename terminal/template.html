@@ -502,10 +502,10 @@ function draw() {
   const x = i => gl + (W - gl - gr) * (i - x0) / (NM - 1 - x0);
   let g = '';
   // year ticks
-  let yrs = ''; for (let i = x0; i < NM; i += 12) yrs += `<text x="${x(i)}" y="${H - 8}" fill="#8d8d88" font-size="12" font-family="IBM Plex Mono" text-anchor="${i > x0 ? 'middle' : 'start'}">${MONTHS[i].getFullYear()}</text>`;
-  for (let i = x0; i < NM; i += 12) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${top - 26}" y2="${H - 24}" stroke="#1d1d1b"/>`;
+  let yrs = ''; for (let i = x0; R.length && i < NM; i += 12) yrs += `<text x="${x(i)}" y="${H - 8}" fill="#8d8d88" font-size="12" font-family="IBM Plex Mono" text-anchor="${i > x0 ? 'middle' : 'start'}">${MONTHS[i].getFullYear()}</text>`;
+  for (let i = x0; R.length && i < NM; i += 12) g += `<line x1="${x(i)}" x2="${x(i)}" y1="${top - 50}" y2="${H - 24}" stroke="#1d1d1b"/>`;
   if (base === 'fixed' && x0 < 60) g += `<line x1="${x(59.5)}" x2="${x(59.5)}" y1="${top - 50}" y2="${H - 24}" stroke="#555" stroke-dasharray="3 4"/><text x="${x(59.5) - 6}" y="${H - 30}" fill="#8d8d88" font-size="12" text-anchor="end">baseline</text><text x="${x(59.5) + 6}" y="${H - 30}" fill="#8d8d88" font-size="12">2026</text>`;
-  if (!R.length) g += `<text x="${W / 2}" y="${top + 10}" fill="#8d8d88" font-size="15" text-anchor="middle">Tick rings below to build your flock.</text>`;
+  if (!R.length) g += `<text x="${W / 2}" y="${top + 10}" fill="#8d8d88" font-size="15" text-anchor="middle">Nothing in your flock yet. Select rings below, or use Select all, to stack them here.</text>`;
   const ys = []; let labels = '', gy = 0;
   R.forEach((r, k) => {
     if (false) { gy += k ? 30 : (narrow ? 8 : 0); labels += `<text x="${narrow ? gl : 8}" y="${top + gy + k * (step + lblH) - amp - (narrow ? 20 : 4)}" fill="#8d8d88" font-size="12">${esc(r.s.grp)}</text>`; }
@@ -836,6 +836,7 @@ function render() {
   { const c = CATS.find(x => x.id === tab); document.getElementById('ringsh').textContent = tab === 'pulse' ? 'Rings straying from orbit' : tab === 'atlas' ? 'Every ring' : tab === 'stack' ? 'The rings in your flock' : c.name + ' rings: ' + c.sub; }
   document.getElementById('tabnote').textContent = CATS.find(c => c.id === tab).note + (tab === 'atlas' ? ` ${SERIES.length} rings in all.` : '');
   document.getElementById('stackui').hidden = tab !== 'stack';
+  document.querySelector('.legend').style.display = tab === 'stack' && !picks.length ? 'none' : '';
   if (tab === 'stack') picker();
   bf.setAttribute('aria-pressed', base === 'fixed'); br.setAttribute('aria-pressed', base === 'roll'); bh.setAttribute('aria-pressed', base === 'hind');
   document.getElementById('alarms').style.display = tab === 'pulse' ? '' : 'none';
