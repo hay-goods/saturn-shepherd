@@ -936,16 +936,16 @@ document.getElementById('chips').addEventListener('click', e => { const b = e.ta
   rch.addEventListener('mouseout', () => hl('', false)); rch.addEventListener('focusin', e => { const b = e.target.closest('button[data-id]'); if (b) hl(b.dataset.id, true); }); rch.addEventListener('focusout', () => hl('', false));
 }
 function heroUI() {
-  const ids = tab === 'pulse' || tab === 'atlas' ? null : tab === 'stack' ? (picks.length ? picks : null) : tab === 'random' ? randomIds : (PAGE[tab] || null);
+  const ids = tab === 'pulse' || tab === 'atlas' ? null : tab === 'stack' ? picks : tab === 'random' ? randomIds : (PAGE[tab] || null);
   const pool = ids ? SERIES.filter(s => ids.includes(s.id)) : SERIES;
   const sc = pool.map(s => ({s, d: verdict(s.v)})).filter(x => x.d.z != null).sort((a, b) => Math.abs(b.d.z) - Math.abs(a.d.z));
   const al = sc.filter(x => x.d.v === 'ALARMING'), top = al[0] || sc[0], isAl = !!al[0];
   const r = top && REC[top.s.id], up = top && top.d.z > 0, here = tab === 'pulse' || tab === 'atlas' ? '' : ' here';
-  document.getElementById('sub').innerHTML = !top ? 'Nothing to show yet.' : isAl ? (r && r.r ? `${esc(top.s.name)} hit a record ${esc(r.r)}.` : `${esc(top.s.name)} is far ${up ? 'above' : 'below'} its usual range.`) : `All rings${here} are holding orbit. Closest to straying: ${esc(top.s.name)}, ${zfmt(top.d.z)} from normal.`;
+  document.getElementById('sub').innerHTML = !top ? (tab === 'stack' ? 'Your flock is empty.' : 'Nothing to show yet.') : isAl ? (r && r.r ? `${esc(top.s.name)} hit a record ${esc(r.r)}.` : `${esc(top.s.name)} is far ${up ? 'above' : 'below'} its usual range.`) : `All rings${here} are holding orbit. Closest to straying: ${esc(top.s.name)}, ${zfmt(top.d.z)} from normal.`;
   document.getElementById('hacts').innerHTML = top ? `${top.s.url ? `<a class="srcbtn big" href="${esc(top.s.url)}" target="_blank" rel="noopener">Go to source ↗</a> ` : ''}<button class="srcbtn big ghost" data-id="${esc(top.s.id)}">Chart</button>` : '';
-  { const li = Math.max(...SERIES.filter(s => !s.q).map(s => lastIdx(s.v))), c = CATS.find(x => x.id === tab); document.getElementById('eyebrow').textContent = (isAl ? 'Leading Stray Ring - ' : 'Leading Ring (holding orbit) - ') + c.name + ' · data through ' + mlabel(li); }
+  { const li = Math.max(...SERIES.filter(s => !s.q).map(s => lastIdx(s.v))), c = CATS.find(x => x.id === tab); document.getElementById('eyebrow').textContent = (!top ? '' : isAl ? 'Leading Stray Ring - ' : 'Leading Ring (holding orbit) - ') + c.name + ' · data through ' + mlabel(li); }
   const n = al.length - (isAl ? 1 : 0), w = here ? ' here' : '';
-  document.getElementById('sub2').innerHTML = n > 0 ? `<span class="hot num">${n}</span> more ${n === 1 ? 'ring has' : 'rings have'} strayed from orbit${w}. Each ring in the picture is one series’ last year; red is far from normal.` : isAl ? `No other ring${w} is far outside normal. Each ring in the picture is one series’ last year; red is far from normal.` : `Nothing${w} is far outside normal, so no red. Each ring in the picture is one series’ last year.`;
+  document.getElementById('sub2').innerHTML = !top ? 'Select rings below and the one straying furthest from normal shows up here.' : n > 0 ? `<span class="hot num">${n}</span> more ${n === 1 ? 'ring has' : 'rings have'} strayed from orbit${w}. Each ring in the picture is one series’ last year; red is far from normal.` : isAl ? `No other ring${w} is far outside normal. Each ring in the picture is one series’ last year; red is far from normal.` : `Nothing${w} is far outside normal, so no red. Each ring in the picture is one series’ last year.`;
 }
 document.getElementById('hacts').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) openDetail(b.dataset.id); });
 {
