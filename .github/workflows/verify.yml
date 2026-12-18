@@ -1,5 +1,8 @@
 name: verify-new-series
-on: workflow_dispatch
+on:
+  push:
+    branches: [verify]
+    paths: [".github/workflows/verify.yml"]
 permissions:
   contents: write
 jobs:
