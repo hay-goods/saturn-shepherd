@@ -69,7 +69,9 @@ def eia(spec):
            % (spec["route"], EIA_KEY, spec["freq"], spec["series"], "2020-12-01" if spec["freq"] == "weekly" else "2020-12"))
     acc = {}
     try:
-        body = get(url)
+        hdr = {"User-Agent": "saturn-shepherd-refresh/1.0 (+https://github.com/hay-goods/saturn-shepherd)", "Accept": "application/json"}
+        with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=30) as r:
+            body = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         raise RuntimeError("EIA %s: %s" % (e.code, e.read()[:160].decode("utf-8", "replace")))
     for r in json.loads(body)["response"]["data"]:
