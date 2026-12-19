@@ -1,4 +1,13 @@
 {
- "checked": "2026-12-18",
- "stale": []
+ "checked": "2026-12-19",
+ "stale": [
+  {
+   "id": "EIA_CRUDE_EXP",
+   "why": "HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "EIA_LNG_EXP",
+   "why": "HTTP Error 403: Forbidden"
+  }
+ ]
 }
