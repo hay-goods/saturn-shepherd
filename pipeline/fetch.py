@@ -76,6 +76,41 @@ def eia(spec):
     return {k: sum(v) / len(v) for k, v in acc.items()}
 
 
+_WB = {}
+
+
+def wb(col):
+    """World Bank Commodity Price Data (Pink Sheet), monthly sheet, one commodity column (CC BY 4.0)."""
+    import re, io as _io
+    if "wb" not in _WB:
+        page = get("https://www.worldbank.org/en/research/commodity-markets")
+        m = re.search(r'href="([^"]*CMO-Historical-Data-Monthly\.xlsx)"', page)
+        if not m:
+            raise RuntimeError("Pink Sheet link not found on World Bank page")
+        url = m.group(1)
+        if url.startswith("//"):
+            url = "https:" + url
+        elif url.startswith("/"):
+            url = "https://www.worldbank.org" + url
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            _WB["wb"] = r.read()
+    import openpyxl
+    wbk = openpyxl.load_workbook(_io.BytesIO(_WB["wb"]), read_only=True, data_only=True)
+    ws = wbk["Monthly Prices"]
+    rows = list(ws.iter_rows(values_only=True))
+    hdr = next(i for i, r in enumerate(rows) if any(isinstance(c, str) and c.strip() == col for c in r))
+    ci = next(j for j, c in enumerate(rows[hdr]) if isinstance(c, str) and c.strip() == col)
+    out = {}
+    for r in rows[hdr + 1:]:
+        k = r[0]
+        if isinstance(k, str) and re.match(r"^\d{4}M\d{2}$", k.strip()) and isinstance(r[ci], (int, float)):
+            y, mth = int(k[:4]), int(k[5:7])
+            if y >= 2020:
+                out[(y, mth)] = float(r[ci])
+    return out
+
+
 def noaa(kind):
     y, _ = last_complete_month()
     for path in (f"globe/tavg/{kind}/1/0/2019-{y}/data.csv", f"globe/{kind}/1/0/2019-{y}/data.csv"):
@@ -107,6 +142,8 @@ def grid(d, n, nd=2):
 def build(spec, n):
     if "noaa" in spec:
         return grid(noaa(spec["noaa"]), n)
+    if "wb" in spec:
+        return grid(wb(spec["wb"]), n)
     if "eia" in spec:
         return grid(eia(spec["eia"]), n, 0 if spec["eia"].get("nd") == 0 else 2)
     if spec.get("derived") == "spread":
@@ -135,7 +172,7 @@ def main():
     t0 = time.time()
     consecutive_net = 0
     for s in series:
-        if consecutive_net >= 3 and "noaa" not in specs.get(s["id"], {}) and "eia" not in specs.get(s["id"], {}):
+        if consecutive_net >= 3 and "noaa" not in specs.get(s["id"], {}) and "eia" not in specs.get(s["id"], {}) and "wb" not in specs.get(s["id"], {}):
             stale.append({"id": s["id"], "why": "skipped: 3 network failures in a row (FRED unreachable from this runner? add FRED_API_KEY secret)"}); continue
         if time.time() - t0 > 600:
             stale.append({"id": s["id"], "why": "time budget (10 min) exhausted"}); continue

@@ -37,5 +37,6 @@
   "TOTALSA": {"fred": "TOTALSA"},
   "EIA_CRUDE_EXP": {"eia": {"route": "petroleum/move/wkly", "series": "WCREXUS2", "freq": "weekly"}},
   "EIA_LNG_EXP": {"eia": {"route": "natural-gas/move/expc", "series": "N9133US2", "freq": "monthly"}},
+  "WB_GOLD": {"wb": "Gold"}, "WB_SILVER": {"wb": "Silver"}, "WB_PLATINUM": {"wb": "Platinum"},
   "NOAA_LO": {"noaa": "land_ocean"}, "NOAA_OCEAN": {"noaa": "ocean"}
 }
