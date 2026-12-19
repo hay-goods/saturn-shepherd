@@ -9,7 +9,7 @@ the template's FORECASTS array; values are partial overrides merged onto the car
 import json, os, datetime as dt, urllib.request, urllib.parse
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "terminal", "forecasts.json")
-UA = {"User-Agent": "saturn-shepherd-refresh/1.0", "Accept": "application/json"}
+UA = {"User-Agent": "saturn-shepherd-refresh/1.0 (+https://github.com/hay-goods/saturn-shepherd)", "Accept": "application/json"}
 FRED = os.environ.get("FRED_API_KEY", "").strip()
 EIA = os.environ.get("EIA_API_KEY", "").strip()
 TODAY = dt.date.today()
