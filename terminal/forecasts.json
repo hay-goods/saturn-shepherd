@@ -1,6 +1,6 @@
 {
  "Brent crude oil": {
-  "asof": "latest STEO, pulled 18 Dec 2026",
+  "asof": "latest STEO, pulled 19 Dec 2026",
   "line": "EIA Short-Term Energy Outlook (Brent), pulled automatically. No range is published.",
   "pts": [
    [
@@ -48,7 +48,7 @@
   ]
  },
  "Henry Hub natural gas": {
-  "asof": "latest STEO, pulled 18 Dec 2026",
+  "asof": "latest STEO, pulled 19 Dec 2026",
   "line": "EIA Short-Term Energy Outlook (Henry Hub), pulled automatically. No range is published.",
   "pts": [
    [
@@ -178,8 +178,5 @@
   "event": "Fed decision in Jan 2027?",
   "pct": 84
  },
- "_stale": [
-  "Brent crude oil",
-  "Henry Hub natural gas"
- ]
+ "_stale": []
 }
