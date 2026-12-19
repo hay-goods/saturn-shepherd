@@ -68,7 +68,11 @@ def eia(spec):
            "&start=%s&sort[0][column]=period&sort[0][direction]=asc&length=5000"
            % (spec["route"], EIA_KEY, spec["freq"], spec["series"], "2020-12-01" if spec["freq"] == "weekly" else "2020-12"))
     acc = {}
-    for r in json.loads(get(url))["response"]["data"]:
+    try:
+        body = get(url)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("EIA %s: %s" % (e.code, e.read()[:160].decode("utf-8", "replace")))
+    for r in json.loads(body)["response"]["data"]:
         if r.get("value") in (None, ""):
             continue
         k = (int(r["period"][:4]), int(r["period"][5:7]))
