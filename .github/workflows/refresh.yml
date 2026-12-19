@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Pull fresh data (FRED, NOAA)
+      - run: pip install openpyxl
+
+      - name: Pull fresh data (FRED, NOAA, EIA, World Bank)
         if: github.event_name != 'push'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
