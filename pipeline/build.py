@@ -6,6 +6,7 @@ Injects:
   const REC = ...   record label + how many earlier records, from team/data/registry.csv
   const TR = ...    track record per tracker, from team/data/verdict_track_record.csv
   const LAUNCH = .. open backlog items and what blocks each, from team/data/backlog.csv
+  const REFRESH     date of the last data fetch (pipeline/stale.json) and page build time
   const STALE_IDS   ids whose last refresh failed, from pipeline/stale.json
 Lines are replaced only if present, so the template can evolve independently.
 """
@@ -54,9 +55,13 @@ if os.path.exists(bl_path):
               for r in csv.DictReader(open(bl_path)) if r["status"] in ("backlog", "verifying", "speculative", "promoted")]
     t = re.sub(r"^const LAUNCH = .*;$", lambda m: "const LAUNCH = " + J(launch) + ";", t, count=1, flags=re.M)
 
-stale = []
+stale, checked = [], ""
 if os.path.exists(P("pipeline", "stale.json")):
-    stale = [x["id"] for x in json.load(open(P("pipeline", "stale.json")))["stale"]]
+    sj = json.load(open(P("pipeline", "stale.json")))
+    stale, checked = [x["id"] for x in sj["stale"]], sj.get("checked", "")
+import datetime
+refresh = {"checked": checked, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+t = re.sub(r"^const REFRESH = .*;$", lambda m: "const REFRESH = " + J(refresh) + ";", t, count=1, flags=re.M)
 t = re.sub(r"^const TR = ", lambda m: "const STALE_IDS = " + J(stale) + ";\n" + m.group(0), t, count=1, flags=re.M)
 
 os.makedirs(P("site", "data"), exist_ok=True)
