@@ -1,64 +1,64 @@
 tracker_id,name,category,source,status,latest_month,latest_value,seasonal_z,rolling36_z,conservative_z,pctile_since_2021,record,records_count,verdict,flag,reviewed
-PCU483111483111,Deep-sea freight prices,trade,"FRED, St. Louis Fed",live,2026-11,587.67,4.79,3.09,3.09,100,high,12,ALARMING,,2026-12-22
-IPG3344S,US semiconductor output,ai,"FRED, St. Louis Fed",live,2026-11,137.2,2.87,2.4,2.4,100,high,26,ALARMING,,2026-12-22
-BOPGSTB,US trade balance,trade,"FRED, St. Louis Fed",live,2026-10,-120267.0,-3.63,-2.2,-2.2,3,,7,ALARMING,,2026-12-22
-NOAA_OCEAN,Global ocean temperature,climate,NOAA NCEI Climate at a Glance,live,2026-11,1.12,2.37,2.18,2.18,100,,10,ALARMING,,2026-12-22
-NOAA_LO,Land + ocean temperature,climate,NOAA NCEI Climate at a Glance,live,2026-11,1.63,2.0,3.55,2.0,100,high,4,ALARMING,,2026-12-22
-PZINCUSDM,Zinc,trade,"FRED, St. Louis Fed",live,2026-11,3734.86,2.54,1.77,1.77,91,,7,UNUSUAL,,2026-12-22
-VIXCLS,VIX volatility,core,"FRED, St. Louis Fed",live,2026-11,23.72,1.52,1.73,1.52,84,,9,UNUSUAL,,2026-12-22
-HY_OAS,High-yield credit spread,core,"FRED, St. Louis Fed",live,2026-11,3.48,,1.51,1.51,94,,6,UNUSUAL,,2026-12-22
-EIA_LNG_EXP,US LNG exports,energy,US EIA,live,2026-09,532547.0,2.77,1.36,1.36,94,,12,UNUSUAL,,2026-12-22
-SP500,S&P 500,core,"FRED, St. Louis Fed",live,2026-11,7390.2,1.94,1.34,1.34,91,,26,UNUSUAL,,2026-12-22
-POILBREUSDM,Brent crude oil,energy,"FRED, St. Louis Fed",live,2026-11,94.96,1.64,1.28,1.28,84,,4,UNUSUAL,,2026-12-22
-PCOPPUSDM,Copper,trade,"FRED, St. Louis Fed",live,2026-11,13108.56,3.44,1.26,1.26,91,,11,UNUSUAL,,2026-12-22
-NIKKEI225,Nikkei 225,core,"FRED, St. Louis Fed",live,2026-11,59557.55,2.64,1.25,1.25,91,,21,UNUSUAL,,2026-12-22
-APU000072610,US electricity price,energy,"FRED, St. Louis Fed",live,2026-11,0.194,1.52,1.2,1.2,93,,23,UNUSUAL,,2026-12-22
-GS30,30-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,5.34,1.17,1.95,1.17,97,,14,UNUSUAL,,2026-12-22
-DCOILWTICO,WTI crude oil,energy,"FRED, St. Louis Fed",live,2026-11,89.38,1.6,1.14,1.14,81,,5,UNUSUAL,,2026-12-22
-NASDAQCOM,Nasdaq Composite,core,"FRED, St. Louis Fed",live,2026-11,24561.87,1.73,1.12,1.12,91,,23,UNUSUAL,,2026-12-22
-PNGASEUUSDM,EU natural gas (TTF),energy,"FRED, St. Louis Fed",live,2026-11,28.43,1.12,3.44,1.12,84,,3,UNUSUAL,,2026-12-22
-GS10,10-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,4.97,1.07,2.33,1.07,97,,13,UNUSUAL,,2026-12-22
-PURANUSDM,Uranium,energy,"FRED, St. Louis Fed",live,2026-11,73.2,1.42,1.04,1.04,96,,8,UNUSUAL,,2026-12-22
-ADEFNO,Defense capital orders,conflict,"FRED, St. Louis Fed",live,2026-10,19847.0,1.78,1.02,1.02,88,,9,UNUSUAL,,2026-12-22
-EXCHUS,Chinese yuan (CNY per USD),core,"FRED, St. Louis Fed",live,2026-11,6.6669,-0.99,-2.21,-0.99,23,,10,STATUS QUO,,2026-12-22
-PCU518210518210,Data hosting prices,ai,"FRED, St. Louis Fed",live,2026-11,124.79,2.04,0.97,0.97,91,,22,STATUS QUO,,2026-12-22
-EXJPUS,Japanese yen (JPY per USD),core,"FRED, St. Louis Fed",live,2026-11,158.9532,0.94,1.18,0.94,96,,20,STATUS QUO,,2026-12-22
-PALUMUSDM,Aluminum,trade,"FRED, St. Louis Fed",live,2026-11,3091.64,2.36,0.89,0.89,84,,5,STATUS QUO,,2026-12-22
-CURVE_10Y3M,"Yield curve, 10y minus 3m",core,"FRED, St. Louis Fed",live,2026-11,0.85,0.82,1.17,0.82,67,,11,STATUS QUO,,2026-12-22
-PAYEMS_CHG,"US payrolls, monthly change",core,"FRED, St. Louis Fed",live,2026-11,-6.0,-1.05,-0.82,-0.82,10,,10,STATUS QUO,,2026-12-22
-GDP_US,US real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,2.29,-0.81,,-0.81,23,,1,STATUS QUO,,2026-12-22
-PTINUSDM,Tin,trade,"FRED, St. Louis Fed",live,2026-11,44150.92,1.79,0.74,0.74,86,,7,STATUS QUO,,2026-12-22
-PIORECRUSDM,Iron ore,trade,"FRED, St. Louis Fed",live,2026-11,93.42,-0.74,-1.4,-0.74,1,,0,STATUS QUO,,2026-12-22
-GS2,2-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,4.68,0.65,1.3,0.65,87,,17,STATUS QUO,,2026-12-22
-MORTGAGE30US,30-year mortgage rate,core,"FRED, St. Louis Fed",live,2026-11,7.2,0.65,1.69,0.65,96,,11,STATUS QUO,,2026-12-22
-PNICKUSDM,Nickel,trade,"FRED, St. Louis Fed",live,2026-11,15645.92,-0.67,-0.59,-0.59,19,,12,STATUS QUO,,2026-12-22
-WB_GOLD,Gold,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,3821.0,1.39,0.53,0.53,81,,26,STATUS QUO,,2026-12-22
-PCU325311325311,Nitrogen fertilizer,trade,"FRED, St. Louis Fed",live,2026-11,554.66,0.49,1.26,0.49,73,,4,STATUS QUO,,2026-12-22
-PCU334413334413,Semiconductor prices,ai,"FRED, St. Louis Fed",live,2026-11,29.87,-0.92,-0.48,-0.48,20,,13,STATUS QUO,,2026-12-22
-GDP_EA,Euro area real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,1.27,-0.44,,-0.44,50,,1,STATUS QUO,,2026-12-22
-DTWEXBGS,US dollar index (broad),core,"FRED, St. Louis Fed",live,2026-11,122.8,0.24,0.37,0.24,81,,9,STATUS QUO,,2026-12-22
-EIA_CRUDE_EXP,US crude oil exports,energy,US EIA,live,2026-11,3733.5,-0.21,-0.85,-0.21,34,,10,STATUS QUO,,2026-12-22
-WB_PLATINUM,Platinum,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,1421.0,1.22,0.2,0.2,80,,7,STATUS QUO,,2026-12-22
-WB_SILVER,Silver,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,47.4,1.45,0.17,0.17,81,,18,STATUS QUO,,2026-12-22
-GDP_JP,Japan real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,1.16,-0.15,,-0.15,59,,4,STATUS QUO,,2026-12-22
-UNRATE,US unemployment rate,core,"FRED, St. Louis Fed",live,2026-11,4.0,-0.05,-0.73,-0.05,45,,4,STATUS QUO,,2026-12-22
-GEPUCURRENT,Global policy uncertainty,conflict,"FRED, St. Louis Fed",live,2026-11,308.14,0.49,0.05,0.05,76,,8,STATUS QUO,,2026-12-22
-PBEEFUSDM,Beef,trade,"FRED, St. Louis Fed",live,2026-11,293.52,0.79,0.03,0.03,76,,18,STATUS QUO,,2026-12-22
-PCOFFOTMUSDM,Coffee,trade,"FRED, St. Louis Fed",live,2026-11,319.71,0.5,0.03,0.03,71,,7,STATUS QUO,,2026-12-22
-PSUGAISAUSDM,Sugar,trade,"FRED, St. Louis Fed",live,2026-11,18.19,-0.51,-0.03,-0.03,39,,13,STATUS QUO,,2026-12-22
-PPOILUSDM,Palm oil,trade,"FRED, St. Louis Fed",live,2026-11,1013.64,0.01,0.21,0.01,56,,7,STATUS QUO,,2026-12-22
-WPU081,Lumber and wood products,trade,"FRED, St. Louis Fed",live,2026-11,268.04,0.01,0.31,0.01,47,,7,STATUS QUO,,2026-12-22
-TB3MS,3-month Treasury bill,core,"FRED, St. Louis Fed",live,2026-11,4.12,0.29,-0.34,0.0,53,,22,STATUS QUO,,2026-12-22
-FEDFUNDS,Fed funds rate,core,"FRED, St. Louis Fed",live,2026-11,3.88,0.17,-0.83,0.0,50,,18,STATUS QUO,,2026-12-22
-EXUSEU,Euro (USD per EUR),core,"FRED, St. Louis Fed",live,2026-11,1.1055,0.24,-0.31,0.0,50,,7,STATUS QUO,,2026-12-22
-CPI_YOY,"US inflation (CPI, year on year)",core,"FRED, St. Louis Fed",live,2026-11,3.73,-0.34,1.66,0.0,59,,4,STATUS QUO,,2026-12-22
-MHHNGSP,Henry Hub natural gas,energy,"FRED, St. Louis Fed",live,2026-11,3.03,-0.55,0.01,0.0,50,,9,STATUS QUO,,2026-12-22
-PWHEAMTUSDM,Global wheat price,conflict,"FRED, St. Louis Fed",live,2026-11,196.35,-0.63,0.04,0.0,27,,18,STATUS QUO,,2026-12-22
-IMPCH,US imports from China,trade,"FRED, St. Louis Fed",live,2026-10,32782.22,-0.78,0.38,0.0,36,,7,STATUS QUO,,2026-12-22
-EPUTRADE,Trade policy uncertainty,trade,"FRED, St. Louis Fed",live,2026-10,1273.75,0.62,-0.3,0.0,71,,10,STATUS QUO,,2026-12-22
-PSOYBUSDM,Soybeans,trade,"FRED, St. Louis Fed",live,2026-11,445.17,-0.09,0.94,0.0,41,,9,STATUS QUO,,2026-12-22
-PMAIZMTUSDM,Corn,trade,"FRED, St. Louis Fed",live,2026-11,210.29,-0.51,0.59,0.0,37,,8,STATUS QUO,,2026-12-22
-PRICENPQUSDM,Rice,trade,"FRED, St. Louis Fed",live,2026-11,438.52,0.03,-0.29,0.0,47,,6,STATUS QUO,,2026-12-22
-PCOCOUSDM,Cocoa,trade,"FRED, St. Louis Fed",live,2026-11,5335.43,0.37,-0.63,0.0,61,,20,STATUS QUO,,2026-12-22
-PCOTTINDUSDM,Cotton,trade,"FRED, St. Louis Fed",live,2026-11,89.95,-0.25,0.86,0.0,39,,17,STATUS QUO,,2026-12-22
-TOTALSA,US vehicle sales,trade,"FRED, St. Louis Fed",live,2026-11,16.21,0.56,-0.47,0.0,57,,0,STATUS QUO,,2026-12-22
+PCU483111483111,Deep-sea freight prices,trade,"FRED, St. Louis Fed",live,2026-11,587.67,4.79,3.09,3.09,100,high,12,ALARMING,,2026-12-23
+IPG3344S,US semiconductor output,ai,"FRED, St. Louis Fed",live,2026-11,137.2,2.87,2.4,2.4,100,high,26,ALARMING,,2026-12-23
+BOPGSTB,US trade balance,trade,"FRED, St. Louis Fed",live,2026-10,-120267.0,-3.63,-2.2,-2.2,3,,7,ALARMING,,2026-12-23
+NOAA_OCEAN,Global ocean temperature,climate,NOAA NCEI Climate at a Glance,live,2026-11,1.12,2.37,2.18,2.18,100,,10,ALARMING,,2026-12-23
+NOAA_LO,Land + ocean temperature,climate,NOAA NCEI Climate at a Glance,live,2026-11,1.63,2.0,3.55,2.0,100,high,4,ALARMING,,2026-12-23
+PZINCUSDM,Zinc,trade,"FRED, St. Louis Fed",live,2026-11,3734.86,2.54,1.77,1.77,91,,7,UNUSUAL,,2026-12-23
+VIXCLS,VIX volatility,core,"FRED, St. Louis Fed",live,2026-11,23.72,1.52,1.73,1.52,84,,9,UNUSUAL,,2026-12-23
+HY_OAS,High-yield credit spread,core,"FRED, St. Louis Fed",live,2026-11,3.48,,1.51,1.51,94,,6,UNUSUAL,,2026-12-23
+EIA_LNG_EXP,US LNG exports,energy,US EIA,live,2026-09,532547.0,2.77,1.36,1.36,94,,12,UNUSUAL,,2026-12-23
+SP500,S&P 500,core,"FRED, St. Louis Fed",live,2026-11,7390.2,1.94,1.34,1.34,91,,26,UNUSUAL,,2026-12-23
+POILBREUSDM,Brent crude oil,energy,"FRED, St. Louis Fed",live,2026-11,94.96,1.64,1.28,1.28,84,,4,UNUSUAL,,2026-12-23
+PCOPPUSDM,Copper,trade,"FRED, St. Louis Fed",live,2026-11,13108.56,3.44,1.26,1.26,91,,11,UNUSUAL,,2026-12-23
+NIKKEI225,Nikkei 225,core,"FRED, St. Louis Fed",live,2026-11,59557.55,2.64,1.25,1.25,91,,21,UNUSUAL,,2026-12-23
+APU000072610,US electricity price,energy,"FRED, St. Louis Fed",live,2026-11,0.194,1.52,1.2,1.2,93,,23,UNUSUAL,,2026-12-23
+GS30,30-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,5.34,1.17,1.95,1.17,97,,14,UNUSUAL,,2026-12-23
+DCOILWTICO,WTI crude oil,energy,"FRED, St. Louis Fed",live,2026-11,89.38,1.6,1.14,1.14,81,,5,UNUSUAL,,2026-12-23
+NASDAQCOM,Nasdaq Composite,core,"FRED, St. Louis Fed",live,2026-11,24561.87,1.73,1.12,1.12,91,,23,UNUSUAL,,2026-12-23
+PNGASEUUSDM,EU natural gas (TTF),energy,"FRED, St. Louis Fed",live,2026-11,28.43,1.12,3.44,1.12,84,,3,UNUSUAL,,2026-12-23
+GS10,10-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,4.97,1.07,2.33,1.07,97,,13,UNUSUAL,,2026-12-23
+PURANUSDM,Uranium,energy,"FRED, St. Louis Fed",live,2026-11,73.2,1.42,1.04,1.04,96,,8,UNUSUAL,,2026-12-23
+EXCHUS,Chinese yuan (CNY per USD),core,"FRED, St. Louis Fed",live,2026-11,6.6669,-0.99,-2.21,-0.99,23,,10,STATUS QUO,,2026-12-23
+PCU518210518210,Data hosting prices,ai,"FRED, St. Louis Fed",live,2026-11,124.79,2.04,0.97,0.97,91,,22,STATUS QUO,,2026-12-23
+EXJPUS,Japanese yen (JPY per USD),core,"FRED, St. Louis Fed",live,2026-11,158.9532,0.94,1.18,0.94,96,,20,STATUS QUO,,2026-12-23
+PALUMUSDM,Aluminum,trade,"FRED, St. Louis Fed",live,2026-11,3091.64,2.36,0.89,0.89,84,,5,STATUS QUO,,2026-12-23
+CURVE_10Y3M,"Yield curve, 10y minus 3m",core,"FRED, St. Louis Fed",live,2026-11,0.85,0.82,1.17,0.82,67,,11,STATUS QUO,,2026-12-23
+PAYEMS_CHG,"US payrolls, monthly change",core,"FRED, St. Louis Fed",live,2026-11,-6.0,-1.05,-0.82,-0.82,10,,10,STATUS QUO,,2026-12-23
+GDP_US,US real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,2.28,-0.81,,-0.81,23,,1,STATUS QUO,,2026-12-23
+PTINUSDM,Tin,trade,"FRED, St. Louis Fed",live,2026-11,44150.92,1.79,0.74,0.74,86,,7,STATUS QUO,,2026-12-23
+PIORECRUSDM,Iron ore,trade,"FRED, St. Louis Fed",live,2026-11,93.42,-0.74,-1.4,-0.74,1,,0,STATUS QUO,,2026-12-23
+ADEFNO,Defense capital orders,conflict,"FRED, St. Louis Fed",live,2026-11,18853.0,3.03,0.71,0.71,86,,9,STATUS QUO,,2026-12-23
+GS2,2-year Treasury,core,"FRED, St. Louis Fed",live,2026-11,4.68,0.65,1.3,0.65,87,,17,STATUS QUO,,2026-12-23
+MORTGAGE30US,30-year mortgage rate,core,"FRED, St. Louis Fed",live,2026-11,7.2,0.65,1.69,0.65,96,,11,STATUS QUO,,2026-12-23
+PNICKUSDM,Nickel,trade,"FRED, St. Louis Fed",live,2026-11,15645.92,-0.67,-0.59,-0.59,19,,12,STATUS QUO,,2026-12-23
+WB_GOLD,Gold,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,3821.0,1.39,0.53,0.53,81,,26,STATUS QUO,,2026-12-23
+PCU325311325311,Nitrogen fertilizer,trade,"FRED, St. Louis Fed",live,2026-11,554.66,0.49,1.26,0.49,73,,4,STATUS QUO,,2026-12-23
+PCU334413334413,Semiconductor prices,ai,"FRED, St. Louis Fed",live,2026-11,29.87,-0.92,-0.48,-0.48,20,,13,STATUS QUO,,2026-12-23
+GDP_EA,Euro area real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,1.27,-0.44,,-0.44,50,,1,STATUS QUO,,2026-12-23
+DTWEXBGS,US dollar index (broad),core,"FRED, St. Louis Fed",live,2026-11,122.8,0.24,0.37,0.24,81,,9,STATUS QUO,,2026-12-23
+EIA_CRUDE_EXP,US crude oil exports,energy,US EIA,live,2026-11,3733.5,-0.21,-0.85,-0.21,34,,10,STATUS QUO,,2026-12-23
+WB_PLATINUM,Platinum,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,1421.0,1.22,0.2,0.2,80,,7,STATUS QUO,,2026-12-23
+WB_SILVER,Silver,trade,World Bank Commodity Price Data (Pink Sheet),live,2026-11,47.4,1.45,0.17,0.17,81,,18,STATUS QUO,,2026-12-23
+GDP_JP,Japan real GDP growth,core,"FRED, St. Louis Fed",live,2026-07,1.16,-0.15,,-0.15,59,,4,STATUS QUO,,2026-12-23
+UNRATE,US unemployment rate,core,"FRED, St. Louis Fed",live,2026-11,4.0,-0.05,-0.73,-0.05,45,,4,STATUS QUO,,2026-12-23
+GEPUCURRENT,Global policy uncertainty,conflict,"FRED, St. Louis Fed",live,2026-11,308.14,0.49,0.05,0.05,76,,8,STATUS QUO,,2026-12-23
+PBEEFUSDM,Beef,trade,"FRED, St. Louis Fed",live,2026-11,293.52,0.79,0.03,0.03,76,,18,STATUS QUO,,2026-12-23
+PCOFFOTMUSDM,Coffee,trade,"FRED, St. Louis Fed",live,2026-11,319.71,0.5,0.03,0.03,71,,7,STATUS QUO,,2026-12-23
+PSUGAISAUSDM,Sugar,trade,"FRED, St. Louis Fed",live,2026-11,18.19,-0.51,-0.03,-0.03,39,,13,STATUS QUO,,2026-12-23
+PPOILUSDM,Palm oil,trade,"FRED, St. Louis Fed",live,2026-11,1013.64,0.01,0.21,0.01,56,,7,STATUS QUO,,2026-12-23
+WPU081,Lumber and wood products,trade,"FRED, St. Louis Fed",live,2026-11,268.04,0.01,0.31,0.01,47,,7,STATUS QUO,,2026-12-23
+TB3MS,3-month Treasury bill,core,"FRED, St. Louis Fed",live,2026-11,4.12,0.29,-0.34,0.0,53,,22,STATUS QUO,,2026-12-23
+FEDFUNDS,Fed funds rate,core,"FRED, St. Louis Fed",live,2026-11,3.88,0.17,-0.83,0.0,50,,18,STATUS QUO,,2026-12-23
+EXUSEU,Euro (USD per EUR),core,"FRED, St. Louis Fed",live,2026-11,1.1055,0.24,-0.31,0.0,50,,7,STATUS QUO,,2026-12-23
+CPI_YOY,"US inflation (CPI, year on year)",core,"FRED, St. Louis Fed",live,2026-11,3.73,-0.34,1.66,0.0,59,,4,STATUS QUO,,2026-12-23
+MHHNGSP,Henry Hub natural gas,energy,"FRED, St. Louis Fed",live,2026-11,3.03,-0.55,0.01,0.0,50,,9,STATUS QUO,,2026-12-23
+PWHEAMTUSDM,Global wheat price,conflict,"FRED, St. Louis Fed",live,2026-11,196.35,-0.63,0.04,0.0,27,,18,STATUS QUO,,2026-12-23
+IMPCH,US imports from China,trade,"FRED, St. Louis Fed",live,2026-10,32782.22,-0.78,0.38,0.0,36,,7,STATUS QUO,,2026-12-23
+EPUTRADE,Trade policy uncertainty,trade,"FRED, St. Louis Fed",live,2026-10,1273.75,0.62,-0.3,0.0,71,,10,STATUS QUO,,2026-12-23
+PSOYBUSDM,Soybeans,trade,"FRED, St. Louis Fed",live,2026-11,445.17,-0.09,0.94,0.0,41,,9,STATUS QUO,,2026-12-23
+PMAIZMTUSDM,Corn,trade,"FRED, St. Louis Fed",live,2026-11,210.29,-0.51,0.59,0.0,37,,8,STATUS QUO,,2026-12-23
+PRICENPQUSDM,Rice,trade,"FRED, St. Louis Fed",live,2026-11,438.52,0.03,-0.29,0.0,47,,6,STATUS QUO,,2026-12-23
+PCOCOUSDM,Cocoa,trade,"FRED, St. Louis Fed",live,2026-11,5335.43,0.37,-0.63,0.0,61,,20,STATUS QUO,,2026-12-23
+PCOTTINDUSDM,Cotton,trade,"FRED, St. Louis Fed",live,2026-11,89.95,-0.25,0.86,0.0,39,,17,STATUS QUO,,2026-12-23
+TOTALSA,US vehicle sales,trade,"FRED, St. Louis Fed",live,2026-11,16.2,0.56,-0.49,0.0,56,,0,STATUS QUO,,2026-12-23
