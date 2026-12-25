@@ -1,6 +1,6 @@
 {
  "Brent crude oil": {
-  "asof": "latest STEO, pulled 24 Dec 2026",
+  "asof": "latest STEO, pulled 25 Dec 2026",
   "line": "EIA Short-Term Energy Outlook (Brent), pulled automatically. No range is published.",
   "pts": [
    [
@@ -19,7 +19,7 @@
  },
  "Fed funds rate": {
   "asof": "9 Dec 2026",
-  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED. Kalshi traders put a hike at the next meeting at 90% (24 Dec 2026).",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED. Kalshi traders put a hike at the next meeting at 91% (25 Dec 2026).",
   "pts": [
    [
     "2026",
@@ -48,7 +48,7 @@
   ]
  },
  "Henry Hub natural gas": {
-  "asof": "latest STEO, pulled 24 Dec 2026",
+  "asof": "latest STEO, pulled 25 Dec 2026",
   "line": "EIA Short-Term Energy Outlook (Henry Hub), pulled automatically. No range is published.",
   "pts": [
    [
@@ -156,7 +156,7 @@
   ]
  },
  "World growth": {
-  "asof": "latest WEO, pulled 24 Dec 2026",
+  "asof": "latest WEO, pulled 25 Dec 2026",
   "line": "Global inflation 4.7% in 2026, 4.1% in 2027. IMF World Economic Outlook, pulled automatically from the IMF DataMapper. No range is published.",
   "pts": [
    [
@@ -174,9 +174,9 @@
   ]
  },
  "_kalshi": {
-  "asof": "24 Dec 2026",
+  "asof": "25 Dec 2026",
   "event": "Fed decision in Jan 2027?",
-  "pct": 90
+  "pct": 91
  },
  "_stale": []
 }
