@@ -4,6 +4,12 @@ Every scheduled run appends one entry here: date, what it changed on its own, an
 
 (newest first)
 
+## 2026-12-26 Saturday sweep
+- eb9b9e3: 7 sightings logged in signals.csv. Revert: `git revert eb9b9e3`.
+- ae85fd0: backlog B047 to B049 added; B042 and B044 fact check PASS. Revert: `git revert ae85fd0`.
+- Next commit (plan, B044 to promoted, PROPOSALS, this entry): see git log for "Sweep 2026-12-26: plan". Revert with `git revert` of that sha.
+- No changes to terminal/ or pipeline/, so no Actions check needed. Reddit blocked again.
+
 ## 2026-12-20 Review board
 - dc883db: Henry Hub gas, rice and cocoa slowed to weekly refresh (votes 8-2, 9-1, 9-1). Revert: `git revert dc883db`.
 - Board minutes with all votes: team/runs/board-2026-12-20.md (commit 1e103aa). Revert: `git revert 1e103aa`.
