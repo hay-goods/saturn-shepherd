@@ -7,7 +7,7 @@ Every scheduled run appends one entry here: date, what it changed on its own, an
 ## 2026-12-26 Saturday sweep
 - eb9b9e3: 7 sightings logged in signals.csv. Revert: `git revert eb9b9e3`.
 - ae85fd0: backlog B047 to B049 added; B042 and B044 fact check PASS. Revert: `git revert ae85fd0`.
-- Next commit (plan, B044 to promoted, PROPOSALS, this entry): see git log for "Sweep 2026-12-26: plan". Revert with `git revert` of that sha.
+- fd9832d: plan, B044 to promoted, PROPOSALS, this entry. Revert: `git revert fd9832d`.
 - No changes to terminal/ or pipeline/, so no Actions check needed. Reddit blocked again.
 
 ## 2026-12-20 Review board
