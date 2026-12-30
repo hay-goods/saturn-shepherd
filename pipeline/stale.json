@@ -1,4 +1,9 @@
 {
- "checked": "2026-12-29",
- "stale": []
+ "checked": "2026-12-30",
+ "stale": [
+  {
+   "id": "EIA_LNG_EXP",
+   "why": "The read operation timed out"
+  }
+ ]
 }
