@@ -19,7 +19,7 @@
  },
  "Fed funds rate": {
   "asof": "9 Dec 2026",
-  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED. Kalshi traders put a hike at the next meeting at 89% (31 Dec 2026).",
+  "line": "Median across Fed officials; bars span the full range of their projections. Pulled automatically from FRED. Kalshi traders put a hike at the next meeting at 91% (31 Dec 2026).",
   "pts": [
    [
     "2026",
@@ -176,7 +176,7 @@
  "_kalshi": {
   "asof": "31 Dec 2026",
   "event": "Fed decision in Jan 2027?",
-  "pct": 89
+  "pct": 91
  },
  "_stale": []
 }

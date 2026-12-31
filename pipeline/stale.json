@@ -1,9 +1,4 @@
 {
  "checked": "2026-12-31",
- "stale": [
-  {
-   "id": "EIA_CRUDE_EXP",
-   "why": "The read operation timed out"
-  }
- ]
+ "stale": []
 }
