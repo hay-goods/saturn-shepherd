@@ -134,6 +134,25 @@ def noaa(kind):
     raise RuntimeError("NOAA Climate at a Glance: no usable CSV")
 
 
+def fred_last(series_id):
+    """Date (YYYY-MM-DD) of the newest raw observation FRED has for a series, or None."""
+    try:
+        if FRED_KEY:
+            url = ("https://api.stlouisfed.org/fred/series/observations?series_id=%s&api_key=%s&file_type=json"
+                   "&sort_order=desc&limit=5" % (series_id, FRED_KEY))
+            for o in json.loads(get(url))["observations"]:
+                if o["value"] not in (".", ""):
+                    return o["date"]
+        else:
+            rows = list(csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=%s" % (series_id, date.fromordinal(date.today().toordinal() - 400).isoformat())))))
+            for d, v in reversed(rows[1:]):
+                if v not in (".", ""):
+                    return d
+    except Exception:
+        return None
+    return None
+
+
 def grid(d, n, nd=2):
     v = [None] * n
     for (y, m), x in d.items():
@@ -175,6 +194,8 @@ def main():
     specs = json.load(open(os.path.join(ROOT, "pipeline", "sources.json")))
     n = idx(*last_complete_month()) + 1
     stale, changed = [], 0
+    asof_path = os.path.join(ROOT, "terminal", "asof.json")
+    asof = json.load(open(asof_path)) if os.path.exists(asof_path) else {}
     t0 = time.time()
     consecutive_net = 0
     for s in series:
@@ -197,6 +218,9 @@ def main():
                 changed += 1
             s["v"] = v
             consecutive_net = 0
+            ds = [fred_last(spec[k]) for k in ("fred", "a", "b") if spec.get(k)]
+            if ds and all(ds):
+                asof[s["id"]] = min(ds)  # a derived series is only as fresh as its oldest input
         except Exception as e:
             if "noaa" not in spec and ("timed out" in str(e) or "URLError" in repr(e) or "HTTP Error 5" in str(e) or "HTTP Error 429" in str(e)):
                 consecutive_net += 1
@@ -204,6 +228,7 @@ def main():
         print(f"{'ok   ' if not stale or stale[-1]['id'] != s['id'] else 'STALE'} {s['id']} {time.time() - t0:.0f}s", flush=True)
         time.sleep(0.3)
     json.dump(series, open(path, "w"), separators=(",", ":"))
+    json.dump(asof, open(asof_path, "w"), indent=0, sort_keys=True)
     json.dump({"checked": date.today().isoformat(), "stale": stale},
               open(os.path.join(ROOT, "pipeline", "stale.json"), "w"), indent=1)
     print(f"{len(series)} series, {changed} changed, {len(stale)} stale")

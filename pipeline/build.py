@@ -6,6 +6,7 @@ Injects:
   const REC = ...   record label + how many earlier records, from team/data/registry.csv
   const TR = ...    track record per tracker, from team/data/verdict_track_record.csv
   const LAUNCH = .. open backlog items and what blocks each, from team/data/backlog.csv
+  const ASOF        newest raw observation date per ring (terminal/asof.json)
   const REFRESH     date of the last data fetch (pipeline/stale.json) and page build time
   const STALE_IDS   ids whose last refresh failed, from pipeline/stale.json
 Lines are replaced only if present, so the template can evolve independently.
@@ -59,6 +60,9 @@ stale, checked = [], ""
 if os.path.exists(P("pipeline", "stale.json")):
     sj = json.load(open(P("pipeline", "stale.json")))
     stale, checked = [x["id"] for x in sj["stale"]], sj.get("checked", "")
+ap = P("terminal", "asof.json")
+asof = json.load(open(ap)) if os.path.exists(ap) else {}
+t = re.sub(r"^const ASOF = .*;$", lambda m: "const ASOF = " + J(asof) + ";", t, count=1, flags=re.M)
 import datetime
 refresh = {"checked": checked, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
 t = re.sub(r"^const REFRESH = .*;$", lambda m: "const REFRESH = " + J(refresh) + ";", t, count=1, flags=re.M)
